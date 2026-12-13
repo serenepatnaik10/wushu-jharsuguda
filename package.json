@@ -4,6 +4,7 @@
   "private": true,
   "description": "Jharsuguda District Wushu Association Website and Permission-Based Admin CMS",
   "scripts": {
+    "dev": "concurrently -k -n server,client \"npm run dev:server\" \"npm run dev:client\"",
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",
     "lint": "npm --prefix client run lint",
@@ -12,5 +13,8 @@
     "build": "npm --prefix client run build",
     "seed": "npm --prefix server run seed",
     "ci": "npm run lint && npm run test:server && npm run test:client && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }

@@ -25,8 +25,7 @@ npm --prefix server install
 cp server/.env.example server/.env   # then fill in MONGODB_URI and SEED_DEMO_PASSWORD
 npm run seed                # creates the association, demo content and demo accounts
 
-npm run dev:server          # terminal 1 — API on http://localhost:4000
-npm run dev:client          # terminal 2 — website on http://localhost:5173
+npm run dev                 # starts BOTH together: server on http://localhost:4000, website on http://localhost:5173
 ```
 
 - Website: http://localhost:5173
@@ -53,7 +52,8 @@ Demo accounts created by the seed (password = the `SEED_DEMO_PASSWORD` you set):
 | `npm run build` | Builds the website for release |
 | `npm run ci` | All of the above, in order |
 | `npm run seed` | (Re)creates demo data in the database |
-| `npm run dev:client` / `dev:server` | Starts the website / the server |
+| `npm run dev` | Starts server + website together (use this one) |
+| `npm run dev:client` / `dev:server` | Starts only one side — the website alone shows a 502 error because its API calls need the server |
 
 ## Putting it online (deploy)
 

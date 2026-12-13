@@ -17,6 +17,19 @@ export default defineConfig({
       }
     }
   },
+  preview: {
+    port: 4173,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:4000',
+        changeOrigin: true
+      },
+      '/uploads': {
+        target: 'http://localhost:4000',
+        changeOrigin: true
+      }
+    }
+  },
   test: {
     environment: 'jsdom',
     globals: true
