@@ -166,7 +166,8 @@ export async function seedAssociationData({ demoPassword = process.env.SEED_DEMO
     ],
     primaryButtonLabel: 'Explore dojos',
     primaryButtonLink: '/dojos',
-    championshipsButtonLabel: 'Championships'
+    championshipsButtonLabel: 'Championships',
+    registrationButtonLabel: 'Register / Enquire'
   });
 
   await HomePreviewRules.create({

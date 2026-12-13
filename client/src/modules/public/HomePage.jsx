@@ -67,6 +67,13 @@ export function HomePage() {
                   <Trophy className="w-4 h-4" />
                   <span>{hero.championshipsButtonLabel || 'Championships'}</span>
                 </Link>
+                <Link
+                  to="/contact"
+                  className="jdwa-btn-outline inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm"
+                >
+                  <span>{hero.registrationButtonLabel || 'Register / Enquire'}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
               </div>
             </div>
 

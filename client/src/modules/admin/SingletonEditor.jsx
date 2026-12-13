@@ -51,7 +51,8 @@ export function SingletonEditor() {
     try {
       const payload = {};
       for (const f of schema.fields) {
-        payload[f.name] = form[f.name];
+        payload[f.name] =
+          (f.type === 'lines' || f.type === 'photoItems') && !Array.isArray(form[f.name]) ? [] : form[f.name];
       }
       const res = await apiRequest(`/api/admin/singletons/${resource}`, {
         method: 'PUT',

@@ -69,6 +69,11 @@ export function CommunityPage() {
         </div>
 
         <div className="flex flex-col gap-4">
+          {currentQuestions.length === 0 && (
+            <p className="jdwa-surface rounded-xl p-6 text-sm text-[var(--text-muted)]">
+              No {difficulty.toLowerCase()} questions are published yet. Please try another difficulty level.
+            </p>
+          )}
           {currentQuestions.map((q, idx) => {
             const opts = { A: q.optionA, B: q.optionB, C: q.optionC, D: q.optionD };
             const chosen = answers[q._id];

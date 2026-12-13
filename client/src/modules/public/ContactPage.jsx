@@ -78,9 +78,18 @@ export function ContactPage() {
           {socials.length > 0 && (
             <div className="flex flex-col gap-1">
               <h2 className="text-xs font-bold uppercase text-[var(--accent)]">SOCIAL PROFILES</h2>
-              {socials.map((s) => (
-                <p key={s} className="text-sm text-[var(--text-primary)]">{s}</p>
-              ))}
+              {socials.map((s) => {
+                const urlMatch = s.match(/https?:\/\/\S+/);
+                const label = s.replace(/https?:\/\/\S+/, '').trim();
+                return urlMatch ? (
+                  <a key={s} href={urlMatch[0]} target="_blank" rel="noreferrer" className="text-sm font-semibold text-[var(--accent)] hover:underline break-all">
+                    {label ? `${label} — ` : ''}
+                    {urlMatch[0]}
+                  </a>
+                ) : (
+                  <p key={s} className="text-sm text-[var(--text-primary)]">{s}</p>
+                );
+              })}
             </div>
           )}
 

@@ -2,11 +2,21 @@ import { useEffect } from 'react';
 
 export function SEOHead({ title, description }) {
   useEffect(() => {
-    document.title = title ? `${title} | JDWA — Jharsuguda District Wushu Association` : 'JDWA — Jharsuguda District Wushu Association';
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta && description) {
-      meta.setAttribute('content', description);
+    const fullTitle = title
+      ? `${title} | JDWA — Jharsuguda District Wushu Association`
+      : 'JDWA — Jharsuguda District Wushu Association';
+    document.title = fullTitle;
+    const setMeta = (selector, content) => {
+      const el = document.querySelector(selector);
+      if (el && content) el.setAttribute('content', content);
+    };
+    if (description) {
+      setMeta('meta[name="description"]', description);
+      setMeta('meta[property="og:description"]', description);
+      setMeta('meta[name="twitter:description"]', description);
     }
+    setMeta('meta[property="og:title"]', fullTitle);
+    setMeta('meta[name="twitter:title"]', fullTitle);
   }, [title, description]);
 
   return null;

@@ -193,7 +193,16 @@ router.get(
     ] = await Promise.all([
       HeroConfig.findOne({ associationId }).lean(),
       HomePreviewRules.findOne({ associationId }).lean(),
-      TickerItem.find({ associationId, isVisible: true }).sort({ displayOrder: 1 }).lean(),
+      TickerItem.find({
+        associationId,
+        isVisible: true,
+        $and: [
+          { $or: [{ startDate: null }, { startDate: { $exists: false } }, { startDate: { $lte: new Date() } }] },
+          { $or: [{ endDate: null }, { endDate: { $exists: false } }, { endDate: { $gte: new Date() } }] }
+        ]
+      })
+        .sort({ displayOrder: 1 })
+        .lean(),
       AboutConfig.findOne({ associationId }).lean(),
       NewsArticle.find({ associationId, isVisible: true, publicationStatus: 'Published' })
         .sort({ publicationDate: -1 })
@@ -556,6 +565,25 @@ router.post(
 
     const { assoc } = await resolvePublicContext(req);
     const formConfig = await EnquiryFormConfig.findOne({ associationId: assoc._id }).lean();
+
+    // Enforce the admin-configured form fields (EnquiryFormConfig toggles).
+    const d = parsed.data;
+    if (formConfig?.fullNameEnabled !== false && d.fullName.trim().length < 2) {
+      throw new AppError(400, 'Full name must be at least 2 characters.');
+    }
+    if (formConfig?.emailEnabled !== false && !d.email.trim()) {
+      throw new AppError(400, 'Valid email address is required.');
+    }
+    if (formConfig?.messageEnabled !== false && d.message.trim().length < 10) {
+      throw new AppError(400, 'Message must be at least 10 characters.');
+    }
+    if (d.enquiryType.trim().length < 2) {
+      throw new AppError(400, 'Please select an enquiry type.');
+    }
+    const typeOptions = formConfig?.enquiryTypeOptions || [];
+    if (typeOptions.length && !typeOptions.includes(d.enquiryType)) {
+      throw new AppError(400, 'Please select a valid enquiry type.');
+    }
 
     const submission = await EnquirySubmission.create({
       associationId: assoc._id,

@@ -1,2 +1,134 @@
-# Wushu-Website-Documentation
-Documentation of Jharsuguda District Wushu Association Website
+# Jharsuguda District Wushu Association (JDWA) Website
+
+Public website + admin panel for the Jharsuguda District Wushu Association, built to the
+Product Requirements Document (PRD v1.0, 12 December 2026, Bootcamp 2026). The association
+can update all website text, photos, dates and settings from the admin panel — no developer
+needed for routine changes.
+
+The site was originally a browser-only demo. It is now a real two-part app:
+
+- **Website (client)** — React single-page site: Home, About, Dojos, Achievements, News,
+  Gallery, FAQs, Community (Wushu quiz) and Contact, in both dark and light themes.
+- **Server** — Node/Express + MongoDB. All content, enquiries and uploads are saved on the
+  server. Admin sign-in uses real accounts; every action is checked on the server by a
+  permission such as `news.create`.
+
+## Run it on your computer
+
+You need Node.js 20+ and MongoDB (local install or a free MongoDB Atlas cluster).
+
+```bash
+npm install                 # installs root tools
+npm --prefix client install
+npm --prefix server install
+
+cp server/.env.example server/.env   # then fill in MONGODB_URI and SEED_DEMO_PASSWORD
+npm run seed                # creates the association, demo content and demo accounts
+
+npm run dev:server          # terminal 1 — API on http://localhost:4000
+npm run dev:client          # terminal 2 — website on http://localhost:5173
+```
+
+- Website: http://localhost:5173
+- Admin panel: http://localhost:5173/admin
+- Health check: http://localhost:4000/api/health
+
+Demo accounts created by the seed (password = the `SEED_DEMO_PASSWORD` you set):
+
+| Email | Role |
+|---|---|
+| platform@jharsugudawushu.org | Platform Admin — everything, all associations |
+| secretary@jharsugudawushu.org | Association Admin (Secretary) |
+| coach@jharsugudawushu.org | Coach — centres/sessions, no deletes of centres |
+| media@jharsugudawushu.org | Media Volunteer — photos/videos only, no athlete records |
+| helper@jharsugudawushu.org | Office Helper |
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run lint` | Checks client code style |
+| `npm run test:server` | Server tests (permissions, age categories, form validation) |
+| `npm run test:client` | Client tests (admin-menu consistency, modal, SEO tags, 404 page) |
+| `npm run build` | Builds the website for release |
+| `npm run ci` | All of the above, in order |
+| `npm run seed` | (Re)creates demo data in the database |
+| `npm run dev:client` / `dev:server` | Starts the website / the server |
+
+## Putting it online (deploy)
+
+1. Build the website: `npm run build` — output is in `client/dist`.
+2. Serve `client/dist` with any static host (or the Express server). Every unknown path
+   must fall back to `index.html` so addresses like `/dojos` work when refreshed.
+3. Run the server (`npm --prefix server start`) with a real `.env`:
+   `MONGODB_URI`, `CLIENT_URL` (your website address), `SITE_URL` (used in the sitemap),
+   `SEED_DEMO_PASSWORD`, and storage settings (`STORAGE_PROVIDER=local` or Cloudinary).
+4. Send `/api` and `/uploads` requests to the server. In development the website already
+   forwards them automatically; in production set up the same forwarding in your web
+   server (for example Nginx `proxy_pass`), and forward `/sitemap.xml` to the server too —
+   it generates an up-to-date sitemap with every published news article.
+
+## Requirements checklist (PRD)
+
+**Pages (PRD Section 4)** — Home, About (members, coaches, athletes), Dojos (centres,
+sessions, training hub), Achievements (profiles, championships, awards, certificates,
+affiliations, sports bodies, partners/sponsors), News (list + article pages), Gallery
+(photos, videos, albums), Contact (details, map, enquiry form, saved enquiries), FAQs,
+Community (quiz). All built.
+
+**Editable fields (PRD Section 6)** — Every heading, description, image, date, link, label
+and display setting in the PRD tables is an admin field backed by a database field and a
+server validation rule — including the items earlier marked missing (†): hero photo
+title/description/alt text and strip photographs, button labels, member/coach display
+fields, dojo map/email/overview/facilities/status, achievement awards/photos/certificate/
+link, news publication date/author/status/photos, photo alt text and order, video URL,
+office hours, map and enquiry-form settings. Medal totals and athlete age categories are
+calculated by the server, never typed by hand. Ticker items can have start/end dates and
+priority. An automated check confirmed the admin fields and server rules match exactly.
+
+**Permissions (PRD Section 7)** — Every feature is a `page.action` permission stored as
+data. "One" sections get view+edit, "Many" get all five actions, visitor messages get
+view+delete. Five roles are seeded (above) matching the PRD examples: only the Secretary
+deletes dojos, the Media Volunteer has no athlete access, and the Platform Admin alone
+manages users, roles, settings and audit logs. New roles can be added in the panel without
+code changes.
+
+**Safety and readable design (PRD Section 8)**
+
+- Athlete dates of birth, medical notes and guardian contacts never appear on the public
+  site; they are visible in the admin panel only to roles with `athletes.view`. A minor's
+  photo is hidden publicly until publish consent is recorded.
+- Admin sign-in uses named accounts with server-side sessions; no shared passcodes.
+  Each association only ever sees its own data.
+- Enquiries are saved on the server and follow the admin-configured form (fields can be
+  switched on/off in the panel; the server enforces the same rules).
+- Body text is 15px, labels at least 12px, every image has alt text, pop-ups trap keyboard
+  focus and close with Escape, and both themes meet WCAG AA contrast.
+- Search engines: page titles/descriptions, social-sharing tags, a sitemap (static pages
+  plus published articles), and a friendly 404 page.
+
+## Things to replace before launch
+
+- **Logo and photos** — the current logo and pictures are placeholders. The association
+  must supply the approved logo and real, consented photographs (PRD Section 9, item 8).
+- **Demo facts** — phone numbers, certificates, affiliations, results and the
+  "Verified" badges on sports bodies are sample data marked DEMO. Verify every record
+  and web link before publishing (Section 9, item 4).
+- **Age bands** — categories use Sub-Junior 6–11, Junior 12–17, Senior 18–40+ as of
+  1 January. These are not yet confirmed by the association (Section 9, item 5).
+
+## Decisions still open (PRD Section 9)
+
+1. Calendar settings (`calendar.view`) are included in the Association Admin role as
+   proposed, even though the Events page was removed — confirm in the team meeting.
+2. Navbar, footer and theme stay fixed (platform-side only), as the PRD proposes.
+3. Head coach names are shown on dojo cards — the Balangir spec excluded them; team to confirm.
+4. Photo albums have no cover images/dates yet — add later if wanted.
+
+## Assumptions made
+
+- Website address `https://jharsugudawushu.org` (change with `SITE_URL`).
+- The hero "Register" button links to the Contact enquiry form (online registration is
+  out of scope in this version), and its label is editable.
+- Home previews (latest news, first FAQs, award summary) follow the Home Preview Rules;
+  featured-record pinning field exists in the panel.

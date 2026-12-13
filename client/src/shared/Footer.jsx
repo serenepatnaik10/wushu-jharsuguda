@@ -153,8 +153,16 @@ export function Footer({ sponsors = [], association }) {
                   {activeItems.map((item) => (
                     <article key={item._id || item.name} className="jdwa-surface rounded-lg p-4 flex flex-col gap-1.5">
                       <span className="text-xs font-bold uppercase text-[var(--accent)]">{item.category}</span>
+                      {item.logo ? (
+                        <img src={item.logo} alt={`${item.name} logo`} loading="lazy" className="h-10 w-auto object-contain self-start" />
+                      ) : null}
                       <h5 className="text-sm font-bold text-[var(--text-primary)]">{item.name}</h5>
                       <p className="text-xs text-[var(--text-muted)]">{item.description}</p>
+                      {item.websiteLink && (
+                        <a href={item.websiteLink} target="_blank" rel="noreferrer" className="text-xs font-semibold text-[var(--accent)] hover:underline break-all">
+                          {item.websiteLink}
+                        </a>
+                      )}
                     </article>
                   ))}
                 </div>

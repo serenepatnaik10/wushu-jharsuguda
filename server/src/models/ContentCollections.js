@@ -386,11 +386,12 @@ export const EnquirySubmission = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
-      fullName: { type: String, required: true, trim: true },
-      email: { type: String, required: true, trim: true, lowercase: true },
+      // Required-ness is governed by EnquiryFormConfig toggles (enforced in the public handler).
+      fullName: { type: String, default: '', trim: true },
+      email: { type: String, default: '', trim: true, lowercase: true },
       phone: { type: String, default: '', trim: true },
       enquiryType: { type: String, required: true, trim: true },
-      message: { type: String, required: true, trim: true }
+      message: { type: String, default: '', trim: true }
     },
     { timestamps: true }
   )

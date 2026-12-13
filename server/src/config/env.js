@@ -21,5 +21,6 @@ export const env = {
   emailProvider: process.env.EMAIL_PROVIDER || 'console',
   resendApiKey: process.env.RESEND_API_KEY || '',
   emailFrom: process.env.EMAIL_FROM || 'JDWA <no-reply@jharsugudawushu.org>',
-  defaultAssociationSlug: process.env.DEFAULT_ASSOCIATION_SLUG || 'jharsuguda'
+  defaultAssociationSlug: process.env.DEFAULT_ASSOCIATION_SLUG || 'jharsuguda',
+  siteUrl: (process.env.SITE_URL || 'https://jharsugudawushu.org').replace(/\/$/, '')
 };

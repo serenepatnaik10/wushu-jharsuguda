@@ -1,11 +1,12 @@
 import { ArrowLeft } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useOutletContext, useParams } from 'react-router-dom';
 import { apiRequest } from '../../shared/api.js';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 
 export function ArticleDetailPage() {
   const { id } = useParams();
+  const { openLightbox } = useOutletContext() || {};
   const [article, setArticle] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -58,6 +59,33 @@ export function ArticleDetailPage() {
             <p key={idx}>{p}</p>
           ))}
         </div>
+        {article.additionalPhotos?.length > 0 && (
+          <div className="flex flex-col gap-3 pt-2">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Additional Photographs</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {article.additionalPhotos.map((src, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() =>
+                    openLightbox?.(
+                      { src, title: article.title, description: article.shortSummary, alt: `${article.title} — photo ${idx + 1}` },
+                      article.additionalPhotos.map((s, i) => ({
+                        src: s,
+                        title: article.title,
+                        description: article.shortSummary,
+                        alt: `${article.title} — photo ${i + 1}`
+                      }))
+                    )
+                  }
+                  className="rounded-xl overflow-hidden border border-[var(--border-subtle)] group text-left"
+                >
+                  <img src={src} alt={`${article.title} — photo ${idx + 1}`} loading="lazy" className="w-full h-56 object-cover group-hover:scale-[1.03] transition-transform" />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </article>
   );

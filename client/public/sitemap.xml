@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/</loc></url>
-  <url><loc>/about</loc></url>
-  <url><loc>/dojos</loc></url>
-  <url><loc>/achievements</loc></url>
-  <url><loc>/news</loc></url>
-  <url><loc>/gallery</loc></url>
-  <url><loc>/faqs</loc></url>
-  <url><loc>/community</loc></url>
-  <url><loc>/contact</loc></url>
+  <url><loc>https://jharsugudawushu.org/</loc></url>
+  <url><loc>https://jharsugudawushu.org/about</loc></url>
+  <url><loc>https://jharsugudawushu.org/dojos</loc></url>
+  <url><loc>https://jharsugudawushu.org/achievements</loc></url>
+  <url><loc>https://jharsugudawushu.org/news</loc></url>
+  <url><loc>https://jharsugudawushu.org/gallery</loc></url>
+  <url><loc>https://jharsugudawushu.org/faqs</loc></url>
+  <url><loc>https://jharsugudawushu.org/community</loc></url>
+  <url><loc>https://jharsugudawushu.org/contact</loc></url>
 </urlset>

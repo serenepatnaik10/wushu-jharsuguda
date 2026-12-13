@@ -71,7 +71,7 @@ export function AdminLayout() {
         if (!visibleItems.length) return null;
         return (
           <div key={grp.title} className="flex flex-col gap-1">
-            <span className="px-2 text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">
+            <span className="px-2 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
               {grp.title}
             </span>
             {visibleItems.map((it) => (
@@ -90,7 +90,7 @@ export function AdminLayout() {
 
       {(hasPermission('users.view') || hasPermission('roles.view') || hasPermission('settings.view') || hasPermission('audit.view')) && (
         <div className="flex flex-col gap-1 pt-2 border-t border-[var(--border-subtle)]">
-          <span className="px-2 text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">
+          <span className="px-2 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
             Governance
           </span>
           {(hasPermission('users.view') || hasPermission('roles.view')) && (

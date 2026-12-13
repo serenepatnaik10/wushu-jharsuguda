@@ -35,7 +35,8 @@ export const HeroConfig = mongoose.model(
       stripPhotographs: [photoItemSchema],
       primaryButtonLabel: { type: String, default: 'Explore dojos' },
       primaryButtonLink: { type: String, default: '/dojos' },
-      championshipsButtonLabel: { type: String, default: 'Championships' }
+      championshipsButtonLabel: { type: String, default: 'Championships' },
+      registrationButtonLabel: { type: String, default: 'Register / Enquire' }
     },
     { timestamps: true }
   )

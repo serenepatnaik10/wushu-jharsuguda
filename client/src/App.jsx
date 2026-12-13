@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AdminLayout } from './modules/admin/AdminLayout.jsx';
 import { AdminLoginPage } from './modules/admin/AdminLoginPage.jsx';
 import { AuditLogPage } from './modules/admin/AuditLogPage.jsx';
@@ -18,6 +18,7 @@ import { GalleryPage } from './modules/public/GalleryPage.jsx';
 import { HomePage } from './modules/public/HomePage.jsx';
 import { NewsPage } from './modules/public/NewsPage.jsx';
 import { AuthProvider } from './shared/AuthContext.jsx';
+import { NotFoundPage } from './shared/NotFoundPage.jsx';
 import { PublicLayout } from './shared/PublicLayout.jsx';
 import { ThemeProvider } from './shared/ThemeContext.jsx';
 
@@ -50,7 +51,7 @@ export function App() {
               <Route path="audit-logs" element={<AuditLogPage />} />
             </Route>
 
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </BrowserRouter>
       </AuthProvider>

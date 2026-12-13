@@ -81,7 +81,14 @@ export function CollectionManager() {
   const openCreate = () => {
     const initial = {};
     for (const f of schema.fields) {
-      initial[f.name] = f.defaultValue !== undefined ? f.defaultValue : f.type === 'boolean' ? false : f.type === 'lines' ? [] : '';
+      initial[f.name] =
+        f.defaultValue !== undefined
+          ? f.defaultValue
+          : f.type === 'boolean'
+            ? false
+            : f.type === 'lines' || f.type === 'photoItems'
+              ? []
+              : '';
     }
     setEditingId(null);
     setForm(initial);
@@ -92,7 +99,10 @@ export function CollectionManager() {
   const openEdit = (item) => {
     const initial = {};
     for (const f of schema.fields) {
-      initial[f.name] = item[f.name] ?? '';
+      const v = item[f.name];
+      // Array fields must round-trip as arrays (server zod defaults would otherwise wipe them on save).
+      initial[f.name] =
+        f.type === 'lines' || f.type === 'photoItems' ? (Array.isArray(v) ? v : []) : (v ?? '');
     }
     setEditingId(item._id);
     setForm(initial);
@@ -109,6 +119,8 @@ export function CollectionManager() {
       for (const f of schema.fields) {
         let v = form[f.name];
         if (f.type === 'lookup' && typeof v === 'object' && v?._id) v = v._id;
+        if (f.type === 'lookup' && (v === '' || v === undefined)) v = null;
+        if ((f.type === 'lines' || f.type === 'photoItems') && !Array.isArray(v)) v = [];
         payload[f.name] = v;
       }
 

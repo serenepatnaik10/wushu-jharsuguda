@@ -80,7 +80,13 @@ export const SINGLETON_SCHEMAS = {
       { name: 'stripCaption', label: 'Strip caption', type: 'text' },
       { name: 'primaryButtonLabel', label: 'Primary button label', type: 'text', required: true },
       { name: 'primaryButtonLink', label: 'Primary button link', type: 'text', required: true },
-      { name: 'championshipsButtonLabel', label: 'Championships button label', type: 'text' }
+      { name: 'championshipsButtonLabel', label: 'Championships button label', type: 'text' },
+      { name: 'registrationButtonLabel', label: 'Registration button label (links to Contact enquiries)', type: 'text' },
+      {
+        name: 'stripPhotographs',
+        label: 'Hero strip photographs (each: image URL/upload, title, description, alt text)',
+        type: 'photoItems'
+      }
     ]
   },
   homerules: {
@@ -102,7 +108,12 @@ export const SINGLETON_SCHEMAS = {
       { name: 'visionAndMission', label: 'Vision and mission', type: 'textarea', required: true },
       { name: 'objective01', label: 'Objective 01', type: 'text', required: true },
       { name: 'objective02', label: 'Objective 02', type: 'text', required: true },
-      { name: 'objective03', label: 'Objective 03', type: 'text', required: true }
+      { name: 'objective03', label: 'Objective 03', type: 'text', required: true },
+      {
+        name: 'showcasePhotographs',
+        label: 'Showcase photographs (each: image URL/upload, title, description, alt text)',
+        type: 'photoItems'
+      }
     ]
   },
   traininghub: {
@@ -178,6 +189,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'message', label: 'Ticker message', type: 'text', required: true },
       { name: 'clickAction', label: 'Click action', type: 'select', options: ['Open event', 'Open article', 'Open page'], required: true },
       { name: 'linkedRecordId', label: 'Linked record ID or route', type: 'text' },
+      { name: 'startDate', label: 'Start date (optional, blank = immediately)', type: 'date' },
+      { name: 'endDate', label: 'End date (optional, blank = no expiry)', type: 'date' },
       { name: 'priority', label: 'Priority', type: 'select', options: ['Normal', 'Important', 'Urgent'], defaultValue: 'Normal' },
       { name: 'displayOrder', label: 'Order', type: 'number', defaultValue: 1 },
       { name: 'isVisible', label: 'Show ticker item', type: 'boolean', defaultValue: true }
@@ -225,6 +238,7 @@ export const COLLECTION_SCHEMAS = {
       { name: 'fullName', label: 'Athlete full name', type: 'text', required: true },
       { name: 'dateOfBirth', label: 'Date of birth (YYYY-MM-DD, private)', type: 'text', placeholder: '2010-05-14' },
       { name: 'centreName', label: 'Affiliated dojo / centre', type: 'text', required: true },
+      { name: 'affiliatedDojoId', label: 'Linked dojo record (optional)', type: 'lookup', lookupResource: 'dojos', lookupLabel: 'name' },
       { name: 'primaryDiscipline', label: 'Primary discipline', type: 'text', required: true },
       { name: 'athletePhoto', label: 'Athlete photograph', type: 'image' },
       { name: 'athletePhotoAlt', label: 'Photo alternative text', type: 'text' },
@@ -251,6 +265,7 @@ export const COLLECTION_SCHEMAS = {
       { name: 'disciplinesOffered', label: 'Disciplines offered', type: 'select', options: ['Taolu', 'Sanda', 'Both'], defaultValue: 'Both' },
       { name: 'overview', label: 'Centre overview', type: 'textarea' },
       { name: 'facilities', label: 'Facilities', type: 'textarea' },
+      { name: 'facilityPhotos', label: 'Facility photo URLs (one per line)', type: 'lines' },
       { name: 'mapLocation', label: 'Map bounding box', type: 'text' },
       { name: 'centrePhoto', label: 'Centre photograph', type: 'image' },
       { name: 'centrePhotoAlt', label: 'Photo alternative text', type: 'text' },
@@ -268,6 +283,7 @@ export const COLLECTION_SCHEMAS = {
       { name: 'sessionDate', label: 'Session date', type: 'date', required: true },
       { name: 'timeWindow', label: 'Time window', type: 'text', required: true },
       { name: 'academyName', label: 'Academy / centre', type: 'text', required: true },
+      { name: 'dojoId', label: 'Linked dojo record (optional)', type: 'lookup', lookupResource: 'dojos', lookupLabel: 'name' },
       { name: 'location', label: 'Location', type: 'text', required: true },
       { name: 'assignedCoach', label: 'Assigned coach', type: 'text', required: true },
       { name: 'category', label: 'Category', type: 'text', required: true },
@@ -289,6 +305,7 @@ export const COLLECTION_SCHEMAS = {
       { name: 'activeAchievementYears', label: 'Active achievement years', type: 'text', required: true },
       { name: 'achievementStory', label: 'Achievement story', type: 'textarea', required: true },
       { name: 'awardsReceived', label: 'Awards received (one per line)', type: 'lines' },
+      { name: 'additionalPhotos', label: 'Additional photo URLs (one per line)', type: 'lines' },
       { name: 'certificateProofImage', label: 'Certificate / proof image', type: 'image' },
       { name: 'relatedMediaLink', label: 'Related news or video link', type: 'text' },
       { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
@@ -395,6 +412,7 @@ export const COLLECTION_SCHEMAS = {
     fields: [
       { name: 'name', label: 'Name', type: 'text', required: true },
       { name: 'category', label: 'Category', type: 'select', options: ['Title', 'Gold', 'Supporting Sponsor', 'Training', 'Community Partner', 'Sports Body'], required: true },
+      { name: 'icon', label: 'Icon', type: 'select', options: ['award', 'trophy', 'medal', 'graduation-cap', 'handshake', 'users'], defaultValue: 'award' },
       { name: 'description', label: 'Description', type: 'textarea', required: true },
       { name: 'logo', label: 'Logo image', type: 'image' },
       { name: 'websiteLink', label: 'Website link', type: 'text' },
@@ -414,6 +432,7 @@ export const COLLECTION_SCHEMAS = {
       { name: 'coverPhoto', label: 'Cover photograph', type: 'image' },
       { name: 'coverPhotoAlt', label: 'Cover photo alternative text', type: 'text' },
       { name: 'publicationDate', label: 'Publication date', type: 'date', required: true },
+      { name: 'additionalPhotos', label: 'Additional photo URLs (one per line)', type: 'lines' },
       { name: 'authorSourceLabel', label: 'Author / source label', type: 'text', defaultValue: 'JDWA Editorial Team' },
       { name: 'publicationStatus', label: 'Publication status', type: 'select', options: ['Draft', 'Published', 'Archived'], defaultValue: 'Published' },
       { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }

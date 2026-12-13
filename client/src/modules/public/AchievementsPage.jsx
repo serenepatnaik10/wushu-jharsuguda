@@ -347,6 +347,71 @@ export function AchievementsPage() {
               ))}
             </div>
             <p className="text-sm text-[var(--text-muted)]">{selectedAthlete.achievementStory}</p>
+            {selectedAthlete.awardsReceived?.length > 0 && (
+              <div>
+                <h3 className="text-xs font-bold uppercase text-[var(--accent)] mb-2">Awards Received</h3>
+                <ul className="flex flex-col gap-1 text-sm text-[var(--text-muted)] list-disc pl-5">
+                  {selectedAthlete.awardsReceived.map((a, i) => (
+                    <li key={i}>{a}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {selectedAthlete.additionalPhotos?.length > 0 && (
+              <div>
+                <h3 className="text-xs font-bold uppercase text-[var(--accent)] mb-2">Additional Photographs</h3>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  {selectedAthlete.additionalPhotos.map((src, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() =>
+                        openLightbox(
+                          { src, title: selectedAthlete.name, description: selectedAthlete.achievementStory, alt: selectedAthlete.name },
+                          selectedAthlete.additionalPhotos.map((s) => ({
+                            src: s,
+                            title: selectedAthlete.name,
+                            description: selectedAthlete.achievementStory,
+                            alt: selectedAthlete.name
+                          }))
+                        )
+                      }
+                      className="rounded-lg overflow-hidden border border-[var(--border-subtle)] group text-left"
+                    >
+                      <img src={src} alt={`${selectedAthlete.name} — achievement photograph ${i + 1}`} loading="lazy" className="w-full h-28 object-cover group-hover:scale-[1.03] transition-transform" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {selectedAthlete.certificateProofImage && (
+              <div>
+                <h3 className="text-xs font-bold uppercase text-[var(--accent)] mb-2">Certificate Proof</h3>
+                <button
+                  type="button"
+                  onClick={() =>
+                    openLightbox({
+                      src: selectedAthlete.certificateProofImage,
+                      title: 'Certificate proof',
+                      description: selectedAthlete.achievementStory,
+                      alt: 'Certificate proof image'
+                    })
+                  }
+                  className="rounded-lg overflow-hidden border border-[var(--border-subtle)] group text-left"
+                >
+                  <img src={selectedAthlete.certificateProofImage} alt="Certificate proof" loading="lazy" className="w-full max-h-64 object-cover group-hover:scale-[1.02] transition-transform" />
+                </button>
+              </div>
+            )}
+            {selectedAthlete.relatedMediaLink && (
+              <p className="text-sm">
+                <strong>Related media:</strong>{' '}
+                <a href={selectedAthlete.relatedMediaLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[var(--accent)] font-semibold hover:underline break-all">
+                  <span>{selectedAthlete.relatedMediaLink}</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                </a>
+              </p>
+            )}
             <div>
               <h3 className="text-xs font-bold uppercase text-[var(--accent)] mb-2">Championship Medal History</h3>
               <div className="flex flex-col gap-2">

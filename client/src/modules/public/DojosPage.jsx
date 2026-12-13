@@ -1,10 +1,12 @@
 import { Calendar, Clock, MapPin, Phone, Users } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import { apiRequest } from '../../shared/api.js';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 
 export function DojosPage() {
+  const { openLightbox } = useOutletContext() || {};
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [areaFilter, setAreaFilter] = useState('All');
@@ -115,6 +117,30 @@ export function DojosPage() {
                     )}
                   </div>
                   {d.facilities && <p className="text-xs text-[var(--text-muted)]"><strong>Facilities:</strong> {d.facilities}</p>}
+                  {d.facilityPhotos?.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {d.facilityPhotos.map((src, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() =>
+                            openLightbox?.(
+                              { src, title: d.name, description: d.overview, alt: `${d.name} facility photo ${idx + 1}` },
+                              d.facilityPhotos.map((s, i) => ({
+                                src: s,
+                                title: d.name,
+                                description: d.overview,
+                                alt: `${d.name} facility photo ${i + 1}`
+                              }))
+                            )
+                          }
+                          className="rounded-lg overflow-hidden border border-[var(--border-subtle)] group"
+                        >
+                          <img src={src} alt={`${d.name} facility photo ${idx + 1}`} loading="lazy" className="w-20 h-14 object-cover group-hover:scale-[1.05] transition-transform" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   <div className="flex flex-wrap gap-2 pt-2 mt-auto">
                     <button
                       type="button"

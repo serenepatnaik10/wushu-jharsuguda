@@ -11,6 +11,8 @@ import platformRoutes from './modules/platform/platform.routes.js';
 import publicRoutes from './modules/public/public.routes.js';
 import healthRouter from './routes/health.js';
 import { errorMiddleware } from './shared/errors.js';
+import Association from './models/Association.js';
+import { NewsArticle } from './models/ContentCollections.js';
 
 export function createApp() {
   const app = express();
@@ -40,6 +42,41 @@ export function createApp() {
   app.use('/api/admin', cmsRoutes);
   app.use('/api/admin', mediaRoutes);
   app.use('/api/platform', platformRoutes);
+
+  // Dynamic sitemap: static pages + published news articles (SEO, PRD Section 6.11).
+  app.get('/sitemap.xml', async (_req, res) => {
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const urls = [
+      '/',
+      '/about',
+      '/dojos',
+      '/achievements',
+      '/news',
+      '/gallery',
+      '/faqs',
+      '/community',
+      '/contact'
+    ];
+    try {
+      const assoc = await Association.findOne({ slug: env.defaultAssociationSlug, isActive: true }).select('_id').lean();
+      if (assoc) {
+        const articles = await NewsArticle.find({
+          associationId: assoc._id,
+          isVisible: true,
+          publicationStatus: 'Published'
+        })
+          .select('_id updatedAt')
+          .lean();
+        urls.push(...articles.map((a) => `/news/${a._id}`));
+      }
+    } catch {
+      // Database unavailable: still serve the static pages so crawlers never get a 500.
+    }
+    const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+      .map((u) => `  <url><loc>${esc(env.siteUrl + u)}</loc></url>`)
+      .join('\n')}\n</urlset>\n`;
+    res.type('application/xml').send(body);
+  });
 
   app.use((_req, res) => {
     res.status(404).json({ error: 'Endpoint not found.' });

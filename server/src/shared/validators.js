@@ -10,12 +10,20 @@ export const changePasswordSchema = z.object({
   newPassword: z.string().min(8, 'New password must be at least 8 characters.')
 });
 
+// Base shape only: which fields are required depends on EnquiryFormConfig
+// (fullNameEnabled / emailEnabled / messageEnabled), enforced in the enquiry handler.
 export const enquirySubmissionSchema = z.object({
-  fullName: z.string().trim().min(2, 'Full name must be at least 2 characters.').max(120),
-  email: z.string().trim().email('Valid email address is required.').max(160),
+  fullName: z.string().trim().max(120).optional().default(''),
+  email: z
+    .string()
+    .trim()
+    .max(160)
+    .refine((v) => v === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'Valid email address is required when provided.')
+    .optional()
+    .default(''),
   phone: z.string().trim().max(30).optional().default(''),
-  enquiryType: z.string().trim().min(2, 'Please select an enquiry type.').max(100),
-  message: z.string().trim().min(10, 'Message must be at least 10 characters.').max(2000)
+  enquiryType: z.string().trim().max(100).optional().default(''),
+  message: z.string().trim().max(2000).optional().default('')
 });
 
 export const roleSchema = z.object({
@@ -81,7 +89,8 @@ export const cmsSchemas = {
     stripPhotographs: z.array(photoItemSchema).optional().default([]),
     primaryButtonLabel: z.string().trim().min(1),
     primaryButtonLink: z.string().trim().min(1),
-    championshipsButtonLabel: z.string().trim().optional().default('Championships')
+    championshipsButtonLabel: z.string().trim().optional().default('Championships'),
+    registrationButtonLabel: z.string().trim().optional().default('Register / Enquire')
   }),
   homerules: z.object({
     latestNewsCardsShown: z.coerce.number().int().min(1).max(12),
