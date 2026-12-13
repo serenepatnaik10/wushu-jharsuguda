@@ -1,0 +1,64 @@
+import { ArrowLeft } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { apiRequest } from '../../shared/api.js';
+import { SEOHead } from '../../shared/SEOHead.jsx';
+
+export function ArticleDetailPage() {
+  const { id } = useParams();
+  const [article, setArticle] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    apiRequest(`/api/public/news/${id}`)
+      .then((res) => setArticle(res.article))
+      .catch((err) => setError(err.message || 'Article not found.'))
+      .finally(() => setLoading(false));
+  }, [id]);
+
+  if (loading) {
+    return <div className="max-w-4xl mx-auto px-4 py-16 text-sm text-[var(--text-muted)]">Loading article…</div>;
+  }
+
+  if (error || !article) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 py-16 flex flex-col gap-4">
+        <p className="text-base font-semibold">{error || 'Article not found.'}</p>
+        <Link to="/news" className="jdwa-btn-outline w-fit px-4 py-2 rounded-lg text-sm">
+          ← Back to News
+        </Link>
+      </div>
+    );
+  }
+
+  const paragraphs = (article.fullArticleBody || article.shortSummary || '').split(/\n\s*\n/).filter(Boolean);
+
+  return (
+    <article className="py-14">
+      <SEOHead title={article.title} description={article.shortSummary} />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col gap-6">
+        <Link to="/news" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline w-fit">
+          <ArrowLeft className="w-4 h-4" /> Back to News
+        </Link>
+        <div className="flex flex-col gap-2">
+          <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+            {article.category} • {article.displayMonthYear} • {article.authorSourceLabel}
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)]">{article.title}</h1>
+          <p className="font-editorial text-lg text-[var(--text-muted)]">{article.shortSummary}</p>
+        </div>
+        <img
+          src={article.coverPhoto || '/images/group-practice.svg'}
+          alt={article.coverPhotoAlt || article.title}
+          className="w-full max-h-[420px] object-cover rounded-xl border border-[var(--border-subtle)]"
+        />
+        <div className="flex flex-col gap-4 text-base text-[var(--text-primary)] leading-relaxed">
+          {paragraphs.map((p, idx) => (
+            <p key={idx}>{p}</p>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+}

@@ -1,18 +1,13 @@
-import 'dotenv/config';
-import express from 'express';
+import { createApp } from './app.js';
 import { connectDB } from './config/db.js';
-import healthRouter from './routes/health.js';
+import { env } from './config/env.js';
 
-const app = express();
-const port = process.env.PORT || 4000;
+const app = createApp();
 
-app.use(express.json());
-app.use('/api/health', healthRouter);
-
-connectDB(process.env.MONGODB_URI)
+connectDB(env.mongodbUri)
   .then(() => {
-    app.listen(port, () => {
-      console.log(`Server running on http://localhost:${port}`);
+    app.listen(env.port, () => {
+      console.log(`JDWA server running on http://localhost:${env.port}`);
     });
   })
   .catch((err) => {
