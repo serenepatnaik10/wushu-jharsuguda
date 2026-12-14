@@ -25,7 +25,7 @@ export function DocumentsModal({ docModal, certificates, affiliations, sportsBod
                 className="p-4 rounded-xl bg-[var(--bg-band)] border-2 border-[var(--border-strong)] text-left flex flex-col gap-1 hover:scale-[1.01] transition-transform"
               >
                 <div className="flex justify-between text-xs font-bold text-[var(--accent)]">
-                  <span>{cert.certificateCode || 'CERT'}</span>
+                  {cert.certificateCode && <span>{cert.certificateCode}</span>}
                   {cert.isDemo && <DemoLabel />}
                 </div>
                 <h3 className="text-sm font-bold text-[var(--text-primary)]">{cert.title}</h3>

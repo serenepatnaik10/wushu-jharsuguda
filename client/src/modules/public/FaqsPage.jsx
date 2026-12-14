@@ -8,10 +8,9 @@ import { DemoLabel } from '../../shared/DemoLabel.jsx';
 import { safeUrl } from '../../shared/safeUrl.js';
 import { useAsyncData } from '../../shared/useAsyncData.js';
 
-const FAQ_CATS = ['All', 'Introduction & History', 'Styles & Techniques', 'Training, Safety & Equipment', 'Competitions & Rules', 'Achievements'];
-
 export function FaqsPage() {
-  const { openLightbox } = useOutletContext();
+  const { openLightbox, siteData } = useOutletContext() || {};
+  const seo = siteData?.seo || {};
   const { data, loading, error, retry } = useAsyncData(getFaqs, []);
   const [category, setCategory] = useState('All');
   const [search, setSearch] = useState('');
@@ -24,6 +23,8 @@ export function FaqsPage() {
       return catOk && qOk;
     });
   }, [data, category, search]);
+
+  const faqCats = useMemo(() => ['All', ...(data?.categories || [])], [data]);
 
   if (loading || error) {
     return (
@@ -40,7 +41,7 @@ export function FaqsPage() {
 
   return (
     <div>
-      <SEOHead title="FAQs" description="Frequently asked questions about Wushu training, Taolu, Sanda, safety gear, age categories, and competitions in Jharsuguda." />
+      <SEOHead title={seo.faqsTitle || ''} description={seo.faqsDescription || ''} />
 
       <section className="py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col gap-8">
@@ -59,7 +60,7 @@ export function FaqsPage() {
           />
 
           <div className="flex flex-wrap gap-2">
-            {FAQ_CATS.map((cat) => (
+            {faqCats.map((cat) => (
               <button
                 key={cat}
                 type="button"

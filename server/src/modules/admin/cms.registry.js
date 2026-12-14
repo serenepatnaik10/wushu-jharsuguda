@@ -1,4 +1,16 @@
-import { HeroConfig, HomePreviewRules, AboutConfig, TrainingHubConfig, MedalStatsConfig, PartnersSummary, ContactInfo, MapConfig, EnquiryFormConfig } from '../../models/ContentSingletons.js';
+import {
+  HeroConfig,
+  HomePreviewRules,
+  AboutConfig,
+  TrainingHubConfig,
+  MedalStatsConfig,
+  PartnersSummary,
+  ContactInfo,
+  MapConfig,
+  EnquiryFormConfig,
+  SeoConfig,
+  FaqConfig,
+} from '../../models/ContentSingletons.js';
 import {
   TickerItem,
   Member,
@@ -34,6 +46,8 @@ export const SINGLETON_RESOURCES = {
   contact: { model: ContactInfo, schema: cmsSchemas.contact, label: 'Contact Details' },
   map: { model: MapConfig, schema: cmsSchemas.map, label: 'Map Configuration' },
   enquiryform: { model: EnquiryFormConfig, schema: cmsSchemas.enquiryform, label: 'Enquiry Form Settings' },
+  seo: { model: SeoConfig, schema: cmsSchemas.seo, label: 'SEO Titles & Descriptions' },
+  faqconfig: { model: FaqConfig, schema: cmsSchemas.faqconfig, label: 'FAQ Categories' },
 };
 
 export const COLLECTION_RESOURCES = {

@@ -34,6 +34,8 @@ export const SECTION_SPECS = [
   { key: 'faqs', label: 'FAQs', type: 'many', actions: ['view', 'create', 'edit', 'hide', 'delete'], assocAdminDefault: true },
   { key: 'quiz', label: 'Wushu Quiz', type: 'many', actions: ['view', 'create', 'edit', 'hide', 'delete'], assocAdminDefault: true },
   { key: 'homerules', label: 'Home Page Preview Rules', type: 'one', actions: ['view', 'edit'], assocAdminDefault: true },
+  { key: 'seo', label: 'SEO Titles & Descriptions', type: 'one', actions: ['view', 'edit'], assocAdminDefault: true },
+  { key: 'faqconfig', label: 'FAQ Categories', type: 'one', actions: ['view', 'edit'], assocAdminDefault: true },
   // Platform & admin governance permissions
   { key: 'media', label: 'Media Uploads', type: 'platform', actions: ['upload'], assocAdminDefault: true },
   { key: 'users', label: 'Admin Users', type: 'platform', actions: ['view', 'create', 'edit', 'delete'], assocAdminDefault: false },

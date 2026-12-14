@@ -6,9 +6,9 @@ export function HeroSection({ hero, openLightbox }) {
   const heroLightboxItems = [
     {
       src: safeUrl(hero.heroShowcasePhoto) || '/images/hero-kick.svg',
-      title: hero.heroPhotoTitle || 'Wushu Athlete — High Side Kick',
+      title: hero.heroPhotoTitle || '',
       description: hero.heroPhotoDescription || '',
-      alt: hero.heroPhotoAlt || 'Wushu athlete',
+      alt: hero.heroPhotoAlt || hero.heroPhotoTitle || '',
     },
     ...(hero.stripPhotographs || []).map((p) => ({
       src: safeUrl(p.url),
@@ -25,26 +25,34 @@ export function HeroSection({ hero, openLightbox }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 flex flex-col gap-5">
-              <span className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">{hero.topTagline || 'DISCIPLINE. COURAGE. COMMUNITY.'}</span>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl uppercase leading-tight">
-                <span className="block text-[var(--text-primary)]">{hero.headlineLine1 || 'ROOTED IN DISCIPLINE.'}</span>
-                <span className="block text-[var(--accent)]">{hero.headlineLine2 || 'BUILT FOR GREATNESS.'}</span>
-              </h1>
-              <p className="font-editorial text-lg text-[var(--text-primary)]">{hero.associationSubtitle || 'Jharsuguda District Wushu Association'}</p>
-              <p className="text-base text-[var(--text-muted)] max-w-xl">{hero.introDescription}</p>
+              {hero.topTagline && <span className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">{hero.topTagline}</span>}
+              {(hero.headlineLine1 || hero.headlineLine2) && (
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl uppercase leading-tight">
+                  {hero.headlineLine1 && <span className="block text-[var(--text-primary)]">{hero.headlineLine1}</span>}
+                  {hero.headlineLine2 && <span className="block text-[var(--accent)]">{hero.headlineLine2}</span>}
+                </h1>
+              )}
+              {hero.associationSubtitle && <p className="font-editorial text-lg text-[var(--text-primary)]">{hero.associationSubtitle}</p>}
+              {hero.introDescription && <p className="text-base text-[var(--text-muted)] max-w-xl">{hero.introDescription}</p>}
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link to={safeUrl(hero.primaryButtonLink) || '/dojos'} className="jdwa-btn-primary inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm">
-                  <span>{hero.primaryButtonLabel || 'Explore dojos'}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
-                <Link to="/achievements" className="jdwa-btn-outline inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm">
-                  <Trophy className="w-4 h-4" />
-                  <span>{hero.championshipsButtonLabel || 'Championships'}</span>
-                </Link>
-                <Link to="/contact" className="jdwa-btn-outline inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm">
-                  <span>{hero.registrationButtonLabel || 'Register / Enquire'}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
+                {hero.primaryButtonLabel && (
+                  <Link to={safeUrl(hero.primaryButtonLink) || '/dojos'} className="jdwa-btn-primary inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm">
+                    <span>{hero.primaryButtonLabel}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                )}
+                {hero.championshipsButtonLabel && (
+                  <Link to="/achievements" className="jdwa-btn-outline inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm">
+                    <Trophy className="w-4 h-4" />
+                    <span>{hero.championshipsButtonLabel}</span>
+                  </Link>
+                )}
+                {hero.registrationButtonLabel && (
+                  <Link to="/contact" className="jdwa-btn-outline inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm">
+                    <span>{hero.registrationButtonLabel}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </Link>
+                )}
               </div>
             </div>
 
@@ -52,7 +60,7 @@ export function HeroSection({ hero, openLightbox }) {
               <button type="button" onClick={() => openLightbox(heroLightboxItems[0], heroLightboxItems)} className="group w-full jdwa-surface rounded-xl p-2 text-left overflow-hidden">
                 <img
                   src={safeUrl(hero.heroShowcasePhoto) || '/images/hero-kick.svg'}
-                  alt={hero.heroPhotoAlt || 'Wushu athlete in red silk uniform performing a high side kick'}
+                  alt={hero.heroPhotoAlt || hero.heroPhotoTitle || ''}
                   className="w-full aspect-[4/3] object-cover rounded-lg group-hover:scale-[1.02] transition-transform duration-200"
                 />
               </button>
@@ -62,15 +70,19 @@ export function HeroSection({ hero, openLightbox }) {
           {/* Hero Strip */}
           <div className="flex flex-col gap-4 pt-6 border-t border-[var(--border-subtle)]">
             <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-bold uppercase tracking-wider">
-              <span className="text-[var(--accent)]">{hero.stripLocationLabel || 'JHARSUGUDA, ODISHA'}</span>
-              <span aria-hidden="true" className="text-[var(--text-muted)]">
-                /
-              </span>
-              <span className="text-[var(--text-primary)]">{hero.stripDisciplinesLabel || 'SANDA + TAOLU'}</span>
-              <span aria-hidden="true" className="text-[var(--text-muted)]">
-                /
-              </span>
-              <span className="text-[var(--accent)]">{hero.stripMottoLabel || 'STRENGTH THROUGH PRACTICE'}</span>
+              {hero.stripLocationLabel && <span className="text-[var(--accent)]">{hero.stripLocationLabel}</span>}
+              {hero.stripLocationLabel && hero.stripDisciplinesLabel && (
+                <span aria-hidden="true" className="text-[var(--text-muted)]">
+                  /
+                </span>
+              )}
+              {hero.stripDisciplinesLabel && <span className="text-[var(--text-primary)]">{hero.stripDisciplinesLabel}</span>}
+              {hero.stripDisciplinesLabel && hero.stripMottoLabel && (
+                <span aria-hidden="true" className="text-[var(--text-muted)]">
+                  /
+                </span>
+              )}
+              {hero.stripMottoLabel && <span className="text-[var(--accent)]">{hero.stripMottoLabel}</span>}
             </div>
 
             {hero.stripPhotographs?.length > 0 && (

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { DemoLabel } from '../../../shared/DemoLabel.jsx';
 import { safeUrl } from '../../../shared/safeUrl.js';
 
-export function LatestNewsPreview({ latestNews }) {
+export function LatestNewsPreview({ latestNews, homeRules = {} }) {
   return (
     <>
       {/* LATEST NEWS PREVIEW */}
@@ -11,13 +11,15 @@ export function LatestNewsPreview({ latestNews }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">02 / FROM THE COMMUNITY</span>
-              <h2 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">The latest from the mat.</h2>
+              {homeRules.latestNewsEyebrow && <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">{homeRules.latestNewsEyebrow}</span>}
+              {homeRules.latestNewsHeading && <h2 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">{homeRules.latestNewsHeading}</h2>}
             </div>
-            <Link to="/news" className="jdwa-btn-outline inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm">
-              <span>All News &amp; Calendar</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
+            {homeRules.latestNewsLinkLabel && (
+              <Link to="/news" className="jdwa-btn-outline inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm">
+                <span>{homeRules.latestNewsLinkLabel}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            )}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {latestNews.map((art) => (

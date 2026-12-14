@@ -1,3 +1,4 @@
+import { useOutletContext } from 'react-router-dom';
 import { getNews } from '../../services/publicApi.js';
 import { LoadState } from '../../shared/LoadState.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
@@ -6,6 +7,8 @@ import { EventsCalendar } from './news/EventsCalendar.jsx';
 import { NewsSection } from './news/NewsSection.jsx';
 
 export function NewsPage() {
+  const { siteData } = useOutletContext() || {};
+  const seo = siteData?.seo || {};
   const { data, loading, error, retry } = useAsyncData(getNews, []);
 
   if (loading || error) {
@@ -14,7 +17,7 @@ export function NewsPage() {
 
   return (
     <div>
-      <SEOHead title="News & Competition Calendar" description="Read updates from Jharsuguda District Wushu Association and browse upcoming district competitions." />
+      <SEOHead title={seo.newsTitle || ''} description={seo.newsDescription || ''} />
 
       {/* News Section */}
       <NewsSection articles={data?.articles || []} />

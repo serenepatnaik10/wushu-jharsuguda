@@ -54,6 +54,14 @@ export const HomePreviewRules = mongoose.model(
       awardsNamedInSummary: { type: Number, default: 3, min: 1, max: 20 },
       featuredRecordId: { type: String, default: '' },
       galleryAndMemberOrder: { type: Number, default: 1 },
+      latestNewsEyebrow: { type: String, default: '02 / FROM THE COMMUNITY' },
+      latestNewsHeading: { type: String, default: 'The latest from the mat.' },
+      latestNewsLinkLabel: { type: String, default: 'All News & Calendar' },
+      dojosEyebrow: { type: String, default: '04 / TRAINING CENTRES' },
+      dojosHeading: { type: String, default: 'Affiliated Dojos' },
+      faqsEyebrow: { type: String, default: '05 / QUICK ANSWERS' },
+      faqsHeading: { type: String, default: 'Curious About Wushu?' },
+      quizLinkLabel: { type: String, default: 'Take the Wushu Quiz' },
     },
     { timestamps: true },
   ),
@@ -72,6 +80,7 @@ export const AboutConfig = mongoose.model(
       objective01: { type: String, default: 'Make Wushu accessible' },
       objective02: { type: String, default: 'Support athletes and coaches' },
       objective03: { type: String, default: 'Build a culture of sportsmanship' },
+      athleteCategoryLabels: { type: [String], default: ['Sub-Junior', 'Junior', 'Senior', 'Needs Updating'] },
       showcasePhotographs: [photoItemSchema],
     },
     { timestamps: true },
@@ -172,6 +181,50 @@ export const EnquiryFormConfig = mongoose.model(
       submitButtonLabel: { type: String, default: 'Send message' },
       successMessage: { type: String, default: 'Thank you — your enquiry has been recorded.' },
       recipientEmail: { type: String, default: '' },
+    },
+    { timestamps: true },
+  ),
+);
+
+export const SeoConfig = mongoose.model(
+  'SeoConfig',
+  new mongoose.Schema(
+    {
+      ...assocField,
+      isDemo: { type: Boolean, default: false },
+      homeTitle: { type: String, default: '' },
+      homeDescription: { type: String, default: '' },
+      aboutTitle: { type: String, default: '' },
+      aboutDescription: { type: String, default: '' },
+      dojosTitle: { type: String, default: '' },
+      dojosDescription: { type: String, default: '' },
+      achievementsTitle: { type: String, default: '' },
+      achievementsDescription: { type: String, default: '' },
+      newsTitle: { type: String, default: '' },
+      newsDescription: { type: String, default: '' },
+      galleryTitle: { type: String, default: '' },
+      galleryDescription: { type: String, default: '' },
+      faqsTitle: { type: String, default: '' },
+      faqsDescription: { type: String, default: '' },
+      contactTitle: { type: String, default: '' },
+      contactDescription: { type: String, default: '' },
+      communityTitle: { type: String, default: '' },
+      communityDescription: { type: String, default: '' },
+    },
+    { timestamps: true },
+  ),
+);
+
+export const FaqConfig = mongoose.model(
+  'FaqConfig',
+  new mongoose.Schema(
+    {
+      ...assocField,
+      isDemo: { type: Boolean, default: false },
+      categories: {
+        type: [String],
+        default: ['Introduction & History', 'Styles & Techniques', 'Training, Safety & Equipment', 'Competitions & Rules', 'Achievements'],
+      },
     },
     { timestamps: true },
   ),

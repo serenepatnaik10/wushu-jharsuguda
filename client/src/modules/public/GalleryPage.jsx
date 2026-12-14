@@ -10,7 +10,8 @@ import { safeUrl } from '../../shared/safeUrl.js';
 import { useAsyncData } from '../../shared/useAsyncData.js';
 
 export function GalleryPage() {
-  const { openLightbox } = useOutletContext();
+  const { openLightbox, siteData } = useOutletContext() || {};
+  const seo = siteData?.seo || {};
   const { data, loading, error, retry } = useAsyncData(getGallery, []);
   const [albumCat, setAlbumCat] = useState('All');
   const [selectedVideo, setSelectedVideo] = useState(null);
@@ -38,7 +39,7 @@ export function GalleryPage() {
 
   return (
     <div>
-      <SEOHead title="Gallery — Photos & Videos" description="Explore photographs and video highlights from Jharsuguda District Wushu Association championships and training sessions." />
+      <SEOHead title={seo.galleryTitle || ''} description={seo.galleryDescription || ''} />
 
       <section className="py-16 border-b border-[var(--border-subtle)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">

@@ -125,9 +125,11 @@ export function DojoDirectory({ dojos, openLightbox, onViewMap, onContact }) {
                     <button type="button" onClick={() => onViewMap(d)} className="jdwa-btn-outline inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs">
                       <MapPin className="w-3.5 h-3.5" /> View location
                     </button>
-                    <button type="button" onClick={() => onContact(d)} className="jdwa-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs">
-                      {d.contactButtonLabel || 'Contact centre'}
-                    </button>
+                    {d.contactButtonLabel && (
+                      <button type="button" onClick={() => onContact(d)} className="jdwa-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs">
+                        {d.contactButtonLabel}
+                      </button>
+                    )}
                   </div>
                 </div>
               </article>

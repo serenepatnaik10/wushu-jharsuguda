@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { DemoLabel } from '../../../shared/DemoLabel.jsx';
 import { safeUrl } from '../../../shared/safeUrl.js';
 
-export function AthletesSection({ athletes, ageReferenceYear }) {
+export function AthletesSection({ athletes, ageReferenceYear, athleteCategories = [] }) {
   const [athleteCat, setAthleteCat] = useState('All');
   const [athleteSearch, setAthleteSearch] = useState('');
 
@@ -17,7 +17,7 @@ export function AthletesSection({ athletes, ageReferenceYear }) {
     });
   }, [athletes, athleteCat, athleteSearch]);
 
-  const categories = ['All', 'Sub-Junior', 'Junior', 'Senior', 'Needs Updating'];
+  const categories = ['All', ...athleteCategories.map((c) => (typeof c === 'string' ? c : c.value || c.label)).filter(Boolean)];
 
   return (
     <>

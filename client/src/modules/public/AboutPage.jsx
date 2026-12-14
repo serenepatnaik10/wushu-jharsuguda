@@ -11,7 +11,8 @@ import { CoachesSection } from './about/CoachesSection.jsx';
 import { MembersSection } from './about/MembersSection.jsx';
 
 export function AboutPage() {
-  const { openLightbox } = useOutletContext();
+  const { openLightbox, siteData } = useOutletContext() || {};
+  const seo = siteData?.seo || {};
   const { data, loading, error, retry } = useAsyncData(getAbout, []);
   const [selectedMember, setSelectedMember] = useState(null);
   const [selectedCoach, setSelectedCoach] = useState(null);
@@ -27,12 +28,12 @@ export function AboutPage() {
 
   return (
     <div>
-      <SEOHead title="About, Members & Athletes" description="Learn about Jharsuguda District Wushu Association, our executive committee, coaches, and registered athletes." />
+      <SEOHead title={seo.aboutTitle || ''} description={seo.aboutDescription || ''} />
 
       <AboutStory about={about} openLightbox={openLightbox} />
       <MembersSection members={members} onSelectMember={setSelectedMember} />
       <CoachesSection coaches={coaches} onSelectCoach={setSelectedCoach} />
-      <AthletesSection athletes={athletes} ageReferenceYear={data?.ageReferenceYear} />
+      <AthletesSection athletes={athletes} ageReferenceYear={data?.ageReferenceYear} athleteCategories={data?.athleteCategories || []} />
 
       <AboutModals selectedMember={selectedMember} selectedCoach={selectedCoach} onCloseMember={() => setSelectedMember(null)} onCloseCoach={() => setSelectedCoach(null)} />
     </div>

@@ -1,5 +1,6 @@
 import { Award, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import { getQuiz } from '../../services/publicApi.js';
 import { LoadState } from '../../shared/LoadState.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
@@ -9,6 +10,8 @@ import { useAsyncData } from '../../shared/useAsyncData.js';
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 export function CommunityPage() {
+  const { siteData } = useOutletContext() || {};
+  const seo = siteData?.seo || {};
   const { data, loading, error, retry } = useAsyncData(async () => (await getQuiz()).questions || [], []);
   const questions = data || [];
   const [difficulty, setDifficulty] = useState('Beginner');
@@ -43,7 +46,7 @@ export function CommunityPage() {
 
   return (
     <section className="py-16">
-      <SEOHead title="Community — Wushu Quiz" description="Test your knowledge of Taolu, Sanda, Wushu rules, and terminology with the JDWA interactive Wushu quiz." />
+      <SEOHead title={seo.communityTitle || ''} description={seo.communityDescription || ''} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col gap-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>

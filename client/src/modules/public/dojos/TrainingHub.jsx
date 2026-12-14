@@ -16,7 +16,7 @@ export function TrainingHub({ hub, summary, sessions, onSelectSession }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">TRAINING HUB &amp; SCHEDULES</span>
-            <h2 className="font-display text-3xl text-[var(--text-primary)] mt-1">{hub.panelHeading || 'Training Centres, Schedules & Sessions'}</h2>
+            {hub.panelHeading && <h2 className="font-display text-3xl text-[var(--text-primary)] mt-1">{hub.panelHeading}</h2>}
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">

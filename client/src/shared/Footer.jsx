@@ -42,12 +42,14 @@ export function Footer({ sponsors = [], association }) {
               <img src="/images/logo-jdwa.svg" alt="JDWA Logo" className="w-9 h-9 rounded-lg" />
               <span className="font-display text-2xl text-[var(--accent)]">{association?.shortCode || 'JDWA'}</span>
             </div>
-            <p className="text-base font-semibold text-[var(--text-primary)]">{association?.name || 'Jharsuguda District Wushu Association'}</p>
-            <p className="text-sm text-[var(--text-muted)]">
-              Discipline. Courage. Community.
-              <br />
-              {association?.district || 'Jharsuguda'}, {association?.state || 'Odisha'}, India.
-            </p>
+            {association?.name && <p className="text-base font-semibold text-[var(--text-primary)]">{association.name}</p>}
+            {(association?.district || association?.state) && (
+              <p className="text-sm text-[var(--text-muted)]">
+                Discipline. Courage. Community.
+                <br />
+                {[association?.district, association?.state].filter(Boolean).join(', ')}, India.
+              </p>
+            )}
           </div>
 
           <div className="flex flex-col gap-2">

@@ -22,9 +22,11 @@ router.get(
     ]);
 
     const safeAthletes = athletes.map((a) => computeAthletePublicSummary(a, ageRules));
+    const athleteCategories = (about?.athleteCategoryLabels || []).map((label) => ({ value: label, label }));
 
     res.json({
       about,
+      athleteCategories,
       members,
       coaches,
       athletes: safeAthletes,

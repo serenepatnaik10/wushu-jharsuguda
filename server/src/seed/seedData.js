@@ -24,12 +24,36 @@ import {
   TickerItem,
   TrainingSession,
 } from '../models/ContentCollections.js';
-import { AboutConfig, ContactInfo, EnquiryFormConfig, HeroConfig, HomePreviewRules, MapConfig, MedalStatsConfig, PartnersSummary, TrainingHubConfig } from '../models/ContentSingletons.js';
+import {
+  AboutConfig,
+  ContactInfo,
+  EnquiryFormConfig,
+  FaqConfig,
+  HeroConfig,
+  HomePreviewRules,
+  MapConfig,
+  MedalStatsConfig,
+  PartnersSummary,
+  SeoConfig,
+  TrainingHubConfig,
+} from '../models/ContentSingletons.js';
 import PlatformSettings from '../models/PlatformSettings.js';
 import Role from '../models/Role.js';
 import User from '../models/User.js';
 import { FIXED_EVENTS } from './data/fixedEvents.js';
-import { ABOUT_CONFIG, CONTACT_INFO, ENQUIRY_FORM_CONFIG, HERO_CONFIG, HOME_PREVIEW_RULES, MAP_CONFIG, MEDAL_STATS_CONFIG, PARTNERS_SUMMARY, TRAINING_HUB_CONFIG } from './data/singletons.js';
+import {
+  ABOUT_CONFIG,
+  CONTACT_INFO,
+  ENQUIRY_FORM_CONFIG,
+  FAQ_CONFIG,
+  HERO_CONFIG,
+  HOME_PREVIEW_RULES,
+  MAP_CONFIG,
+  MEDAL_STATS_CONFIG,
+  PARTNERS_SUMMARY,
+  SEO_CONFIG,
+  TRAINING_HUB_CONFIG,
+} from './data/singletons.js';
 import { DOJOS, buildSessions } from './data/dojosData.js';
 import { COACHES, MEMBERS } from './data/peopleData.js';
 import { buildAthletes } from './data/athletesData.js';
@@ -119,6 +143,8 @@ async function markSeededRecordsAsDemo(associationId) {
     ContactInfo.updateMany(filter, update),
     MapConfig.updateMany(filter, update),
     EnquiryFormConfig.updateMany(filter, update),
+    SeoConfig.updateMany(filter, update),
+    FaqConfig.updateMany(filter, update),
     Association.updateOne({ _id: associationId }, update),
     User.updateMany({ email: { $in: DEMO_STARTER_EMAILS } }, update),
   ]);
@@ -239,6 +265,8 @@ export async function seedAssociationData({ demoPassword } = {}) {
   await ContactInfo.create({ associationId, ...CONTACT_INFO });
   await MapConfig.create({ associationId, ...MAP_CONFIG });
   await EnquiryFormConfig.create({ associationId, ...ENQUIRY_FORM_CONFIG });
+  await SeoConfig.create({ associationId, ...SEO_CONFIG });
+  await FaqConfig.create({ associationId, ...FAQ_CONFIG });
 
   // 6. Dojos (2 listed centres)
   const dojos = await Dojo.insertMany(DOJOS.map((record) => ({ associationId, ...record })));

@@ -69,7 +69,7 @@ describe('CMS config consistency (client menu vs schemas)', () => {
   });
 
   it('covers the PRD Section 6 sections', () => {
-    const expectedSingletons = ['hero', 'homerules', 'about', 'traininghub', 'medalstats', 'partners', 'contact', 'map', 'enquiryform'];
+    const expectedSingletons = ['hero', 'homerules', 'about', 'traininghub', 'medalstats', 'partners', 'contact', 'map', 'enquiryform', 'seo', 'faqconfig'];
     const expectedCollections = [
       'ticker',
       'members',

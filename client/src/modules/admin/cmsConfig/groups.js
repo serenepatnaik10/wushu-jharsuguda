@@ -5,6 +5,7 @@ export const ADMIN_GROUPS = [
       { key: 'hero', kind: 'singleton', label: 'Hero Section' },
       { key: 'ticker', kind: 'collection', label: 'Latest Updates Ticker' },
       { key: 'homerules', kind: 'singleton', label: 'Home Preview Rules' },
+      { key: 'seo', kind: 'singleton', label: 'SEO Titles & Descriptions' },
     ],
   },
   {
@@ -47,6 +48,7 @@ export const ADMIN_GROUPS = [
       { key: 'videos', kind: 'collection', label: 'Gallery Videos' },
       { key: 'albums', kind: 'collection', label: 'Photo Albums' },
       { key: 'faqs', kind: 'collection', label: 'FAQs' },
+      { key: 'faqconfig', kind: 'singleton', label: 'FAQ Categories' },
       { key: 'quiz', kind: 'collection', label: 'Wushu Quiz' },
     ],
   },

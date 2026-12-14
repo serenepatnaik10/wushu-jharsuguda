@@ -6,8 +6,8 @@ export function AchievementStats({ cfg, stats, championships, awards, onOpenCham
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">ATHLETE ACHIEVEMENTS</span>
-          <h1 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">{cfg.statisticsHeading || 'Championships & Medal Statistics'}</h1>
-          <p className="text-sm text-[var(--text-muted)] mt-1">{cfg.introductoryText}</p>
+          {cfg.statisticsHeading && <h1 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">{cfg.statisticsHeading}</h1>}
+          {cfg.introductoryText && <p className="text-sm text-[var(--text-muted)] mt-1">{cfg.introductoryText}</p>}
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={onOpenChampionships} className="jdwa-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm">

@@ -14,7 +14,8 @@ import { DocumentsModal } from './achievements/DocumentsModal.jsx';
 import { RecognitionSection } from './achievements/RecognitionSection.jsx';
 
 export function AchievementsPage() {
-  const { openLightbox } = useOutletContext();
+  const { openLightbox, siteData } = useOutletContext() || {};
+  const seo = siteData?.seo || {};
   const { data, loading, error, retry } = useAsyncData(getAchievements, []);
   const [selectedAthlete, setSelectedAthlete] = useState(null);
   const [champsHubOpen, setChampsHubOpen] = useState(false);
@@ -39,10 +40,7 @@ export function AchievementsPage() {
 
   return (
     <div>
-      <SEOHead
-        title="Achievements, Awards & Recognition"
-        description="View Jharsuguda District Wushu Association medal statistics, athlete achievements, championships, awards, certificates, and affiliations."
-      />
+      <SEOHead title={seo.achievementsTitle || ''} description={seo.achievementsDescription || ''} />
 
       {/* Stats & Athlete Achievements */}
       <section className="py-16 border-b border-[var(--border-subtle)]">

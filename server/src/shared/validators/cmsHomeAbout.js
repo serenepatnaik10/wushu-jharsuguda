@@ -30,6 +30,14 @@ export const CMS_HOME_ABOUT_SCHEMAS = {
     awardsNamedInSummary: z.coerce.number().int().min(1).max(20),
     featuredRecordId: z.string().trim().optional().default(''),
     galleryAndMemberOrder: z.coerce.number().int().min(1).max(100),
+    latestNewsEyebrow: z.string().trim().optional().default(''),
+    latestNewsHeading: z.string().trim().optional().default(''),
+    latestNewsLinkLabel: z.string().trim().optional().default(''),
+    dojosEyebrow: z.string().trim().optional().default(''),
+    dojosHeading: z.string().trim().optional().default(''),
+    faqsEyebrow: z.string().trim().optional().default(''),
+    faqsHeading: z.string().trim().optional().default(''),
+    quizLinkLabel: z.string().trim().optional().default(''),
   }),
   ticker: z.object({
     stripLabel: z.string().trim().min(1).default('LATEST UPDATES'),
@@ -51,6 +59,7 @@ export const CMS_HOME_ABOUT_SCHEMAS = {
     objective01: z.string().trim().min(1),
     objective02: z.string().trim().min(1),
     objective03: z.string().trim().min(1),
+    athleteCategoryLabels: z.array(z.string().trim().min(1)).optional().default([]),
     showcasePhotographs: z.array(photoItemSchema).optional().default([]),
   }),
   members: z.object({

@@ -9,6 +9,8 @@ import { LatestNewsPreview } from './home/LatestNewsPreview.jsx';
 export function HomePage() {
   const { siteData, openLightbox } = useOutletContext();
   const hero = siteData?.hero || {};
+  const homeRules = siteData?.homeRules || {};
+  const seo = siteData?.seo || {};
   const about = siteData?.about || {};
   const latestNews = siteData?.latestNews || [];
   const stats = siteData?.stats || {};
@@ -18,13 +20,13 @@ export function HomePage() {
 
   return (
     <div>
-      <SEOHead title="Home" description="Jharsuguda District Wushu Association (JDWA) — Taolu & Sanda training centres, coaches, achievements, news, and Wushu quiz." />
+      <SEOHead title={seo.homeTitle || ''} description={seo.homeDescription || ''} />
 
       <HeroSection hero={hero} openLightbox={openLightbox} />
       <AboutPreview about={about} />
-      <LatestNewsPreview latestNews={latestNews} />
+      <LatestNewsPreview latestNews={latestNews} homeRules={homeRules} />
       <AchievementsSummary stats={stats} awardsSummary={awardsSummary} />
-      <DojosFaqsPreview dojos={dojos} faqs={faqs} />
+      <DojosFaqsPreview dojos={dojos} faqs={faqs} homeRules={homeRules} />
     </div>
   );
 }

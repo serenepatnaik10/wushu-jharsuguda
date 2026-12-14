@@ -27,7 +27,7 @@ function deferred() {
 const emptyAchievements = {
   athleteProfiles: [],
   stats: {},
-  medalStatsConfig: {},
+  medalStatsConfig: { statisticsHeading: 'Championships & Medal Statistics' },
   championships: [],
   awards: [],
   certificates: [],
@@ -174,7 +174,7 @@ describe('PublicLayout site failure', () => {
 
     expect(await screen.findByText(/Unable to load the association website/)).toBeTruthy();
     expect(screen.queryByText('Admin Portal')).toBeNull();
-    expect(screen.getByText('Jharsuguda District Wushu Association')).toBeTruthy();
+    expect(screen.getAllByText('JDWA').length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy();
     expect(screen.queryByText('Page body')).toBeNull();
   });

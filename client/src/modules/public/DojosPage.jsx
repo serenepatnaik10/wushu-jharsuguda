@@ -9,7 +9,8 @@ import { DojoModals } from './dojos/DojoModals.jsx';
 import { TrainingHub } from './dojos/TrainingHub.jsx';
 
 export function DojosPage() {
-  const { openLightbox } = useOutletContext() || {};
+  const { openLightbox, siteData } = useOutletContext() || {};
+  const seo = siteData?.seo || {};
   const { data, loading, error, retry } = useAsyncData(getDojos, []);
   const [mapDojo, setMapDojo] = useState(null);
   const [contactDojo, setContactDojo] = useState(null);
@@ -24,7 +25,7 @@ export function DojosPage() {
 
   return (
     <div>
-      <SEOHead title="Dojos & Training Sessions" description="Find affiliated Wushu training centres in Jharsuguda and Brajrajnagar, view coaches, training hours, and upcoming sessions." />
+      <SEOHead title={seo.dojosTitle || ''} description={seo.dojosDescription || ''} />
 
       <DojoDirectory dojos={data?.dojos || []} openLightbox={openLightbox} onViewMap={setMapDojo} onContact={setContactDojo} />
 

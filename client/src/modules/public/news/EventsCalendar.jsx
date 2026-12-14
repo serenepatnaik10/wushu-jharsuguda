@@ -1,5 +1,5 @@
 import { Calendar, List } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CalendarGrid } from './CalendarGrid.jsx';
 import { EventList } from './EventList.jsx';
@@ -8,9 +8,32 @@ export function EventsCalendar({ fixedEvents, showCalendar }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [calendarMode, setCalendarMode] = useState(searchParams.get('tab') === 'calendar' ? 'calendar' : 'list');
   const [eventFilter, setEventFilter] = useState('all');
-  const [calYear, setCalYear] = useState(2027);
-  const [calMonth, setCalMonth] = useState(0); // Jan 2027
-  const [selectedDate, setSelectedDate] = useState('2027-01-20');
+
+  const initialMonth = useMemo(() => {
+    const today = new Date();
+    const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const dated = (fixedEvents || [])
+      .map((e) => ({ dateStr: e.date, parsed: e.date ? new Date(`${e.date}T00:00:00`) : null }))
+      .filter((e) => e.parsed && !Number.isNaN(e.parsed.getTime()))
+      .sort((a, b) => a.parsed - b.parsed);
+    const upcoming = dated.find((e) => e.parsed >= todayStart);
+    const target = upcoming ? upcoming.parsed : today;
+    return { year: target.getFullYear(), month: target.getMonth(), dateStr: upcoming ? upcoming.dateStr : `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-01` };
+  }, [fixedEvents]);
+
+  const [calYear, setCalYear] = useState(initialMonth.year);
+  const [calMonth, setCalMonth] = useState(initialMonth.month);
+  const [hasInitMonth, setHasInitMonth] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(initialMonth.dateStr);
+
+  useEffect(() => {
+    if (!hasInitMonth) {
+      setHasInitMonth(true);
+      setCalYear(initialMonth.year);
+      setCalMonth(initialMonth.month);
+      setSelectedDate(initialMonth.dateStr);
+    }
+  }, [initialMonth, hasInitMonth]);
 
   const filteredEvents = useMemo(() => {
     return (fixedEvents || []).filter((e) => eventFilter === 'all' || e.status === eventFilter);

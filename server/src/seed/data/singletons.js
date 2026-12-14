@@ -38,6 +38,14 @@ export const HOME_PREVIEW_RULES = {
   awardsNamedInSummary: 3,
   featuredRecordId: '',
   galleryAndMemberOrder: 1,
+  latestNewsEyebrow: '02 / FROM THE COMMUNITY',
+  latestNewsHeading: 'The latest from the mat.',
+  latestNewsLinkLabel: 'All News & Calendar',
+  dojosEyebrow: '04 / TRAINING CENTRES',
+  dojosHeading: 'Affiliated Dojos',
+  faqsEyebrow: '05 / QUICK ANSWERS',
+  faqsHeading: 'Curious About Wushu?',
+  quizLinkLabel: 'Take the Wushu Quiz',
 };
 
 export const ABOUT_CONFIG = {
@@ -49,6 +57,7 @@ export const ABOUT_CONFIG = {
   objective01: 'Make Wushu accessible',
   objective02: 'Support athletes and coaches',
   objective03: 'Build a culture of sportsmanship',
+  athleteCategoryLabels: ['Sub-Junior', 'Junior', 'Senior', 'Needs Updating'],
   showcasePhotographs: [
     {
       url: '/images/training-hall.svg',
@@ -117,4 +126,29 @@ export const ENQUIRY_FORM_CONFIG = {
   submitButtonLabel: 'Send message',
   successMessage: 'Thank you — your enquiry has been recorded.',
   recipientEmail: '',
+};
+
+export const SEO_CONFIG = {
+  homeTitle: 'Home',
+  homeDescription: 'Jharsuguda District Wushu Association (JDWA) — Taolu & Sanda training centres, coaches, achievements, news, and Wushu quiz.',
+  aboutTitle: 'About, Members & Athletes',
+  aboutDescription: 'Learn about Jharsuguda District Wushu Association, our executive committee, coaches, and registered athletes.',
+  dojosTitle: 'Dojos & Training Sessions',
+  dojosDescription: 'Find affiliated Wushu training centres in Jharsuguda and Brajrajnagar, view coaches, training hours, and upcoming sessions.',
+  achievementsTitle: 'Achievements, Awards & Recognition',
+  achievementsDescription: 'View Jharsuguda District Wushu Association medal statistics, athlete achievements, championships, awards, certificates, and affiliations.',
+  newsTitle: 'News & Competition Calendar',
+  newsDescription: 'Read updates from Jharsuguda District Wushu Association and browse upcoming district competitions.',
+  galleryTitle: 'Gallery — Photos & Videos',
+  galleryDescription: 'Explore photographs and video highlights from Jharsuguda District Wushu Association championships and training sessions.',
+  faqsTitle: 'FAQs',
+  faqsDescription: 'Frequently asked questions about Wushu training, Taolu, Sanda, safety gear, age categories, and competitions in Jharsuguda.',
+  contactTitle: 'Contact Us',
+  contactDescription: 'Contact Jharsuguda District Wushu Association for training admissions, championship enquiries, or general support.',
+  communityTitle: 'Community — Wushu Quiz',
+  communityDescription: 'Test your knowledge of Taolu, Sanda, Wushu rules, and terminology with the JDWA interactive Wushu quiz.',
+};
+
+export const FAQ_CONFIG = {
+  categories: ['Introduction & History', 'Styles & Techniques', 'Training, Safety & Equipment', 'Competitions & Rules', 'Achievements'],
 };

@@ -3,6 +3,7 @@ import { CMS_DOJOS_ACHIEVEMENTS_SCHEMAS } from './validators/cmsDojosAchievement
 import { CMS_HOME_ABOUT_SCHEMAS } from './validators/cmsHomeAbout.js';
 import { CMS_NEWS_GALLERY_SCHEMAS } from './validators/cmsNewsGallery.js';
 import { CMS_RECOGNITION_SCHEMAS } from './validators/cmsRecognition.js';
+import { CMS_SEO_FAQ_SCHEMAS } from './validators/cmsSeoFaq.js';
 
 export { changePasswordSchema, enquirySubmissionSchema, loginSchema } from './validators/authSchemas.js';
 export { createUserSchema, roleSchema, settingsSchema, updateUserSchema } from './validators/platformSchemas.js';
@@ -14,4 +15,5 @@ export const cmsSchemas = {
   ...CMS_RECOGNITION_SCHEMAS,
   ...CMS_NEWS_GALLERY_SCHEMAS,
   ...CMS_CONTACT_COMMUNITY_SCHEMAS,
+  ...CMS_SEO_FAQ_SCHEMAS,
 };

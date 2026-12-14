@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { asyncHandler } from '../../shared/errors.js';
-import { AboutConfig, ContactInfo, EnquiryFormConfig, HeroConfig, HomePreviewRules, MapConfig } from '../../models/ContentSingletons.js';
+import { AboutConfig, ContactInfo, EnquiryFormConfig, HeroConfig, HomePreviewRules, MapConfig, SeoConfig } from '../../models/ContentSingletons.js';
 import {
   AchievementProfile,
   Affiliation,
@@ -59,7 +59,7 @@ router.get(
     const { assoc, settings, ageRules } = await resolvePublicContext(req);
     const associationId = assoc._id;
 
-    const [hero, homeRules, ticker, about, news, dojos, championships, medals, awards, faqs, sponsors, contact, mapConfig, enquiryConfig] = await Promise.all([
+    const [hero, homeRules, ticker, about, news, dojos, championships, medals, awards, faqs, sponsors, contact, mapConfig, enquiryConfig, seo] = await Promise.all([
       HeroConfig.findOne({ associationId }).lean(),
       HomePreviewRules.findOne({ associationId }).lean(),
       TickerItem.find({
@@ -83,6 +83,7 @@ router.get(
       ContactInfo.findOne({ associationId }).lean(),
       MapConfig.findOne({ associationId }).lean(),
       EnquiryFormConfig.findOne({ associationId }).lean(),
+      SeoConfig.findOne({ associationId }).select('-associationId -__v').lean(),
     ]);
 
     const athletesCount = await Athlete.countDocuments({ associationId, isVisible: true });
@@ -105,6 +106,7 @@ router.get(
       },
       hero,
       homeRules,
+      seo: seo || null,
       ticker,
       about,
       latestNews: news.slice(0, homeRules?.latestNewsCardsShown || 3),

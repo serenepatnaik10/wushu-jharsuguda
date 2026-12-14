@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { asyncHandler } from '../../shared/errors.js';
 import { Faq, PhotoAlbum, QuizQuestion } from '../../models/ContentCollections.js';
+import { FaqConfig } from '../../models/ContentSingletons.js';
 import { resolvePublicContext } from './publicContext.js';
 
 const router = Router();
@@ -10,11 +11,12 @@ router.get(
   asyncHandler(async (req, res) => {
     const { assoc } = await resolvePublicContext(req);
     const associationId = assoc._id;
-    const [faqs, albums] = await Promise.all([
+    const [faqs, albums, faqConfig] = await Promise.all([
       Faq.find({ associationId, isVisible: true, publicationStatus: 'Published' }).sort({ displayOrder: 1 }).lean(),
       PhotoAlbum.find({ associationId, isVisible: true, section: 'FAQs' }).sort({ displayOrder: 1 }).lean(),
+      FaqConfig.findOne({ associationId }).lean(),
     ]);
-    res.json({ faqs, albums });
+    res.json({ faqs, albums, categories: faqConfig?.categories || [] });
   }),
 );
 
