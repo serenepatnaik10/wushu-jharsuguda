@@ -1,0 +1,51 @@
+export const CONTACT_FAQ_QUIZ_COLLECTIONS = {
+  messages: {
+    label: 'Visitor Enquiries',
+    summaryField: 'fullName',
+    badgeField: 'enquiryType',
+    readOnlyVisitor: true,
+    fields: [
+      { name: 'fullName', label: 'Full name', type: 'text' },
+      { name: 'email', label: 'Email address', type: 'text' },
+      { name: 'phone', label: 'Phone', type: 'text' },
+      { name: 'enquiryType', label: 'Enquiry type', type: 'text' },
+      { name: 'message', label: 'Message', type: 'textarea' },
+    ],
+  },
+  faqs: {
+    label: 'FAQs',
+    summaryField: 'question',
+    badgeField: 'category',
+    fields: [
+      {
+        name: 'category',
+        label: 'FAQ category',
+        type: 'select',
+        options: ['Introduction & History', 'Styles & Techniques', 'Training, Safety & Equipment', 'Competitions & Rules', 'Achievements'],
+        required: true,
+      },
+      { name: 'question', label: 'Question', type: 'text', required: true },
+      { name: 'answer', label: 'Answer', type: 'textarea', required: true },
+      { name: 'displayOrder', label: 'Display order', type: 'number', defaultValue: 1 },
+      { name: 'publicationStatus', label: 'Publication status', type: 'select', options: ['Draft', 'Published', 'Hidden'], defaultValue: 'Published' },
+      { name: 'featuredQuestion', label: 'Featured question', type: 'boolean', defaultValue: false },
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
+  },
+  quiz: {
+    label: 'Wushu Quiz',
+    summaryField: 'question',
+    badgeField: 'difficulty',
+    fields: [
+      { name: 'difficulty', label: 'Difficulty level', type: 'select', options: ['Beginner', 'Intermediate', 'Advanced'], required: true },
+      { name: 'question', label: 'Quiz question', type: 'text', required: true },
+      { name: 'optionA', label: 'Option A', type: 'text', required: true },
+      { name: 'optionB', label: 'Option B', type: 'text', required: true },
+      { name: 'optionC', label: 'Option C', type: 'text', required: true },
+      { name: 'optionD', label: 'Option D', type: 'text', required: true },
+      { name: 'correctAnswer', label: 'Correct answer', type: 'select', options: ['A', 'B', 'C', 'D'], required: true },
+      { name: 'explanation', label: 'Explanation', type: 'textarea', required: true },
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
+  },
+};
