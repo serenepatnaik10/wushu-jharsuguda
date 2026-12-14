@@ -9,7 +9,6 @@ const ROOTS = ['client/src', 'server/src'];
 // must not grow beyond it. Do not add new entries — split oversize files
 // instead, then remove their entry here.
 const LEGACY_MAX_LINES = {
-  'server/src/modules/public/public.routes.js': 514,
   'server/src/seed/seedData.js': 2242,
 };
 
