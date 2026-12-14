@@ -8,9 +8,7 @@ const ROOTS = ['client/src', 'server/src'];
 // Legacy files that already exceed LIMIT. Each entry is a ceiling: the file
 // must not grow beyond it. Do not add new entries — split oversize files
 // instead, then remove their entry here.
-const LEGACY_MAX_LINES = {
-  'server/src/seed/seedData.js': 2242,
-};
+const LEGACY_MAX_LINES = {};
 
 const rootDir = resolve(fileURLToPath(new URL('..', import.meta.url)));
 

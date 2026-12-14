@@ -1,0 +1,120 @@
+export const HERO_CONFIG = {
+  topTagline: 'DISCIPLINE. COURAGE. COMMUNITY.',
+  headlineLine1: 'ROOTED IN DISCIPLINE.',
+  headlineLine2: 'BUILT FOR GREATNESS.',
+  associationSubtitle: 'Jharsuguda District Wushu Association',
+  introDescription: 'Discover the art of Wushu. Connect with our community, explore training centres and follow the journey from practice to podium.',
+  heroShowcasePhoto: '/images/hero-kick.svg',
+  heroPhotoTitle: 'Wushu Athlete — High Side Kick',
+  heroPhotoDescription: 'Traditional red silk Wushu uniform demonstration showcasing balance, extension, and discipline.',
+  heroPhotoAlt: 'Wushu athlete in red silk uniform performing a high side kick',
+  stripLocationLabel: 'JHARSUGUDA, ODISHA',
+  stripDisciplinesLabel: 'SANDA + TAOLU',
+  stripMottoLabel: 'STRENGTH THROUGH PRACTICE',
+  stripCaption: 'District showcase • Sanda & Taolu disciplines (sample photographs — click any photo to enlarge)',
+  stripPhotographs: [
+    {
+      url: '/images/sanda-sparring.svg',
+      title: 'Sanda — Full-Contact Sparring',
+      description: 'Sanda athletes competing on the tournament lei tai platform with protective gear.',
+      alt: 'Wushu Sanda athletes sparring on tournament platform',
+    },
+    {
+      url: '/images/taolu-sword.svg',
+      title: 'Taolu — Straight Sword Form',
+      description: 'Taolu athlete performing a dynamic Jianshu straight sword leap.',
+      alt: 'Wushu Taolu athlete performing straight sword leap',
+    },
+  ],
+  primaryButtonLabel: 'Explore dojos',
+  primaryButtonLink: '/dojos',
+  championshipsButtonLabel: 'Championships',
+  registrationButtonLabel: 'Register / Enquire',
+};
+
+export const HOME_PREVIEW_RULES = {
+  latestNewsCardsShown: 3,
+  faqsShownInAccordion: 4,
+  awardsNamedInSummary: 3,
+  featuredRecordId: '',
+  galleryAndMemberOrder: 1,
+};
+
+export const ABOUT_CONFIG = {
+  sectionHeading: 'More than a sport. A way forward.',
+  leadStatement: 'A home for Wushu in Jharsuguda — bringing athletes, coaches and the community together.',
+  ourHistory:
+    'The Jharsuguda District Wushu Association is dedicated to promoting and developing Wushu across the district. It aims to nurture young talent, encourage participation in competitions and build a strong sporting community.',
+  visionAndMission: 'To nurture confident athletes through disciplined training, fair competition and a shared respect for Wushu.',
+  objective01: 'Make Wushu accessible',
+  objective02: 'Support athletes and coaches',
+  objective03: 'Build a culture of sportsmanship',
+  showcasePhotographs: [
+    {
+      url: '/images/training-hall.svg',
+      title: 'Association Training Hall',
+      description: 'Spacious training mat setup for district Wushu conditioning and forms.',
+      alt: 'Wide view of Wushu training hall',
+    },
+    {
+      url: '/images/group-practice.svg',
+      title: 'Group Conditioning & Stances',
+      description: 'Synchronized horse-stance and basic forms training with district athletes.',
+      alt: 'Group Wushu training session',
+    },
+    {
+      url: '/images/trophy-shelf.svg',
+      title: 'Association Trophies & Honours',
+      description: 'Awards and championship trophies representing years of district dedication.',
+      alt: 'Championship trophy shelf',
+    },
+  ],
+};
+
+export const TRAINING_HUB_CONFIG = {
+  panelHeading: 'Training Centres, Schedules & Sessions',
+  weeklySchedule: 'Mon/Wed/Fri: Taolu Forms (6:00 AM) • Tue/Thu/Sat: Sanda Conditioning (5:30 PM)',
+  monthlyScheduleAndCoaches: '1st Sunday: Inter-Academy Assessment • Coaches: Amit Kumar, Rahul Singh, Sunita Pradhan, Deepak Behera',
+};
+
+export const MEDAL_STATS_CONFIG = {
+  statisticsHeading: 'Championships & Medal Statistics',
+  introductoryText: 'All medal totals and championship breakdowns below are calculated directly from association records.',
+  medalFilterLabels: 'All Winners; Gold, Silver, Bronze Medal Winners',
+  searchPlaceholder: 'Search athlete name...',
+  showChampionshipAndYearFilters: true,
+  showMedalTotalsAndBreakdowns: true,
+};
+
+export const PARTNERS_SUMMARY = {
+  partnersAndSupportersList: 'Community Sports Supporters / Local Training Partners / Youth Development Supporters / Sports Equipment Partners / Community Outreach Partners.',
+};
+
+export const CONTACT_INFO = {
+  sectionHeading: 'Step onto the mat.',
+  introPrompt: 'Have a question about training, events or the association? Send us a message.',
+  officeDetails: 'Jharsuguda District Wushu Association, Jharsuguda Town, Odisha - 768201, +91 98610 00003 (demo), contact@jharsugudawushu.org',
+  socialProfiles: 'Instagram @jharsugudawushu\nFacebook Jharsuguda District Wushu Association\nYouTube Jharsuguda Wushu',
+  locationCardDetails: 'Jharsuguda Town, Jharsuguda District, Odisha, India - 768201',
+  officeHours: 'Mon – Sat • 10:00 AM – 06:00 PM',
+};
+
+export const MAP_CONFIG = {
+  mapSectionHeading: 'Find us here.',
+  mapLocation: '83.98,21.84,84.04,21.88',
+  mapButtonLabel: 'Open map',
+  showMap: true,
+};
+
+export const ENQUIRY_FORM_CONFIG = {
+  formHeading: 'Send an enquiry',
+  fullNameEnabled: true,
+  emailEnabled: true,
+  phoneEnabled: true,
+  enquiryTypeOptions: ['Training & Dojo Admission', 'Events & Championships', 'General Association Enquiry'],
+  messageEnabled: true,
+  consentNote: 'By sending, you agree to be contacted about your enquiry.',
+  submitButtonLabel: 'Send message',
+  successMessage: 'Thank you — your enquiry has been recorded.',
+  recipientEmail: '',
+};
