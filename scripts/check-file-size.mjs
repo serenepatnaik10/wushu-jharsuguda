@@ -10,7 +10,6 @@ const ROOTS = ['client/src', 'server/src'];
 // instead, then remove their entry here.
 const LEGACY_MAX_LINES = {
   'client/src/modules/admin/cmsConfig.js': 543,
-  'client/src/modules/public/AchievementsPage.jsx': 615,
   'server/src/models/ContentCollections.js': 486,
   'server/src/modules/public/public.routes.js': 514,
   'server/src/seed/seedData.js': 2242,
