@@ -1,7 +1,8 @@
 # Jharsuguda District Wushu Association (JDWA) Website
 
 Public website + admin panel for the Jharsuguda District Wushu Association, built to the
-Product Requirements Document (PRD v1.0, 12 December 2026, Bootcamp 2026). The association
+Product Requirements Document (PRD v1.0, 12 December 2026, Bootcamp 2026; Markdown:
+`docs/Jharsuguda-Wushu-PRD.md`). The association
 can update all website text, photos, dates and settings from the admin panel — no developer
 needed for routine changes.
 
@@ -67,11 +68,11 @@ Demo accounts created by the seed (password = the `SEED_DEMO_PASSWORD` you set):
 
 | Command                             | What it does                                                                                        |
 | ----------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `npm run lint`                      | Checks client code style                                                                            |
+| `npm run lint`                      | Checks client and server code style (oxlint)                                                        |
 | `npm run test:server`               | Server tests (permissions, age categories, form validation)                                         |
 | `npm run test:client`               | Client tests (admin-menu consistency, modal, SEO tags, 404 page)                                    |
 | `npm run build`                     | Builds the website for release                                                                      |
-| `npm run ci`                        | All of the above, in order                                                                          |
+| `npm run ci`                        | Lint, format check, file-size check, server tests, client tests and production build, in order      |
 | `npm run seed`                      | (Re)creates demo data in the database (local/demo only; needs a 12+ character `SEED_DEMO_PASSWORD`) |
 | `npm run create-admin`              | Securely creates the real initial Platform Admin (prompts for email/password)                       |
 | `npm run dev`                       | Starts server + website together (use this one; works from root or client folder)                   |
