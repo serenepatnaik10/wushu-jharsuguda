@@ -5,6 +5,7 @@ import { getFaqs } from '../../services/publicApi.js';
 import { LoadState } from '../../shared/LoadState.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { safeUrl } from '../../shared/safeUrl.js';
 import { useAsyncData } from '../../shared/useAsyncData.js';
 
 const FAQ_CATS = [
@@ -117,7 +118,7 @@ export function FaqsPage() {
                   className="jdwa-surface rounded-xl overflow-hidden text-left group"
                 >
                   <img
-                    src={alb.photograph}
+                    src={safeUrl(alb.photograph) || '/images/podium.svg'}
                     alt={alb.altText}
                     loading="lazy"
                     className="w-full h-40 object-cover group-hover:scale-[1.02] transition-transform"

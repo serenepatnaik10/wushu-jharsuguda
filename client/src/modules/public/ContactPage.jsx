@@ -4,6 +4,7 @@ import { getContact, sendEnquiry } from '../../services/publicApi.js';
 import { LoadState } from '../../shared/LoadState.jsx';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
+import { safeUrl } from '../../shared/safeUrl.js';
 import { useAsyncData } from '../../shared/useAsyncData.js';
 
 export function ContactPage() {
@@ -84,7 +85,7 @@ export function ContactPage() {
                 const urlMatch = s.match(/https?:\/\/\S+/);
                 const label = s.replace(/https?:\/\/\S+/, '').trim();
                 return urlMatch ? (
-                  <a key={s} href={urlMatch[0]} target="_blank" rel="noreferrer" className="text-sm font-semibold text-[var(--accent)] hover:underline break-all">
+                  <a key={s} href={safeUrl(urlMatch[0]) || undefined} target="_blank" rel="noreferrer" className="text-sm font-semibold text-[var(--accent)] hover:underline break-all">
                     {label ? `${label} — ` : ''}
                     {urlMatch[0]}
                   </a>

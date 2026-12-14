@@ -6,6 +6,7 @@ import { LoadState } from '../../shared/LoadState.jsx';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { safeUrl } from '../../shared/safeUrl.js';
 import { useAsyncData } from '../../shared/useAsyncData.js';
 
 export function AchievementsPage() {
@@ -206,7 +207,7 @@ export function AchievementsPage() {
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-3 min-w-0">
                       <img
-                        src={p.photo || '/images/avatar-athlete.svg'}
+                        src={safeUrl(p.photo) || '/images/avatar-athlete.svg'}
                         alt={p.photoAlt || p.name}
                         loading="lazy"
                         className="w-12 h-12 rounded-full object-cover border-2 border-[var(--accent)] shrink-0"
@@ -298,7 +299,7 @@ export function AchievementsPage() {
                   className="jdwa-surface rounded-xl overflow-hidden text-left group"
                 >
                   <img
-                    src={alb.photograph || '/images/podium.svg'}
+                    src={safeUrl(alb.photograph) || '/images/podium.svg'}
                     alt={alb.altText}
                     loading="lazy"
                     className="w-full h-40 object-cover group-hover:scale-[1.02] transition-transform"
@@ -326,7 +327,7 @@ export function AchievementsPage() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
               <img
-                src={selectedAthlete.photo || '/images/avatar-athlete.svg'}
+                src={safeUrl(selectedAthlete.photo) || '/images/avatar-athlete.svg'}
                 alt={selectedAthlete.name}
                 className="w-20 h-20 rounded-full object-cover border-2 border-[var(--accent)]"
               />
@@ -384,7 +385,7 @@ export function AchievementsPage() {
                       }
                       className="rounded-lg overflow-hidden border border-[var(--border-subtle)] group text-left"
                     >
-                      <img src={src} alt={`${selectedAthlete.name} — achievement photograph ${i + 1}`} loading="lazy" className="w-full h-28 object-cover group-hover:scale-[1.03] transition-transform" />
+                      <img src={safeUrl(src) || '/images/podium.svg'} alt={`${selectedAthlete.name} — achievement photograph ${i + 1}`} loading="lazy" className="w-full h-28 object-cover group-hover:scale-[1.03] transition-transform" />
                     </button>
                   ))}
                 </div>
@@ -405,14 +406,14 @@ export function AchievementsPage() {
                   }
                   className="rounded-lg overflow-hidden border border-[var(--border-subtle)] group text-left"
                 >
-                  <img src={selectedAthlete.certificateProofImage} alt="Certificate proof" loading="lazy" className="w-full max-h-64 object-cover group-hover:scale-[1.02] transition-transform" />
+                  <img src={safeUrl(selectedAthlete.certificateProofImage) || undefined} alt="Certificate proof" loading="lazy" className="w-full max-h-64 object-cover group-hover:scale-[1.02] transition-transform" />
                 </button>
               </div>
             )}
             {selectedAthlete.relatedMediaLink && (
               <p className="text-sm">
                 <strong>Related media:</strong>{' '}
-                <a href={selectedAthlete.relatedMediaLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[var(--accent)] font-semibold hover:underline break-all">
+                <a href={safeUrl(selectedAthlete.relatedMediaLink) || undefined} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[var(--accent)] font-semibold hover:underline break-all">
                   <span>{selectedAthlete.relatedMediaLink}</span>
                   <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                 </a>
@@ -453,7 +454,7 @@ export function AchievementsPage() {
               onClick={() => setSelectedChamp(c)}
               className="p-4 rounded-xl bg-[var(--bg-band)] border border-[var(--border-subtle)] text-left flex flex-col sm:flex-row items-center gap-4 hover:border-[var(--border-strong)]"
             >
-              <img src={c.championshipPhoto || '/images/podium.svg'} alt={c.name} className="w-full sm:w-28 h-20 object-cover rounded-lg shrink-0" />
+              <img src={safeUrl(c.championshipPhoto) || '/images/podium.svg'} alt={c.name} className="w-full sm:w-28 h-20 object-cover rounded-lg shrink-0" />
               <div className="flex-1">
                 <span className="text-xs font-bold uppercase text-[var(--accent)]">{c.associationRole} • {c.championshipDates}</span>
                 <h3 className="text-base font-bold text-[var(--text-primary)]">{c.name}</h3>
@@ -470,7 +471,7 @@ export function AchievementsPage() {
             <button type="button" onClick={() => setSelectedChamp(null)} className="text-xs font-semibold text-[var(--accent)] w-fit hover:underline">
               ← Back to Championships
             </button>
-            <img src={selectedChamp.championshipPhoto || '/images/podium.svg'} alt={selectedChamp.name} className="w-full h-52 object-cover rounded-lg" />
+            <img src={safeUrl(selectedChamp.championshipPhoto) || '/images/podium.svg'} alt={selectedChamp.name} className="w-full h-52 object-cover rounded-lg" />
             <p className="text-sm text-[var(--text-muted)]">{selectedChamp.overviewDescription}</p>
             <p className="text-sm font-semibold text-[var(--accent)]">{selectedChamp.eventHighlights}</p>
             {selectedChamp.participatingResults?.length > 0 && (
@@ -584,7 +585,7 @@ export function AchievementsPage() {
                 <p className="text-xs text-[var(--text-muted)]">{b.governanceNote}</p>
                 {b.officialWebsiteUrl && (
                   <a
-                    href={b.officialWebsiteUrl}
+                    href={safeUrl(b.officialWebsiteUrl) || undefined}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline pt-1"
@@ -622,7 +623,7 @@ export function AchievementsPage() {
                 Issued by {selectedCert.issuingOrganisation} • {new Date(selectedCert.issueDate).toLocaleDateString('en-IN')}
               </p>
               {selectedCert.certificateScanFile && (
-                <img src={selectedCert.certificateScanFile} alt={selectedCert.title} className="mt-2 max-h-60 mx-auto rounded" />
+                <img src={safeUrl(selectedCert.certificateScanFile) || undefined} alt={selectedCert.title} className="mt-2 max-h-60 mx-auto rounded" />
               )}
             </div>
           </div>

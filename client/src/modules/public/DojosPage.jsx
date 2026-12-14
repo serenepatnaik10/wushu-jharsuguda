@@ -6,6 +6,7 @@ import { LoadState } from '../../shared/LoadState.jsx';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { safeUrl } from '../../shared/safeUrl.js';
 import { useAsyncData } from '../../shared/useAsyncData.js';
 
 export function DojosPage() {
@@ -98,7 +99,7 @@ export function DojosPage() {
             {filteredDojos.map((d) => (
               <article key={d._id} className="jdwa-surface rounded-xl overflow-hidden flex flex-col">
                 <img
-                  src={d.centrePhoto || '/images/dojo-sarbahal.svg'}
+                  src={safeUrl(d.centrePhoto) || '/images/dojo-sarbahal.svg'}
                   alt={d.centrePhotoAlt || d.name}
                   loading="lazy"
                   className="w-full h-48 object-cover border-b border-[var(--border-subtle)]"
@@ -141,7 +142,7 @@ export function DojosPage() {
                           }
                           className="rounded-lg overflow-hidden border border-[var(--border-subtle)] group"
                         >
-                          <img src={src} alt={`${d.name} facility photo ${idx + 1}`} loading="lazy" className="w-20 h-14 object-cover group-hover:scale-[1.05] transition-transform" />
+                          <img src={safeUrl(src) || '/images/dojo-sarbahal.svg'} alt={`${d.name} facility photo ${idx + 1}`} loading="lazy" className="w-20 h-14 object-cover group-hover:scale-[1.05] transition-transform" />
                         </button>
                       ))}
                     </div>
@@ -231,7 +232,7 @@ export function DojosPage() {
                 className="jdwa-surface rounded-xl p-4 text-left flex flex-col sm:flex-row gap-4 items-center hover:border-[var(--border-strong)] transition-colors"
               >
                 <img
-                  src={s.sessionPhoto || '/images/group-practice.svg'}
+                  src={safeUrl(s.sessionPhoto) || '/images/group-practice.svg'}
                   alt={s.sessionPhotoAlt || s.title}
                   loading="lazy"
                   className="w-full sm:w-32 h-24 object-cover rounded-lg shrink-0"
@@ -285,7 +286,7 @@ export function DojosPage() {
         {selectedSession && (
           <div className="flex flex-col gap-4">
             <img
-              src={selectedSession.sessionPhoto || '/images/group-practice.svg'}
+              src={safeUrl(selectedSession.sessionPhoto) || '/images/group-practice.svg'}
               alt={selectedSession.title}
               className="w-full h-52 object-cover rounded-lg"
             />

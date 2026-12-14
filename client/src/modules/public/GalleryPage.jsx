@@ -6,6 +6,7 @@ import { LoadState } from '../../shared/LoadState.jsx';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { safeUrl } from '../../shared/safeUrl.js';
 import { useAsyncData } from '../../shared/useAsyncData.js';
 
 export function GalleryPage() {
@@ -83,7 +84,7 @@ export function GalleryPage() {
               >
                 <div className="w-full h-52 overflow-hidden border-b border-[var(--border-subtle)]">
                   <img
-                    src={p.photograph || '/images/podium.svg'}
+                    src={safeUrl(p.photograph) || '/images/podium.svg'}
                     alt={p.altText}
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
@@ -122,7 +123,7 @@ export function GalleryPage() {
               >
                 <div className="relative aspect-video overflow-hidden border-b border-[var(--border-subtle)]">
                   <img
-                    src={v.thumbnail || '/images/taolu-sword.svg'}
+                    src={safeUrl(v.thumbnail) || '/images/taolu-sword.svg'}
                     alt={v.title}
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
@@ -148,12 +149,12 @@ export function GalleryPage() {
           <div className="flex flex-col gap-4">
             {selectedVideo.videoUrl ? (
               <video controls className="w-full rounded-lg border border-[var(--border-subtle)]" poster={selectedVideo.thumbnail}>
-                <source src={selectedVideo.videoUrl} />
+                <source src={safeUrl(selectedVideo.videoUrl) || undefined} />
                 Your browser does not support video playback.
               </video>
             ) : (
               <div className="relative rounded-lg overflow-hidden border border-[var(--border-subtle)]">
-                <img src={selectedVideo.thumbnail || '/images/taolu-sword.svg'} alt={selectedVideo.title} className="w-full aspect-video object-cover" />
+                <img src={safeUrl(selectedVideo.thumbnail) || '/images/taolu-sword.svg'} alt={selectedVideo.title} className="w-full aspect-video object-cover" />
                 <div className="p-3 bg-[var(--bg-band)] text-xs text-[var(--text-muted)]">
                   Video preview placeholder.
                 </div>

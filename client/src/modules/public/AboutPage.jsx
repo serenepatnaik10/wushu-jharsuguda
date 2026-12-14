@@ -6,6 +6,7 @@ import { LoadState } from '../../shared/LoadState.jsx';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { safeUrl } from '../../shared/safeUrl.js';
 import { useAsyncData } from '../../shared/useAsyncData.js';
 
 export function AboutPage() {
@@ -92,7 +93,7 @@ export function AboutPage() {
                   className="jdwa-surface rounded-xl overflow-hidden text-left group"
                 >
                   <img
-                    src={p.url}
+                    src={safeUrl(p.url)}
                     alt={p.alt || p.title}
                     loading="lazy"
                     className="w-full h-44 object-cover group-hover:scale-[1.02] transition-transform"
@@ -122,7 +123,7 @@ export function AboutPage() {
                 className="jdwa-surface rounded-xl p-5 flex flex-col items-center text-center gap-2 hover:border-[var(--border-strong)] transition-colors"
               >
                 <img
-                  src={m.profilePhoto || '/images/avatar-member.svg'}
+                  src={safeUrl(m.profilePhoto) || '/images/avatar-member.svg'}
                   alt={m.profilePhotoAlt || m.fullName}
                   loading="lazy"
                   className="w-16 h-16 rounded-full object-cover border-2 border-[var(--accent)]"
@@ -153,7 +154,7 @@ export function AboutPage() {
                 className="jdwa-surface rounded-xl p-5 text-left flex items-center gap-4 hover:border-[var(--border-strong)] transition-colors"
               >
                 <img
-                  src={c.coachPhoto || '/images/avatar-coach.svg'}
+                  src={safeUrl(c.coachPhoto) || '/images/avatar-coach.svg'}
                   alt={c.coachPhotoAlt || c.coachName}
                   loading="lazy"
                   className="w-16 h-16 rounded-full object-cover border-2 border-[var(--accent)] shrink-0"
@@ -221,7 +222,7 @@ export function AboutPage() {
             {filteredAthletes.map((a) => (
               <div key={a.id} className="jdwa-surface rounded-xl p-4 flex items-center gap-3.5">
                 <img
-                  src={a.athletePhoto || '/images/avatar-athlete.svg'}
+                  src={safeUrl(a.athletePhoto) || '/images/avatar-athlete.svg'}
                   alt={a.athletePhotoAlt || a.fullName}
                   loading="lazy"
                   className="w-14 h-14 rounded-full object-cover border border-[var(--accent)] shrink-0"
@@ -249,7 +250,7 @@ export function AboutPage() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
               <img
-                src={selectedMember.profilePhoto || '/images/avatar-member.svg'}
+                src={safeUrl(selectedMember.profilePhoto) || '/images/avatar-member.svg'}
                 alt={selectedMember.fullName}
                 className="w-20 h-20 rounded-full object-cover border-2 border-[var(--accent)]"
               />
@@ -276,7 +277,7 @@ export function AboutPage() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
               <img
-                src={selectedCoach.coachPhoto || '/images/avatar-coach.svg'}
+                src={safeUrl(selectedCoach.coachPhoto) || '/images/avatar-coach.svg'}
                 alt={selectedCoach.coachName}
                 className="w-20 h-20 rounded-full object-cover border-2 border-[var(--accent)]"
               />

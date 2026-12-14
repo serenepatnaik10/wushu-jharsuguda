@@ -4,6 +4,7 @@ import { getArticle } from '../../services/publicApi.js';
 import { LoadState } from '../../shared/LoadState.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { safeUrl } from '../../shared/safeUrl.js';
 import { useAsyncData } from '../../shared/useAsyncData.js';
 
 export function ArticleDetailPage() {
@@ -65,7 +66,7 @@ export function ArticleDetailPage() {
           <p className="font-editorial text-lg text-[var(--text-muted)]">{article.shortSummary}</p>
         </div>
         <img
-          src={article.coverPhoto || '/images/group-practice.svg'}
+          src={safeUrl(article.coverPhoto) || '/images/group-practice.svg'}
           alt={article.coverPhotoAlt || article.title}
           className="w-full max-h-[420px] object-cover rounded-xl border border-[var(--border-subtle)]"
         />
@@ -95,7 +96,7 @@ export function ArticleDetailPage() {
                   }
                   className="rounded-xl overflow-hidden border border-[var(--border-subtle)] group text-left"
                 >
-                  <img src={src} alt={`${article.title} — photo ${idx + 1}`} loading="lazy" className="w-full h-56 object-cover group-hover:scale-[1.03] transition-transform" />
+                  <img src={safeUrl(src) || '/images/group-practice.svg'} alt={`${article.title} — photo ${idx + 1}`} loading="lazy" className="w-full h-56 object-cover group-hover:scale-[1.03] transition-transform" />
                 </button>
               ))}
             </div>

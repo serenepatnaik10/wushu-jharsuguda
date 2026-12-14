@@ -1,5 +1,59 @@
 import { z } from 'zod';
 
+const UNSAFE_URL_CHARS = /[\s\\\u0000-\u001f\u007f]/;
+
+function hasUnsafeChars(value) {
+  return UNSAFE_URL_CHARS.test(value);
+}
+
+/**
+ * A URL is safe when it is empty (optional fields), a valid http(s) URL, or a
+ * safe internal media path (/uploads/ or /images/). Unsafe schemes such as
+ * javascript:, data:, and vbscript:, protocol-relative URLs, and malformed
+ * values are rejected.
+ */
+export function isSafeUrl(value) {
+  if (value === null || value === undefined) return true;
+  const v = String(value).trim();
+  if (v === '') return true;
+  if (hasUnsafeChars(v)) return false;
+  if (v.startsWith('//')) return false;
+  if (v.startsWith('/')) {
+    return v.startsWith('/uploads/') || v.startsWith('/images/');
+  }
+  try {
+    const url = new URL(v);
+    return (url.protocol === 'https:' || url.protocol === 'http:') && Boolean(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Like isSafeUrl, but also allows any safe internal site path (for example
+ * /dojos) used by internal link fields. Protocol-relative URLs are rejected.
+ */
+export function isSafeInternalLink(value) {
+  if (value === null || value === undefined) return true;
+  const v = String(value).trim();
+  if (v === '') return true;
+  if (hasUnsafeChars(v)) return false;
+  if (v.startsWith('//')) return false;
+  if (v.startsWith('/')) return true;
+  try {
+    const url = new URL(v);
+    return (url.protocol === 'https:' || url.protocol === 'http:') && Boolean(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+export const safeUrl = (message = 'URL must be a valid http(s) URL or a safe internal path (/uploads/ or /images/).') =>
+  z.string().trim().refine(isSafeUrl, message);
+
+export const safeInternalLink = (message = 'Link must be a valid http(s) URL or a safe internal path starting with /.') =>
+  z.string().trim().refine(isSafeInternalLink, message);
+
 export const loginSchema = z.object({
   email: z.string().trim().email('Valid email address is required.'),
   password: z.string().min(6, 'Password must be at least 6 characters.')
@@ -65,7 +119,7 @@ export const settingsSchema = z.object({
 });
 
 const photoItemSchema = z.object({
-  url: z.string().trim().optional().default(''),
+  url: safeUrl().optional().default(''),
   title: z.string().trim().optional().default(''),
   description: z.string().trim().optional().default(''),
   alt: z.string().trim().optional().default('')
@@ -78,7 +132,7 @@ export const cmsSchemas = {
     headlineLine2: z.string().trim().min(1),
     associationSubtitle: z.string().trim().min(1),
     introDescription: z.string().trim().min(1),
-    heroShowcasePhoto: z.string().trim().optional().default(''),
+    heroShowcasePhoto: safeUrl().optional().default(''),
     heroPhotoTitle: z.string().trim().optional().default(''),
     heroPhotoDescription: z.string().trim().optional().default(''),
     heroPhotoAlt: z.string().trim().min(1),
@@ -88,7 +142,7 @@ export const cmsSchemas = {
     stripCaption: z.string().trim().optional().default(''),
     stripPhotographs: z.array(photoItemSchema).optional().default([]),
     primaryButtonLabel: z.string().trim().min(1),
-    primaryButtonLink: z.string().trim().min(1),
+    primaryButtonLink: safeInternalLink().min(1, 'Primary button link is required.'),
     championshipsButtonLabel: z.string().trim().optional().default('Championships'),
     registrationButtonLabel: z.string().trim().optional().default('Register / Enquire')
   }),
@@ -127,7 +181,7 @@ export const cmsSchemas = {
     ageStatusNote: z.string().trim().optional().default('To be updated'),
     roleBiography: z.string().trim().min(3),
     contactInfo: z.string().trim().min(3),
-    profilePhoto: z.string().trim().optional().default(''),
+    profilePhoto: safeUrl().optional().default(''),
     profilePhotoAlt: z.string().trim().optional().default(''),
     displayOrder: z.coerce.number().int().optional().default(1),
     isVisible: z.boolean().optional().default(true)
@@ -138,7 +192,7 @@ export const cmsSchemas = {
     coachingExperience: z.string().trim().min(2),
     assignedTrainingCentre: z.string().trim().min(2),
     coachingBio: z.string().trim().min(3),
-    coachPhoto: z.string().trim().optional().default(''),
+    coachPhoto: safeUrl().optional().default(''),
     coachPhotoAlt: z.string().trim().optional().default(''),
     certificationDetails: z.string().trim().optional().default(''),
     displayOrder: z.coerce.number().int().optional().default(1),
@@ -150,7 +204,7 @@ export const cmsSchemas = {
     affiliatedDojoId: z.string().nullable().optional(),
     centreName: z.string().trim().min(2),
     primaryDiscipline: z.string().trim().min(2),
-    athletePhoto: z.string().trim().optional().default(''),
+    athletePhoto: safeUrl().optional().default(''),
     athletePhotoAlt: z.string().trim().optional().default(''),
     publishConsent: z.boolean().default(false),
     medicalNotes: z.string().trim().optional().default(''),
@@ -166,12 +220,12 @@ export const cmsSchemas = {
     headCoachName: z.string().trim().min(2),
     contactPhone: z.string().trim().min(4),
     trainingHours: z.string().trim().optional().default(''),
-    centrePhoto: z.string().trim().optional().default(''),
+    centrePhoto: safeUrl().optional().default(''),
     centrePhotoAlt: z.string().trim().optional().default(''),
     mapLocation: z.string().trim().optional().default(''),
     contactEmail: z.string().trim().optional().default(''),
     overview: z.string().trim().optional().default(''),
-    facilityPhotos: z.array(z.string()).optional().default([]),
+    facilityPhotos: z.array(safeUrl()).optional().default([]),
     contactButtonLabel: z.string().trim().optional().default('Contact centre'),
     disciplinesOffered: z.enum(['Taolu', 'Sanda', 'Both']).optional().default('Both'),
     facilities: z.string().trim().optional().default(''),
@@ -190,7 +244,7 @@ export const cmsSchemas = {
     participatingTrainees: z.coerce.number().int().min(0),
     status: z.enum(['Upcoming', 'Completed']),
     description: z.string().trim().min(3),
-    sessionPhoto: z.string().trim().optional().default(''),
+    sessionPhoto: safeUrl().optional().default(''),
     sessionPhotoAlt: z.string().trim().optional().default(''),
     isVisible: z.boolean().optional().default(true)
   }),
@@ -205,9 +259,9 @@ export const cmsSchemas = {
     activeAchievementYears: z.string().trim().min(2),
     achievementStory: z.string().trim().min(3),
     awardsReceived: z.array(z.string()).optional().default([]),
-    additionalPhotos: z.array(z.string()).optional().default([]),
-    certificateProofImage: z.string().trim().optional().default(''),
-    relatedMediaLink: z.string().trim().optional().default(''),
+    additionalPhotos: z.array(safeUrl()).optional().default([]),
+    certificateProofImage: safeUrl().optional().default(''),
+    relatedMediaLink: safeUrl().optional().default(''),
     isVisible: z.boolean().optional().default(true)
   }),
   medals: z.object({
@@ -227,7 +281,7 @@ export const cmsSchemas = {
     cityState: z.string().trim().min(2),
     overviewDescription: z.string().trim().min(3),
     eventHighlights: z.string().trim().min(2),
-    championshipPhoto: z.string().trim().optional().default(''),
+    championshipPhoto: safeUrl().optional().default(''),
     championshipPhotoAlt: z.string().trim().optional().default(''),
     isVisible: z.boolean().optional().default(true)
   }),
@@ -238,7 +292,7 @@ export const cmsSchemas = {
     yearReceived: z.coerce.number().int().min(1990).max(2100),
     associatedEvent: z.string().trim().min(2),
     awardDescription: z.string().trim().min(3),
-    awardPhoto: z.string().trim().optional().default(''),
+    awardPhoto: safeUrl().optional().default(''),
     awardPhotoAlt: z.string().trim().optional().default(''),
     isVisible: z.boolean().optional().default(true)
   }),
@@ -258,7 +312,7 @@ export const cmsSchemas = {
     eventAchievement: z.string().trim().min(2),
     issueDate: z.string().min(4),
     borderStyle: z.enum(['Gold', 'Silver', 'Bronze', 'Champagne', 'Copper', 'Burnished copper']),
-    certificateScanFile: z.string().trim().optional().default(''),
+    certificateScanFile: safeUrl().optional().default(''),
     isDemo: z.boolean().optional().default(true),
     isVisible: z.boolean().optional().default(true)
   }),
@@ -269,7 +323,7 @@ export const cmsSchemas = {
     affiliationDate: z.string().min(4),
     validityPeriod: z.string().trim().min(2),
     description: z.string().trim().min(3),
-    supportingDocument: z.string().trim().optional().default(''),
+    supportingDocument: safeUrl().optional().default(''),
     isDemo: z.boolean().optional().default(true),
     isVisible: z.boolean().optional().default(true)
   }),
@@ -278,7 +332,7 @@ export const cmsSchemas = {
     verificationBadge: z.enum(['Verified Governing Body', 'Verified National Federation', 'Verified National Framework', 'Demo Record']),
     governanceRole: z.string().trim().min(3),
     governanceNote: z.string().trim().min(3),
-    officialWebsiteUrl: z.string().trim().optional().default(''),
+    officialWebsiteUrl: safeUrl().optional().default(''),
     isVisible: z.boolean().optional().default(true)
   }),
   partners: z.object({
@@ -289,8 +343,8 @@ export const cmsSchemas = {
     category: z.enum(['Title', 'Gold', 'Supporting Sponsor', 'Training', 'Community Partner', 'Sports Body']),
     icon: z.string().trim().optional().default('award'),
     description: z.string().trim().min(3),
-    logo: z.string().trim().optional().default(''),
-    websiteLink: z.string().trim().optional().default(''),
+    logo: safeUrl().optional().default(''),
+    websiteLink: safeUrl().optional().default(''),
     showOnSite: z.boolean().default(false)
   }),
   news: z.object({
@@ -299,10 +353,11 @@ export const cmsSchemas = {
     title: z.string().trim().min(3),
     shortSummary: z.string().trim().min(5),
     fullArticleBody: z.string().trim().optional().default(''),
-    coverPhoto: z.string().trim().optional().default(''),
+    coverPhoto: safeUrl().optional().default(''),
+    relatedMediaLink: safeUrl().optional().default(''),
     coverPhotoAlt: z.string().trim().optional().default(''),
     publicationDate: z.string().min(4),
-    additionalPhotos: z.array(z.string()).optional().default([]),
+    additionalPhotos: z.array(safeUrl()).optional().default([]),
     authorSourceLabel: z.string().trim().optional().default('JDWA Editorial Team'),
     publicationStatus: z.enum(['Draft', 'Published', 'Archived']).optional().default('Published'),
     isVisible: z.boolean().optional().default(true)
@@ -312,7 +367,7 @@ export const cmsSchemas = {
     title: z.string().trim().min(2),
     shortSubtitle: z.string().trim().min(2),
     lightboxDescription: z.string().trim().min(3),
-    photograph: z.string().trim().optional().default(''),
+    photograph: safeUrl().optional().default(''),
     altText: z.string().trim().min(2),
     displayOrder: z.coerce.number().int().optional().default(1),
     isVisible: z.boolean().optional().default(true)
@@ -322,13 +377,13 @@ export const cmsSchemas = {
     duration: z.string().trim().min(2),
     shortSubtitle: z.string().trim().min(2),
     description: z.string().trim().min(3),
-    thumbnail: z.string().trim().optional().default(''),
-    videoUrl: z.string().trim().optional().default(''),
+    thumbnail: safeUrl().optional().default(''),
+    videoUrl: safeUrl().optional().default(''),
     isVisible: z.boolean().optional().default(true)
   }),
   albums: z.object({
     section: z.enum(['Achievements', 'Recognition', 'FAQs']),
-    photograph: z.string().trim().optional().default(''),
+    photograph: safeUrl().optional().default(''),
     title: z.string().trim().min(2),
     description: z.string().trim().optional().default(''),
     altText: z.string().trim().min(2),

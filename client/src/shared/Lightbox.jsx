@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react';
 import { useState } from 'react';
 import { Modal } from './Modal.jsx';
+import { safeUrl } from './safeUrl.js';
 
 export function Lightbox({ item, items = [], onSelect, onClose }) {
   const [zoomed, setZoomed] = useState(false);
@@ -50,7 +51,7 @@ export function Lightbox({ item, items = [], onSelect, onClose }) {
       </div>
       <div className="overflow-auto rounded-lg border border-[var(--border-subtle)] bg-black/20">
         <img
-          src={item.src}
+          src={safeUrl(item.src) || '/images/podium.svg'}
           alt={item.alt || item.title}
           className={`w-full max-h-[58vh] object-contain transition-transform duration-200 ${zoomed ? 'scale-125 cursor-zoom-out' : 'cursor-zoom-in'}`}
           onClick={() => setZoomed((z) => !z)}

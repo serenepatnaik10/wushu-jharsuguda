@@ -5,6 +5,7 @@ import { getNews } from '../../services/publicApi.js';
 import { LoadState } from '../../shared/LoadState.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { safeUrl } from '../../shared/safeUrl.js';
 import { useAsyncData } from '../../shared/useAsyncData.js';
 
 const MONTH_NAMES = [
@@ -106,7 +107,7 @@ export function NewsPage() {
               {filteredArticles.map((art) => (
                 <article key={art._id} className="jdwa-surface rounded-xl overflow-hidden flex flex-col">
                   <img
-                    src={art.coverPhoto || '/images/group-practice.svg'}
+                    src={safeUrl(art.coverPhoto) || '/images/group-practice.svg'}
                     alt={art.coverPhotoAlt || art.title}
                     loading="lazy"
                     className="w-full h-44 object-cover border-b border-[var(--border-subtle)]"

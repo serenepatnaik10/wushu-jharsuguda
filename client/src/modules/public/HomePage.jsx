@@ -2,6 +2,7 @@ import { ArrowUpRight, ChevronDown, HelpCircle, MapPin, Medal, Trophy } from 'lu
 import { Link, useOutletContext } from 'react-router-dom';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { safeUrl } from '../../shared/safeUrl.js';
 
 export function HomePage() {
   const { siteData, openLightbox } = useOutletContext();
@@ -15,13 +16,13 @@ export function HomePage() {
 
   const heroLightboxItems = [
     {
-      src: hero.heroShowcasePhoto || '/images/hero-kick.svg',
+      src: safeUrl(hero.heroShowcasePhoto) || '/images/hero-kick.svg',
       title: hero.heroPhotoTitle || 'Wushu Athlete — High Side Kick',
       description: hero.heroPhotoDescription || '',
       alt: hero.heroPhotoAlt || 'Wushu athlete'
     },
     ...(hero.stripPhotographs || []).map((p) => ({
-      src: p.url,
+      src: safeUrl(p.url),
       title: p.title,
       description: p.description,
       alt: p.alt || p.title
@@ -55,7 +56,7 @@ export function HomePage() {
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
-                  to={hero.primaryButtonLink || '/dojos'}
+                  to={safeUrl(hero.primaryButtonLink) || '/dojos'}
                   className="jdwa-btn-primary inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm"
                 >
                   <span>{hero.primaryButtonLabel || 'Explore dojos'}</span>
@@ -85,7 +86,7 @@ export function HomePage() {
                 className="group w-full jdwa-surface rounded-xl p-2 text-left overflow-hidden"
               >
                 <img
-                  src={hero.heroShowcasePhoto || '/images/hero-kick.svg'}
+                  src={safeUrl(hero.heroShowcasePhoto) || '/images/hero-kick.svg'}
                   alt={hero.heroPhotoAlt || 'Wushu athlete in red silk uniform performing a high side kick'}
                   className="w-full aspect-[4/3] object-cover rounded-lg group-hover:scale-[1.02] transition-transform duration-200"
                 />
@@ -118,7 +119,7 @@ export function HomePage() {
                     className="group jdwa-surface rounded-lg overflow-hidden text-left"
                   >
                     <img
-                      src={photo.url}
+                      src={safeUrl(photo.url)}
                       alt={photo.alt || photo.title}
                       loading="lazy"
                       className="w-full aspect-video object-cover group-hover:scale-[1.02] transition-transform duration-200"
@@ -187,7 +188,7 @@ export function HomePage() {
             {latestNews.map((art) => (
               <article key={art._id} className="jdwa-surface rounded-xl overflow-hidden flex flex-col">
                 <img
-                  src={art.coverPhoto || '/images/group-practice.svg'}
+                  src={safeUrl(art.coverPhoto) || '/images/group-practice.svg'}
                   alt={art.coverPhotoAlt || art.title}
                   loading="lazy"
                   className="w-full h-44 object-cover border-b border-[var(--border-subtle)]"
