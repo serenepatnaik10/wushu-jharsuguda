@@ -1,23 +1,9 @@
 import AuditLog from '../models/AuditLog.js';
 import PlatformSettings from '../models/PlatformSettings.js';
 
-export const ATHLETE_SENSITIVE_FIELDS = [
-  'dateOfBirth',
-  'medicalNotes',
-  'identityDocumentNote',
-  'guardianContact'
-];
+export const ATHLETE_SENSITIVE_FIELDS = ['dateOfBirth', 'medicalNotes', 'identityDocumentNote', 'guardianContact'];
 
-const SENSITIVE_KEYS = new Set([
-  'password',
-  'passwordHash',
-  'token',
-  'tokenHash',
-  'secret',
-  'apiKey',
-  'cookie',
-  ...ATHLETE_SENSITIVE_FIELDS
-]);
+const SENSITIVE_KEYS = new Set(['password', 'passwordHash', 'token', 'tokenHash', 'secret', 'apiKey', 'cookie', ...ATHLETE_SENSITIVE_FIELDS]);
 
 const CHANGE_TRACKED_SENSITIVE_FIELDS = [...ATHLETE_SENSITIVE_FIELDS, 'password', 'passwordHash'];
 
@@ -66,9 +52,7 @@ export function buildAuditNote(note, before, after) {
  * append-only Mongoose guard for application code stays in place.
  */
 export async function purgeExpiredAuditLogs(now = new Date()) {
-  const settings = await PlatformSettings.find({})
-    .select('associationId auditRetentionDays')
-    .lean();
+  const settings = await PlatformSettings.find({}).select('associationId auditRetentionDays').lean();
   let deleted = 0;
   const seen = new Set();
   for (const setting of settings) {
@@ -76,7 +60,7 @@ export async function purgeExpiredAuditLogs(now = new Date()) {
     const cutoff = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
     const result = await AuditLog.collection.deleteMany({
       associationId: setting.associationId,
-      createdAt: { $lt: cutoff }
+      createdAt: { $lt: cutoff },
     });
     deleted += result.deletedCount || 0;
     seen.add(String(setting.associationId));
@@ -84,7 +68,7 @@ export async function purgeExpiredAuditLogs(now = new Date()) {
   const platformCutoff = new Date(now.getTime() - DEFAULT_AUDIT_RETENTION_DAYS * 24 * 60 * 60 * 1000);
   const platformResult = await AuditLog.collection.deleteMany({
     associationId: null,
-    createdAt: { $lt: platformCutoff }
+    createdAt: { $lt: platformCutoff },
   });
   deleted += platformResult.deletedCount || 0;
   return deleted;
@@ -94,18 +78,7 @@ export async function purgeExpiredAuditLogs(now = new Date()) {
  * Append-only audit logging service.
  * Every create, edit, delete, hide/show, login, failed login, role/user/settings change calls this.
  */
-export async function recordAudit({
-  associationId = null,
-  user = null,
-  action,
-  resourceType,
-  resourceId = '',
-  req = null,
-  result = 'success',
-  before = undefined,
-  after = undefined,
-  note = ''
-}) {
+export async function recordAudit({ associationId = null, user = null, action, resourceType, resourceId = '', req = null, result = 'success', before = undefined, after = undefined, note = '' }) {
   try {
     await AuditLog.create({
       associationId,
@@ -120,7 +93,7 @@ export async function recordAudit({
       result,
       before: sanitizeAuditPayload(before),
       after: sanitizeAuditPayload(after),
-      note: buildAuditNote(note, before, after)
+      note: buildAuditNote(note, before, after),
     });
   } catch (err) {
     // Audit write errors are logged without exposing secrets or crashing the primary transaction if non-fatal.

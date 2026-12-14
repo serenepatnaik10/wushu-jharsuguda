@@ -11,7 +11,7 @@ import { uploadRateLimiter } from '../../shared/rateLimit.js';
 const router = Router();
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: env.maxUploadBytes }
+  limits: { fileSize: env.maxUploadBytes },
 });
 
 router.post(
@@ -33,13 +33,13 @@ router.post(
         resourceId: uploaded.storageKey,
         req,
         result: 'success',
-        after: { storageKey: uploaded.storageKey, mimeType: uploaded.mimeType, size: uploaded.size }
+        after: { storageKey: uploaded.storageKey, mimeType: uploaded.mimeType, size: uploaded.size },
       });
       res.status(201).json(uploaded);
     } catch (err) {
       throw new AppError(400, err.message || 'File upload failed.');
     }
-  })
+  }),
 );
 
 export default router;

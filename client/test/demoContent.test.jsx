@@ -16,7 +16,7 @@ function mockSiteData(hasDemoContent) {
     settings: { siteBrandName: 'JDWA', defaultTheme: 'dark' },
     ticker: [],
     sponsors: [],
-    hasDemoContent
+    hasDemoContent,
   });
 }
 
@@ -30,7 +30,7 @@ function renderLayout() {
           </Route>
         </Routes>
       </MemoryRouter>
-    </ThemeProvider>
+    </ThemeProvider>,
   );
 }
 

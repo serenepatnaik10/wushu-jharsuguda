@@ -9,16 +9,7 @@ import { DojosPage } from '../src/modules/public/DojosPage.jsx';
 import { FaqsPage } from '../src/modules/public/FaqsPage.jsx';
 import { GalleryPage } from '../src/modules/public/GalleryPage.jsx';
 import { NewsPage } from '../src/modules/public/NewsPage.jsx';
-import {
-  getAbout,
-  getArticle,
-  getContact,
-  getDojos,
-  getFaqs,
-  getGallery,
-  getNews,
-  getQuiz
-} from '../src/services/publicApi.js';
+import { getAbout, getArticle, getContact, getDojos, getFaqs, getGallery, getNews, getQuiz } from '../src/services/publicApi.js';
 
 vi.mock('../src/services/publicApi.js', () => ({
   getSite: vi.fn(),
@@ -31,7 +22,7 @@ vi.mock('../src/services/publicApi.js', () => ({
   getFaqs: vi.fn(),
   getQuiz: vi.fn(),
   getContact: vi.fn(),
-  sendEnquiry: vi.fn()
+  sendEnquiry: vi.fn(),
 }));
 
 function Layout() {
@@ -39,7 +30,7 @@ function Layout() {
     <Outlet
       context={{
         openLightbox: vi.fn(),
-        siteData: { association: { name: 'JDWA' }, settings: {} }
+        siteData: { association: { name: 'JDWA' }, settings: {} },
       }}
     />
   );
@@ -54,7 +45,7 @@ function renderPage(element, { entry = '/' } = {}) {
           <Route path="news/:id" element={element} />
         </Route>
       </Routes>
-    </MemoryRouter>
+    </MemoryRouter>,
   );
 }
 
@@ -69,9 +60,7 @@ async function expectThreeStates({ mockFn, element, entry, fixture, loadingText,
   first.unmount();
   vi.mocked(mockFn).mockClear();
 
-  vi.mocked(mockFn)
-    .mockRejectedValueOnce(new Error('Failed to fetch'))
-    .mockResolvedValueOnce(fixture);
+  vi.mocked(mockFn).mockRejectedValueOnce(new Error('Failed to fetch')).mockResolvedValueOnce(fixture);
   renderPage(element, { entry });
   expect(await screen.findByText(errorPattern)).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
@@ -93,17 +82,17 @@ describe('public pages load/error/retry/success states', () => {
             designation: 'President',
             roleBiography: 'Member biography',
             contactInfo: 'contact',
-            isDemo: true
-          }
+            isDemo: true,
+          },
         ],
         coaches: [],
         athletes: [],
         showcasePhotographs: [],
-        ageReferenceYear: 2026
+        ageReferenceYear: 2026,
       },
       loadingText: 'Loading association profile…',
       errorPattern: /Unable to load the association profile/,
-      successText: 'Test Member'
+      successText: 'Test Member',
     });
   });
 
@@ -122,13 +111,13 @@ describe('public pages load/error/retry/success states', () => {
             optionD: 'Dance routines',
             correctAnswer: 'A',
             explanation: 'Sanda combines kicking, punching and throwing.',
-            difficulty: 'Beginner'
-          }
-        ]
+            difficulty: 'Beginner',
+          },
+        ],
       },
       loadingText: 'Loading Wushu quiz…',
       errorPattern: /Unable to load the Wushu quiz/,
-      successText: /What does Sanda emphasize\?/
+      successText: /What does Sanda emphasize\?/,
     });
   });
 
@@ -143,7 +132,7 @@ describe('public pages load/error/retry/success states', () => {
           officeDetails: 'Office details',
           socialProfiles: 'https://example.com/social',
           locationCardDetails: 'Location details',
-          officeHours: '9 AM - 5 PM'
+          officeHours: '9 AM - 5 PM',
         },
         enquiryConfig: {
           formHeading: 'Send an enquiry',
@@ -154,18 +143,18 @@ describe('public pages load/error/retry/success states', () => {
           messageEnabled: true,
           consentNote: 'Consent note text',
           submitButtonLabel: 'Send',
-          successMessage: 'Sent successfully'
+          successMessage: 'Sent successfully',
         },
         mapConfig: {
           mapSectionHeading: 'Find us',
           mapLocation: '83.98,21.84',
           mapButtonLabel: 'Open map',
-          showMap: false
-        }
+          showMap: false,
+        },
       },
       loadingText: 'Loading contact details…',
       errorPattern: /Unable to load contact details/,
-      successText: 'Contact Test Heading'
+      successText: 'Contact Test Heading',
     });
   });
 
@@ -186,20 +175,20 @@ describe('public pages load/error/retry/success states', () => {
             centrePhoto: '',
             facilityPhotos: [],
             disciplinesOffered: 'Both',
-            isVisible: true
-          }
+            isVisible: true,
+          },
         ],
         sessions: [],
         trainingHub: {
           panelHeading: 'Training Hub',
           weeklySchedule: 'Mon to Sat',
-          monthlyScheduleAndCoaches: 'Monthly'
+          monthlyScheduleAndCoaches: 'Monthly',
         },
-        computedSummary: {}
+        computedSummary: {},
       },
       loadingText: 'Loading training centres…',
       errorPattern: /Unable to load training centres/,
-      successText: 'Test Dojo Centre'
+      successText: 'Test Dojo Centre',
     });
   });
 
@@ -214,14 +203,14 @@ describe('public pages load/error/retry/success states', () => {
             question: 'What is Wushu?',
             answer: 'Wushu is Chinese martial arts.',
             category: 'Introduction & History',
-            isDemo: true
-          }
+            isDemo: true,
+          },
         ],
-        albums: []
+        albums: [],
       },
       loadingText: 'Loading FAQs…',
       errorPattern: /Unable to load FAQs/,
-      successText: 'What is Wushu?'
+      successText: 'What is Wushu?',
     });
   });
 
@@ -237,14 +226,14 @@ describe('public pages load/error/retry/success states', () => {
             photograph: '/images/podium.svg',
             altText: 'Test photo',
             albumCategory: 'Training',
-            isDemo: true
-          }
+            isDemo: true,
+          },
         ],
-        videos: []
+        videos: [],
       },
       loadingText: 'Loading gallery…',
       errorPattern: /Unable to load the gallery/,
-      successText: 'Test Photo Title'
+      successText: 'Test Photo Title',
     });
   });
 
@@ -263,15 +252,15 @@ describe('public pages load/error/retry/success states', () => {
             displayMonthYear: 'January 2027',
             publicationDate: '2027-01-05',
             coverPhoto: '',
-            isDemo: true
-          }
+            isDemo: true,
+          },
         ],
         fixedEvents: [],
-        showEventsCalendarPublic: true
+        showEventsCalendarPublic: true,
       },
       loadingText: 'Loading news and events…',
       errorPattern: /Unable to load news and events/,
-      successText: 'Test News Title'
+      successText: 'Test News Title',
     });
   });
 
@@ -291,12 +280,12 @@ describe('public pages load/error/retry/success states', () => {
           fullArticleBody: 'Article body paragraphs here.',
           coverPhoto: '',
           additionalPhotos: [],
-          authorSourceLabel: 'JDWA Editorial Team'
-        }
+          authorSourceLabel: 'JDWA Editorial Team',
+        },
       },
       loadingText: 'Loading article…',
       errorPattern: /Unable to load this article/,
-      successText: 'Article body paragraphs here.'
+      successText: 'Article body paragraphs here.',
     });
   });
 });

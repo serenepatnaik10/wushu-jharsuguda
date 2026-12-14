@@ -19,60 +19,42 @@ export function HomePage() {
       src: safeUrl(hero.heroShowcasePhoto) || '/images/hero-kick.svg',
       title: hero.heroPhotoTitle || 'Wushu Athlete — High Side Kick',
       description: hero.heroPhotoDescription || '',
-      alt: hero.heroPhotoAlt || 'Wushu athlete'
+      alt: hero.heroPhotoAlt || 'Wushu athlete',
     },
     ...(hero.stripPhotographs || []).map((p) => ({
       src: safeUrl(p.url),
       title: p.title,
       description: p.description,
-      alt: p.alt || p.title
-    }))
+      alt: p.alt || p.title,
+    })),
   ];
 
   return (
     <div>
-      <SEOHead
-        title="Home"
-        description="Jharsuguda District Wushu Association (JDWA) — Taolu & Sanda training centres, coaches, achievements, news, and Wushu quiz."
-      />
+      <SEOHead title="Home" description="Jharsuguda District Wushu Association (JDWA) — Taolu & Sanda training centres, coaches, achievements, news, and Wushu quiz." />
 
       {/* HERO SECTION */}
       <section className="py-16 md:py-20 border-b border-[var(--border-subtle)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 flex flex-col gap-5">
-              <span className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
-                {hero.topTagline || 'DISCIPLINE. COURAGE. COMMUNITY.'}
-              </span>
+              <span className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">{hero.topTagline || 'DISCIPLINE. COURAGE. COMMUNITY.'}</span>
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl uppercase leading-tight">
                 <span className="block text-[var(--text-primary)]">{hero.headlineLine1 || 'ROOTED IN DISCIPLINE.'}</span>
                 <span className="block text-[var(--accent)]">{hero.headlineLine2 || 'BUILT FOR GREATNESS.'}</span>
               </h1>
-              <p className="font-editorial text-lg text-[var(--text-primary)]">
-                {hero.associationSubtitle || 'Jharsuguda District Wushu Association'}
-              </p>
-              <p className="text-base text-[var(--text-muted)] max-w-xl">
-                {hero.introDescription}
-              </p>
+              <p className="font-editorial text-lg text-[var(--text-primary)]">{hero.associationSubtitle || 'Jharsuguda District Wushu Association'}</p>
+              <p className="text-base text-[var(--text-muted)] max-w-xl">{hero.introDescription}</p>
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link
-                  to={safeUrl(hero.primaryButtonLink) || '/dojos'}
-                  className="jdwa-btn-primary inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm"
-                >
+                <Link to={safeUrl(hero.primaryButtonLink) || '/dojos'} className="jdwa-btn-primary inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm">
                   <span>{hero.primaryButtonLabel || 'Explore dojos'}</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
-                <Link
-                  to="/achievements"
-                  className="jdwa-btn-outline inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm"
-                >
+                <Link to="/achievements" className="jdwa-btn-outline inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm">
                   <Trophy className="w-4 h-4" />
                   <span>{hero.championshipsButtonLabel || 'Championships'}</span>
                 </Link>
-                <Link
-                  to="/contact"
-                  className="jdwa-btn-outline inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm"
-                >
+                <Link to="/contact" className="jdwa-btn-outline inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm">
                   <span>{hero.registrationButtonLabel || 'Register / Enquire'}</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
@@ -80,11 +62,7 @@ export function HomePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <button
-                type="button"
-                onClick={() => openLightbox(heroLightboxItems[0], heroLightboxItems)}
-                className="group w-full jdwa-surface rounded-xl p-2 text-left overflow-hidden"
-              >
+              <button type="button" onClick={() => openLightbox(heroLightboxItems[0], heroLightboxItems)} className="group w-full jdwa-surface rounded-xl p-2 text-left overflow-hidden">
                 <img
                   src={safeUrl(hero.heroShowcasePhoto) || '/images/hero-kick.svg'}
                   alt={hero.heroPhotoAlt || 'Wushu athlete in red silk uniform performing a high side kick'}
@@ -98,9 +76,13 @@ export function HomePage() {
           <div className="flex flex-col gap-4 pt-6 border-t border-[var(--border-subtle)]">
             <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-bold uppercase tracking-wider">
               <span className="text-[var(--accent)]">{hero.stripLocationLabel || 'JHARSUGUDA, ODISHA'}</span>
-              <span aria-hidden="true" className="text-[var(--text-muted)]">/</span>
+              <span aria-hidden="true" className="text-[var(--text-muted)]">
+                /
+              </span>
               <span className="text-[var(--text-primary)]">{hero.stripDisciplinesLabel || 'SANDA + TAOLU'}</span>
-              <span aria-hidden="true" className="text-[var(--text-muted)]">/</span>
+              <span aria-hidden="true" className="text-[var(--text-muted)]">
+                /
+              </span>
               <span className="text-[var(--accent)]">{hero.stripMottoLabel || 'STRENGTH THROUGH PRACTICE'}</span>
             </div>
 
@@ -110,12 +92,7 @@ export function HomePage() {
                   <button
                     key={photo.title || idx}
                     type="button"
-                    onClick={() =>
-                      openLightbox(
-                        { src: photo.url, title: photo.title, description: photo.description, alt: photo.alt || photo.title },
-                        heroLightboxItems
-                      )
-                    }
+                    onClick={() => openLightbox({ src: photo.url, title: photo.title, description: photo.description, alt: photo.alt || photo.title }, heroLightboxItems)}
                     className="group jdwa-surface rounded-lg overflow-hidden text-left"
                   >
                     <img
@@ -129,9 +106,7 @@ export function HomePage() {
               </div>
             )}
 
-            {hero.stripCaption && (
-              <p className="text-xs text-[var(--text-muted)]">{hero.stripCaption}</p>
-            )}
+            {hero.stripCaption && <p className="text-xs text-[var(--text-muted)]">{hero.stripCaption}</p>}
           </div>
         </div>
       </section>
@@ -141,9 +116,7 @@ export function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 flex flex-col gap-3">
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">01 / THE ASSOCIATION</span>
-            <h2 className="font-display text-3xl sm:text-4xl text-[var(--accent)]">
-              {about.sectionHeading || 'More than a sport. A way forward.'}
-            </h2>
+            <h2 className="font-display text-3xl sm:text-4xl text-[var(--accent)]">{about.sectionHeading || 'More than a sport. A way forward.'}</h2>
             <p className="font-editorial text-base text-[var(--text-muted)]">{about.leadStatement}</p>
             <Link to="/about" className="jdwa-btn-outline w-fit inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm mt-2">
               <span>Meet members, coaches &amp; athletes</span>
@@ -200,10 +173,7 @@ export function HomePage() {
                   {art.isDemo && <DemoLabel />}
                   <h3 className="text-lg font-bold text-[var(--text-primary)]">{art.title}</h3>
                   <p className="text-sm text-[var(--text-muted)] flex-1">{art.shortSummary}</p>
-                  <Link
-                    to={`/news/${art._id}`}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent)] hover:underline pt-2"
-                  >
+                  <Link to={`/news/${art._id}`} className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent)] hover:underline pt-2">
                     <span>Read article</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
@@ -220,9 +190,7 @@ export function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">03 / EXCELLENCE ON THE MAT</span>
-              <h2 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">
-                From practice to podium.
-              </h2>
+              <h2 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">From practice to podium.</h2>
             </div>
             <Link to="/achievements" className="jdwa-btn-primary inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm">
               <Medal className="w-4 h-4" />
@@ -236,12 +204,9 @@ export function HomePage() {
               { label: 'Gold Medals', val: stats.gold ?? 0, color: 'text-[var(--medal-gold)]' },
               { label: 'Silver Medals', val: stats.silver ?? 0, color: 'text-[var(--medal-silver)]' },
               { label: 'Bronze Medals', val: stats.bronze ?? 0, color: 'text-[var(--medal-bronze)]' },
-              { label: 'Total Medals', val: stats.totalMedals ?? 0, color: 'text-[var(--text-primary)]' }
+              { label: 'Total Medals', val: stats.totalMedals ?? 0, color: 'text-[var(--text-primary)]' },
             ].map((s, idx) => (
-              <div
-                key={s.label}
-                className={`jdwa-surface rounded-xl p-5 text-center ${idx === 4 ? 'col-span-2 sm:col-span-1' : ''}`}
-              >
+              <div key={s.label} className={`jdwa-surface rounded-xl p-5 text-center ${idx === 4 ? 'col-span-2 sm:col-span-1' : ''}`}>
                 <span className={`block font-display text-3xl ${s.color}`}>{s.val}</span>
                 <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">{s.label}</span>
               </div>
@@ -281,7 +246,9 @@ export function HomePage() {
                     <MapPin className="w-4 h-4 text-[var(--accent)] shrink-0" />
                     <span>{d.fullAddress}</span>
                   </p>
-                  <p className="text-xs text-[var(--text-muted)]">{d.headCoachName} • {d.trainingHours}</p>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    {d.headCoachName} • {d.trainingHours}
+                  </p>
                 </div>
               ))}
             </div>

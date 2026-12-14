@@ -57,10 +57,7 @@ export function PublicLayout() {
   return (
     <div className="min-h-screen flex flex-col">
       {siteData?.hasDemoContent && (
-        <div
-          role="status"
-          className="bg-[var(--accent)] px-4 py-1.5 text-center text-xs font-semibold text-[var(--accent-contrast)] sm:text-sm"
-        >
+        <div role="status" className="bg-[var(--accent)] px-4 py-1.5 text-center text-xs font-semibold text-[var(--accent-contrast)] sm:text-sm">
           This site is showing sample content.
         </div>
       )}
@@ -68,10 +65,7 @@ export function PublicLayout() {
       <NewsTicker items={siteData?.ticker || []} onOpenEvent={openEventById} />
 
       {shareToast && (
-        <div
-          role="status"
-          className="fixed bottom-4 right-4 z-50 jdwa-surface px-4 py-2.5 rounded-lg text-sm font-semibold text-[var(--accent)]"
-        >
+        <div role="status" className="fixed bottom-4 right-4 z-50 jdwa-surface px-4 py-2.5 rounded-lg text-sm font-semibold text-[var(--accent)]">
           Website link copied to clipboard.
         </div>
       )}
@@ -92,12 +86,7 @@ export function PublicLayout() {
 
       <Footer sponsors={siteData?.sponsors || []} association={siteData?.association} />
 
-      <Lightbox
-        item={lightboxState.item}
-        items={lightboxState.items}
-        onSelect={(item) => setLightboxState((s) => ({ ...s, item }))}
-        onClose={() => setLightboxState({ item: null, items: [] })}
-      />
+      <Lightbox item={lightboxState.item} items={lightboxState.items} onSelect={(item) => setLightboxState((s) => ({ ...s, item }))} onClose={() => setLightboxState({ item: null, items: [] })} />
 
       <Modal
         open={Boolean(eventModal)}

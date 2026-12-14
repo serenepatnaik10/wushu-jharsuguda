@@ -44,11 +44,7 @@ export function AdminLayout() {
   };
 
   const navLinkCls = ({ isActive }) =>
-    `block px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-      isActive
-        ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
-        : 'text-[var(--text-primary)] hover:bg-[var(--badge-bg)]'
-    }`;
+    `block px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${isActive ? 'bg-[var(--accent)] text-[var(--accent-contrast)]' : 'text-[var(--text-primary)] hover:bg-[var(--badge-bg)]'}`;
 
   const sidebarContent = (
     <div className="flex flex-col gap-5 p-4">
@@ -71,16 +67,9 @@ export function AdminLayout() {
         if (!visibleItems.length) return null;
         return (
           <div key={grp.title} className="flex flex-col gap-1">
-            <span className="px-2 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
-              {grp.title}
-            </span>
+            <span className="px-2 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">{grp.title}</span>
             {visibleItems.map((it) => (
-              <NavLink
-                key={it.key}
-                to={`/admin/${it.kind === 'singleton' ? 'section' : 'collection'}/${it.key}`}
-                className={navLinkCls}
-                onClick={() => setSidebarOpen(false)}
-              >
+              <NavLink key={it.key} to={`/admin/${it.kind === 'singleton' ? 'section' : 'collection'}/${it.key}`} className={navLinkCls} onClick={() => setSidebarOpen(false)}>
                 {it.label}
               </NavLink>
             ))}
@@ -90,22 +79,26 @@ export function AdminLayout() {
 
       {(hasPermission('users.view') || hasPermission('roles.view') || hasPermission('settings.view') || hasPermission('audit.view')) && (
         <div className="flex flex-col gap-1 pt-2 border-t border-[var(--border-subtle)]">
-          <span className="px-2 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
-            Governance
-          </span>
+          <span className="px-2 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Governance</span>
           {(hasPermission('users.view') || hasPermission('roles.view')) && (
             <NavLink to="/admin/roles-users" className={navLinkCls} onClick={() => setSidebarOpen(false)}>
-              <span className="inline-flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> Roles &amp; Users</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Users className="w-3.5 h-3.5" /> Roles &amp; Users
+              </span>
             </NavLink>
           )}
           {hasPermission('settings.view') && (
             <NavLink to="/admin/settings" className={navLinkCls} onClick={() => setSidebarOpen(false)}>
-              <span className="inline-flex items-center gap-1.5"><Settings className="w-3.5 h-3.5" /> Platform Settings</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Settings className="w-3.5 h-3.5" /> Platform Settings
+              </span>
             </NavLink>
           )}
           {hasPermission('audit.view') && (
             <NavLink to="/admin/audit-logs" className={navLinkCls} onClick={() => setSidebarOpen(false)}>
-              <span className="inline-flex items-center gap-1.5"><FileClock className="w-3.5 h-3.5" /> Audit Log</span>
+              <span className="inline-flex items-center gap-1.5">
+                <FileClock className="w-3.5 h-3.5" /> Audit Log
+              </span>
             </NavLink>
           )}
         </div>
@@ -116,9 +109,7 @@ export function AdminLayout() {
   return (
     <div className="min-h-screen flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-y-auto max-h-screen sticky top-0">
-        {sidebarContent}
-      </aside>
+      <aside className="hidden lg:block w-64 shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] overflow-y-auto max-h-screen sticky top-0">{sidebarContent}</aside>
 
       {/* Mobile Sidebar Drawer */}
       {sidebarOpen && (
@@ -139,20 +130,13 @@ export function AdminLayout() {
       <div className="flex-1 flex flex-col min-w-0">
         <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="Open admin navigation"
-              className="lg:hidden p-1.5 rounded border border-[var(--border-subtle)]"
-            >
+            <button type="button" onClick={() => setSidebarOpen(true)} aria-label="Open admin navigation" className="lg:hidden p-1.5 rounded border border-[var(--border-subtle)]">
               <Menu className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 min-w-0">
               <Shield className="w-4 h-4 text-[var(--accent)] shrink-0" />
               <span className="text-sm font-semibold truncate">{user.name}</span>
-              <span className="hidden sm:inline px-2 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold text-[var(--accent)]">
-                {user.roleName}
-              </span>
+              <span className="hidden sm:inline px-2 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold text-[var(--accent)]">{user.roleName}</span>
             </div>
           </div>
 
@@ -163,18 +147,10 @@ export function AdminLayout() {
             <button type="button" onClick={toggleTheme} aria-label="Toggle theme" className="jdwa-btn-outline p-1.5 rounded">
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
-            <button
-              type="button"
-              onClick={() => setPwOpen(true)}
-              className="jdwa-btn-outline inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs"
-            >
+            <button type="button" onClick={() => setPwOpen(true)} className="jdwa-btn-outline inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs">
               <KeyRound className="w-3.5 h-3.5" /> <span className="hidden md:inline">Password</span>
             </button>
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="jdwa-btn-primary inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs"
-            >
+            <button type="button" onClick={handleLogout} className="jdwa-btn-primary inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs">
               <LogOut className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Sign out</span>
             </button>
           </div>
@@ -187,9 +163,7 @@ export function AdminLayout() {
 
       <Modal open={pwOpen} onClose={() => setPwOpen(false)} eyebrow="SECURITY" title="Change Password">
         <form onSubmit={handlePasswordChange} className="flex flex-col gap-3">
-          <p className="text-xs text-[var(--text-muted)]">
-            Changing your password signs out all active sessions for your account.
-          </p>
+          <p className="text-xs text-[var(--text-muted)]">Changing your password signs out all active sessions for your account.</p>
           <label className="flex flex-col gap-1">
             <span className="text-xs font-semibold">Current password</span>
             <input

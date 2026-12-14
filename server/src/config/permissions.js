@@ -39,16 +39,12 @@ export const SECTION_SPECS = [
   { key: 'users', label: 'Admin Users', type: 'platform', actions: ['view', 'create', 'edit', 'delete'], assocAdminDefault: false },
   { key: 'roles', label: 'Roles & Permissions', type: 'platform', actions: ['view', 'create', 'edit', 'delete'], assocAdminDefault: false },
   { key: 'settings', label: 'Platform Settings', type: 'settings', actions: ['view', 'edit'], assocAdminDefault: false },
-  { key: 'audit', label: 'Audit Log', type: 'platform', actions: ['view'], assocAdminDefault: false }
+  { key: 'audit', label: 'Audit Log', type: 'platform', actions: ['view'], assocAdminDefault: false },
 ];
 
-export const ALL_PERMISSIONS = SECTION_SPECS.flatMap((section) =>
-  section.actions.map((action) => `${section.key}.${action}`)
-);
+export const ALL_PERMISSIONS = SECTION_SPECS.flatMap((section) => section.actions.map((action) => `${section.key}.${action}`));
 
-export const ASSOCIATION_ADMIN_PERMISSIONS = SECTION_SPECS
-  .filter((s) => s.assocAdminDefault)
-  .flatMap((s) => s.actions.map((a) => `${s.key}.${a}`));
+export const ASSOCIATION_ADMIN_PERMISSIONS = SECTION_SPECS.filter((s) => s.assocAdminDefault).flatMap((s) => s.actions.map((a) => `${s.key}.${a}`));
 
 export const DEFAULT_ROLES = [
   {
@@ -56,14 +52,14 @@ export const DEFAULT_ROLES = [
     description: 'Full platform governance across associations, roles, users, settings, audit logs, and all content.',
     isPlatformScope: true,
     isSystem: true,
-    permissions: ALL_PERMISSIONS
+    permissions: ALL_PERMISSIONS,
   },
   {
     name: 'Association Admin (Secretary)',
     description: 'Full association content management for their own district, including dojo and athlete deletion.',
     isPlatformScope: false,
     isSystem: false,
-    permissions: ASSOCIATION_ADMIN_PERMISSIONS
+    permissions: ASSOCIATION_ADMIN_PERMISSIONS,
   },
   {
     name: 'Coach',
@@ -71,12 +67,19 @@ export const DEFAULT_ROLES = [
     isPlatformScope: false,
     isSystem: false,
     permissions: [
-      'dojos.view', 'dojos.edit',
-      'sessions.view', 'sessions.create', 'sessions.edit', 'sessions.hide',
-      'traininghub.view', 'traininghub.edit',
+      'dojos.view',
+      'dojos.edit',
+      'sessions.view',
+      'sessions.create',
+      'sessions.edit',
+      'sessions.hide',
+      'traininghub.view',
+      'traininghub.edit',
       'athletes.view',
-      'achievements.view', 'medals.view', 'championships.view'
-    ]
+      'achievements.view',
+      'medals.view',
+      'championships.view',
+    ],
   },
   {
     name: 'Media Volunteer',
@@ -85,20 +88,28 @@ export const DEFAULT_ROLES = [
     isSystem: false,
     permissions: [
       'media.upload',
-      'photos.view', 'photos.create', 'photos.edit', 'photos.hide',
-      'videos.view', 'videos.create', 'videos.edit', 'videos.hide',
-      'albums.view', 'albums.create', 'albums.edit', 'albums.hide',
-      'news.view', 'news.create', 'news.edit'
-    ]
+      'photos.view',
+      'photos.create',
+      'photos.edit',
+      'photos.hide',
+      'videos.view',
+      'videos.create',
+      'videos.edit',
+      'videos.hide',
+      'albums.view',
+      'albums.create',
+      'albums.edit',
+      'albums.hide',
+      'news.view',
+      'news.create',
+      'news.edit',
+    ],
   },
   {
     name: 'Office Helper',
     description: 'Views and updates registered athlete records (without delete), views enquiries and FAQs.',
     isPlatformScope: false,
     isSystem: false,
-    permissions: [
-      'athletes.view', 'athletes.create', 'athletes.edit',
-      'dojos.view', 'messages.view', 'faqs.view'
-    ]
-  }
+    permissions: ['athletes.view', 'athletes.create', 'athletes.edit', 'dojos.view', 'messages.view', 'faqs.view'],
+  },
 ];

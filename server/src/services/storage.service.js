@@ -8,7 +8,7 @@ const TYPE_BY_EXTENSION = {
   '.jpeg': 'jpeg',
   '.png': 'png',
   '.webp': 'webp',
-  '.pdf': 'pdf'
+  '.pdf': 'pdf',
 };
 
 const TYPE_BY_MIME = {
@@ -16,21 +16,21 @@ const TYPE_BY_MIME = {
   'image/png': 'png',
   'image/webp': 'webp',
   'image/svg+xml': 'svg',
-  'application/pdf': 'pdf'
+  'application/pdf': 'pdf',
 };
 
 const MIME_BY_TYPE = {
   jpeg: 'image/jpeg',
   png: 'image/png',
   webp: 'image/webp',
-  pdf: 'application/pdf'
+  pdf: 'application/pdf',
 };
 
 const EXT_BY_TYPE = {
   jpeg: '.jpg',
   png: '.png',
   webp: '.webp',
-  pdf: '.pdf'
+  pdf: '.pdf',
 };
 
 function startsWithBytes(buffer, bytes, offset = 0) {
@@ -53,10 +53,7 @@ export function detectFileType(buffer) {
   if (!buffer || buffer.length === 0) return null;
   if (startsWithBytes(buffer, [0xff, 0xd8, 0xff])) return 'jpeg';
   if (startsWithBytes(buffer, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return 'png';
-  if (
-    startsWithBytes(buffer, [0x52, 0x49, 0x46, 0x46]) &&
-    startsWithBytes(buffer, [0x57, 0x45, 0x42, 0x50], 8)
-  ) {
+  if (startsWithBytes(buffer, [0x52, 0x49, 0x46, 0x46]) && startsWithBytes(buffer, [0x57, 0x45, 0x42, 0x50], 8)) {
     return 'webp';
   }
   if (startsWithBytes(buffer, [0x25, 0x50, 0x44, 0x46, 0x2d])) return 'pdf';
@@ -121,7 +118,7 @@ export function createCloudinaryUploadParams(folder, apiKey = env.cloudinaryApiK
     api_key: apiKey,
     timestamp,
     folder,
-    signature: buildCloudinarySignature(signedParams, apiSecret)
+    signature: buildCloudinarySignature(signedParams, apiSecret),
   };
 }
 
@@ -160,10 +157,7 @@ export async function uploadFile(file, folder = 'general') {
     formData.append('folder', signed.folder);
     formData.append('signature', signed.signature);
 
-    const resp = await fetch(
-      `https://api.cloudinary.com/v1_1/${encodeURIComponent(env.cloudinaryCloudName)}/auto/upload`,
-      { method: 'POST', body: formData }
-    );
+    const resp = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(env.cloudinaryCloudName)}/auto/upload`, { method: 'POST', body: formData });
     if (!resp.ok) {
       throw new Error('Remote media upload failed.');
     }
@@ -172,7 +166,7 @@ export async function uploadFile(file, folder = 'general') {
       storageKey: `cloudinary:${payload.public_id}`,
       url: check.detectedType === 'pdf' ? withPdfAttachment(payload.secure_url) : payload.secure_url,
       mimeType: check.mimeType,
-      size: file.size
+      size: file.size,
     };
   }
 
@@ -185,7 +179,7 @@ export async function uploadFile(file, folder = 'general') {
     storageKey: `local:${fileKey}`,
     url: resolveFileUrl(`local:${fileKey}`),
     mimeType: check.mimeType,
-    size: file.size
+    size: file.size,
   };
 }
 

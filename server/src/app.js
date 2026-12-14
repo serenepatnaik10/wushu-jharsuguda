@@ -20,15 +20,15 @@ export function createApp() {
   app.set('trust proxy', 1);
   app.use(
     helmet({
-      crossOriginResourcePolicy: { policy: 'cross-origin' }
-    })
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+    }),
   );
   app.use(compression());
   app.use(
     cors({
       origin: env.clientUrl.split(',').map((s) => s.trim()),
-      credentials: true
-    })
+      credentials: true,
+    }),
   );
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
@@ -43,8 +43,8 @@ export function createApp() {
         if (filePath.toLowerCase().endsWith('.pdf')) {
           res.setHeader('Content-Disposition', 'attachment');
         }
-      }
-    })
+      },
+    }),
   );
 
   app.use('/api/health', healthRouter);
@@ -57,24 +57,14 @@ export function createApp() {
   // Dynamic sitemap: static pages + published news articles (SEO, PRD Section 6.11).
   app.get('/sitemap.xml', async (req, res) => {
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    const urls = [
-      '/',
-      '/about',
-      '/dojos',
-      '/achievements',
-      '/news',
-      '/gallery',
-      '/faqs',
-      '/community',
-      '/contact'
-    ];
+    const urls = ['/', '/about', '/dojos', '/achievements', '/news', '/gallery', '/faqs', '/community', '/contact'];
     try {
       const assoc = await Association.findOne({ slug: env.defaultAssociationSlug, isActive: true }).select('_id').lean();
       if (assoc) {
         const articles = await NewsArticle.find({
           associationId: assoc._id,
           isVisible: true,
-          publicationStatus: 'Published'
+          publicationStatus: 'Published',
         })
           .select('_id updatedAt')
           .lean();

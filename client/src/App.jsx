@@ -6,66 +6,28 @@ import { NotFoundPage } from './shared/NotFoundPage.jsx';
 import { PublicLayout } from './shared/PublicLayout.jsx';
 import { ThemeProvider } from './shared/ThemeContext.jsx';
 
-const AboutPage = lazy(() =>
-  import('./modules/public/AboutPage.jsx').then((m) => ({ default: m.AboutPage }))
-);
-const AchievementsPage = lazy(() =>
-  import('./modules/public/AchievementsPage.jsx').then((m) => ({ default: m.AchievementsPage }))
-);
-const ArticleDetailPage = lazy(() =>
-  import('./modules/public/ArticleDetailPage.jsx').then((m) => ({ default: m.ArticleDetailPage }))
-);
-const CommunityPage = lazy(() =>
-  import('./modules/public/CommunityPage.jsx').then((m) => ({ default: m.CommunityPage }))
-);
-const ContactPage = lazy(() =>
-  import('./modules/public/ContactPage.jsx').then((m) => ({ default: m.ContactPage }))
-);
-const DojosPage = lazy(() =>
-  import('./modules/public/DojosPage.jsx').then((m) => ({ default: m.DojosPage }))
-);
-const FaqsPage = lazy(() =>
-  import('./modules/public/FaqsPage.jsx').then((m) => ({ default: m.FaqsPage }))
-);
-const GalleryPage = lazy(() =>
-  import('./modules/public/GalleryPage.jsx').then((m) => ({ default: m.GalleryPage }))
-);
-const NewsPage = lazy(() =>
-  import('./modules/public/NewsPage.jsx').then((m) => ({ default: m.NewsPage }))
-);
+const AboutPage = lazy(() => import('./modules/public/AboutPage.jsx').then((m) => ({ default: m.AboutPage })));
+const AchievementsPage = lazy(() => import('./modules/public/AchievementsPage.jsx').then((m) => ({ default: m.AchievementsPage })));
+const ArticleDetailPage = lazy(() => import('./modules/public/ArticleDetailPage.jsx').then((m) => ({ default: m.ArticleDetailPage })));
+const CommunityPage = lazy(() => import('./modules/public/CommunityPage.jsx').then((m) => ({ default: m.CommunityPage })));
+const ContactPage = lazy(() => import('./modules/public/ContactPage.jsx').then((m) => ({ default: m.ContactPage })));
+const DojosPage = lazy(() => import('./modules/public/DojosPage.jsx').then((m) => ({ default: m.DojosPage })));
+const FaqsPage = lazy(() => import('./modules/public/FaqsPage.jsx').then((m) => ({ default: m.FaqsPage })));
+const GalleryPage = lazy(() => import('./modules/public/GalleryPage.jsx').then((m) => ({ default: m.GalleryPage })));
+const NewsPage = lazy(() => import('./modules/public/NewsPage.jsx').then((m) => ({ default: m.NewsPage })));
 
-const AdminLayout = lazy(() =>
-  import('./modules/admin/AdminLayout.jsx').then((m) => ({ default: m.AdminLayout }))
-);
-const AdminLoginPage = lazy(() =>
-  import('./modules/admin/AdminLoginPage.jsx').then((m) => ({ default: m.AdminLoginPage }))
-);
-const AuditLogPage = lazy(() =>
-  import('./modules/admin/AuditLogPage.jsx').then((m) => ({ default: m.AuditLogPage }))
-);
-const CollectionManager = lazy(() =>
-  import('./modules/admin/CollectionManager.jsx').then((m) => ({ default: m.CollectionManager }))
-);
-const DashboardPage = lazy(() =>
-  import('./modules/admin/DashboardPage.jsx').then((m) => ({ default: m.DashboardPage }))
-);
-const RolesUsersPage = lazy(() =>
-  import('./modules/admin/RolesUsersPage.jsx').then((m) => ({ default: m.RolesUsersPage }))
-);
-const SettingsPage = lazy(() =>
-  import('./modules/admin/SettingsPage.jsx').then((m) => ({ default: m.SettingsPage }))
-);
-const SingletonEditor = lazy(() =>
-  import('./modules/admin/SingletonEditor.jsx').then((m) => ({ default: m.SingletonEditor }))
-);
+const AdminLayout = lazy(() => import('./modules/admin/AdminLayout.jsx').then((m) => ({ default: m.AdminLayout })));
+const AdminLoginPage = lazy(() => import('./modules/admin/AdminLoginPage.jsx').then((m) => ({ default: m.AdminLoginPage })));
+const AuditLogPage = lazy(() => import('./modules/admin/AuditLogPage.jsx').then((m) => ({ default: m.AuditLogPage })));
+const CollectionManager = lazy(() => import('./modules/admin/CollectionManager.jsx').then((m) => ({ default: m.CollectionManager })));
+const DashboardPage = lazy(() => import('./modules/admin/DashboardPage.jsx').then((m) => ({ default: m.DashboardPage })));
+const RolesUsersPage = lazy(() => import('./modules/admin/RolesUsersPage.jsx').then((m) => ({ default: m.RolesUsersPage })));
+const SettingsPage = lazy(() => import('./modules/admin/SettingsPage.jsx').then((m) => ({ default: m.SettingsPage })));
+const SingletonEditor = lazy(() => import('./modules/admin/SingletonEditor.jsx').then((m) => ({ default: m.SingletonEditor })));
 
 function RouteFallback() {
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="min-h-[40vh] flex items-center justify-center text-sm text-[var(--text-muted)]"
-    >
+    <div role="status" aria-live="polite" className="min-h-[40vh] flex items-center justify-center text-sm text-[var(--text-muted)]">
       Loading…
     </div>
   );

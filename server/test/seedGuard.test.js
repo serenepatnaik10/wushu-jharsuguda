@@ -17,7 +17,7 @@ function runScript(scriptPath, envOverrides = {}, input) {
     env,
     input,
     encoding: 'utf8',
-    timeout: 30000
+    timeout: 30000,
   });
 }
 
@@ -31,9 +31,7 @@ describe('validateDemoSeedEnvironment', () => {
   });
 
   it('rejects demo seeding in production even with a strong password', () => {
-    expect(() =>
-      validateDemoSeedEnvironment({ NODE_ENV: 'production', SEED_DEMO_PASSWORD: VALID_PASSWORD })
-    ).toThrow(/NODE_ENV=production/);
+    expect(() => validateDemoSeedEnvironment({ NODE_ENV: 'production', SEED_DEMO_PASSWORD: VALID_PASSWORD })).toThrow(/NODE_ENV=production/);
   });
 
   it('accepts a 12+ character password outside production', () => {

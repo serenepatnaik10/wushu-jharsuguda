@@ -22,25 +22,13 @@ export function AboutPage() {
     const q = athleteSearch.trim().toLowerCase();
     return data.athletes.filter((a) => {
       const catOk = athleteCat === 'All' || a.computedCategory === athleteCat;
-      const qOk =
-        !q ||
-        a.fullName.toLowerCase().includes(q) ||
-        a.centreName.toLowerCase().includes(q) ||
-        a.primaryDiscipline.toLowerCase().includes(q);
+      const qOk = !q || a.fullName.toLowerCase().includes(q) || a.centreName.toLowerCase().includes(q) || a.primaryDiscipline.toLowerCase().includes(q);
       return catOk && qOk;
     });
   }, [data, athleteCat, athleteSearch]);
 
   if (loading || error) {
-    return (
-      <LoadState
-        loading={loading}
-        error={error}
-        retry={retry}
-        loadingMessage="Loading association profile…"
-        errorMessage="Unable to load the association profile. Please try again."
-      />
-    );
+    return <LoadState loading={loading} error={error} retry={retry} loadingMessage="Loading association profile…" errorMessage="Unable to load the association profile. Please try again." />;
   }
 
   const about = data?.about || {};
@@ -92,12 +80,7 @@ export function AboutPage() {
                   onClick={() => openLightbox({ src: p.url, title: p.title, description: p.description, alt: p.alt })}
                   className="jdwa-surface rounded-xl overflow-hidden text-left group"
                 >
-                  <img
-                    src={safeUrl(p.url)}
-                    alt={p.alt || p.title}
-                    loading="lazy"
-                    className="w-full h-44 object-cover group-hover:scale-[1.02] transition-transform"
-                  />
+                  <img src={safeUrl(p.url)} alt={p.alt || p.title} loading="lazy" className="w-full h-44 object-cover group-hover:scale-[1.02] transition-transform" />
                 </button>
               ))}
             </div>
@@ -163,7 +146,9 @@ export function AboutPage() {
                   <span className="text-xs font-bold uppercase text-[var(--accent)]">{c.designation}</span>
                   {c.isDemo && <DemoLabel />}
                   <h3 className="text-base font-bold text-[var(--text-primary)]">{c.coachName}</h3>
-                  <p className="text-xs text-[var(--text-muted)]">{c.coachingExperience} • {c.assignedTrainingCentre}</p>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    {c.coachingExperience} • {c.assignedTrainingCentre}
+                  </p>
                 </div>
               </button>
             ))}
@@ -183,9 +168,7 @@ export function AboutPage() {
               </h2>
               <p className="text-xs text-[var(--text-muted)] mt-1 inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-[var(--accent)]" />
-                <span>
-                  Categories calculated as of 1 Jan {data?.ageReferenceYear}. Dates of birth and private details are protected and hidden from public view.
-                </span>
+                <span>Categories calculated as of 1 Jan {data?.ageReferenceYear}. Dates of birth and private details are protected and hidden from public view.</span>
               </p>
             </div>
             <input
@@ -207,9 +190,7 @@ export function AboutPage() {
                   type="button"
                   onClick={() => setAthleteCat(cat)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
-                    active
-                      ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]'
-                      : 'border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--border-strong)]'
+                    active ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]' : 'border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--border-strong)]'
                   }`}
                 >
                   {cat} ({count})
@@ -240,12 +221,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <Modal
-        open={Boolean(selectedMember)}
-        onClose={() => setSelectedMember(null)}
-        eyebrow={selectedMember?.designation}
-        title={selectedMember?.fullName}
-      >
+      <Modal open={Boolean(selectedMember)} onClose={() => setSelectedMember(null)} eyebrow={selectedMember?.designation} title={selectedMember?.fullName}>
         {selectedMember && (
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
@@ -267,12 +243,7 @@ export function AboutPage() {
         )}
       </Modal>
 
-      <Modal
-        open={Boolean(selectedCoach)}
-        onClose={() => setSelectedCoach(null)}
-        eyebrow={selectedCoach?.designation}
-        title={selectedCoach?.coachName}
-      >
+      <Modal open={Boolean(selectedCoach)} onClose={() => setSelectedCoach(null)} eyebrow={selectedCoach?.designation} title={selectedCoach?.coachName}>
         {selectedCoach && (
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">

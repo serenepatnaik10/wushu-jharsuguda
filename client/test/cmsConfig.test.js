@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  ADMIN_GROUPS,
-  COLLECTION_SCHEMAS,
-  SINGLETON_SCHEMAS
-} from '../src/modules/admin/cmsConfig.js';
+import { ADMIN_GROUPS, COLLECTION_SCHEMAS, SINGLETON_SCHEMAS } from '../src/modules/admin/cmsConfig.js';
 
 // Fields the server computes and the public API returns, so they are valid
 // list badges even though they never appear as editable form fields.
@@ -13,17 +9,20 @@ describe('CMS config consistency (client menu vs schemas)', () => {
   it('every menu item has a matching schema and vice versa', () => {
     const menuItems = ADMIN_GROUPS.flatMap((g) => g.items);
     for (const item of menuItems) {
-      const schema =
-        item.kind === 'singleton'
-          ? SINGLETON_SCHEMAS[item.key]
-          : COLLECTION_SCHEMAS[item.key];
+      const schema = item.kind === 'singleton' ? SINGLETON_SCHEMAS[item.key] : COLLECTION_SCHEMAS[item.key];
       expect(schema, `menu item without schema: ${item.key}`).toBeDefined();
     }
     for (const key of Object.keys(SINGLETON_SCHEMAS)) {
-      expect(menuItems.find((i) => i.key === key && i.kind === 'singleton'), `singleton not in menu: ${key}`).toBeDefined();
+      expect(
+        menuItems.find((i) => i.key === key && i.kind === 'singleton'),
+        `singleton not in menu: ${key}`,
+      ).toBeDefined();
     }
     for (const key of Object.keys(COLLECTION_SCHEMAS)) {
-      expect(menuItems.find((i) => i.key === key && i.kind === 'collection'), `collection not in menu: ${key}`).toBeDefined();
+      expect(
+        menuItems.find((i) => i.key === key && i.kind === 'collection'),
+        `collection not in menu: ${key}`,
+      ).toBeDefined();
     }
   });
 
@@ -72,9 +71,27 @@ describe('CMS config consistency (client menu vs schemas)', () => {
   it('covers the PRD Section 6 sections', () => {
     const expectedSingletons = ['hero', 'homerules', 'about', 'traininghub', 'medalstats', 'partners', 'contact', 'map', 'enquiryform'];
     const expectedCollections = [
-      'ticker', 'members', 'coaches', 'athletes', 'dojos', 'sessions', 'achievements', 'medals',
-      'championships', 'awards', 'certificates', 'affiliations', 'sportsbodies', 'sponsors', 'news',
-      'photos', 'videos', 'albums', 'messages', 'faqs', 'quiz'
+      'ticker',
+      'members',
+      'coaches',
+      'athletes',
+      'dojos',
+      'sessions',
+      'achievements',
+      'medals',
+      'championships',
+      'awards',
+      'certificates',
+      'affiliations',
+      'sportsbodies',
+      'sponsors',
+      'news',
+      'photos',
+      'videos',
+      'albums',
+      'messages',
+      'faqs',
+      'quiz',
     ];
     for (const key of expectedSingletons) expect(SINGLETON_SCHEMAS[key], `missing singleton: ${key}`).toBeDefined();
     for (const key of expectedCollections) expect(COLLECTION_SCHEMAS[key], `missing collection: ${key}`).toBeDefined();

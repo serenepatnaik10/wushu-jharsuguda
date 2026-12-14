@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { to: '/gallery', label: 'Gallery' },
   { to: '/faqs', label: 'FAQs' },
   { to: '/community', label: 'Community' },
-  { to: '/contact', label: 'Contact' }
+  { to: '/contact', label: 'Contact' },
 ];
 
 export function Navbar({ brandName = 'JDWA', onCopyShare }) {
@@ -21,16 +21,11 @@ export function Navbar({ brandName = 'JDWA', onCopyShare }) {
 
   const linkClass = ({ isActive }) =>
     `px-2.5 py-1.5 rounded-md text-sm font-semibold transition-colors whitespace-nowrap ${
-      isActive
-        ? 'text-[var(--accent)] bg-[var(--badge-bg)]'
-        : 'text-[var(--text-primary)] hover:text-[var(--accent)]'
+      isActive ? 'text-[var(--accent)] bg-[var(--badge-bg)]' : 'text-[var(--text-primary)] hover:text-[var(--accent)]'
     }`;
 
   return (
-    <header
-      className="sticky top-0 z-40 border-b border-[var(--border-subtle)] backdrop-blur-md"
-      style={{ backgroundColor: 'var(--bg-nav)' }}
-    >
+    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] backdrop-blur-md" style={{ backgroundColor: 'var(--bg-nav)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-3">
           <Link to="/" className="flex items-center gap-2.5 shrink-0" onClick={() => setMobileOpen(false)}>
@@ -60,12 +55,7 @@ export function Navbar({ brandName = 'JDWA', onCopyShare }) {
               <span className="hidden sm:inline">{theme === 'dark' ? 'Light' : 'Dark'}</span>
             </button>
 
-            <button
-              type="button"
-              onClick={onCopyShare}
-              aria-label="Share website link"
-              className="jdwa-btn-primary hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs"
-            >
+            <button type="button" onClick={onCopyShare} aria-label="Share website link" className="jdwa-btn-primary hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs">
               <Share2 className="w-4 h-4" />
               <span>Share</span>
             </button>
@@ -84,19 +74,10 @@ export function Navbar({ brandName = 'JDWA', onCopyShare }) {
 
         {/* Mobile Drawer Navigation */}
         {mobileOpen && (
-          <nav
-            aria-label="Mobile navigation"
-            className="lg:hidden py-3 border-t border-[var(--border-subtle)] flex flex-col gap-1"
-          >
+          <nav aria-label="Mobile navigation" className="lg:hidden py-3 border-t border-[var(--border-subtle)] flex flex-col gap-1">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
               {NAV_LINKS.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={linkClass}
-                  onClick={() => setMobileOpen(false)}
-                >
+                <NavLink key={item.to} to={item.to} end={item.to === '/'} className={linkClass} onClick={() => setMobileOpen(false)}>
                   {item.label}
                 </NavLink>
               ))}

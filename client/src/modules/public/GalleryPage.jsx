@@ -25,21 +25,13 @@ export function GalleryPage() {
         src: p.photograph || '/images/podium.svg',
         title: `${p.albumCategory} — ${p.title}`,
         description: p.lightboxDescription,
-        alt: p.altText
+        alt: p.altText,
       })),
-    [filteredPhotos]
+    [filteredPhotos],
   );
 
   if (loading || error) {
-    return (
-      <LoadState
-        loading={loading}
-        error={error}
-        retry={retry}
-        loadingMessage="Loading gallery…"
-        errorMessage="Unable to load the gallery. Please try again."
-      />
-    );
+    return <LoadState loading={loading} error={error} retry={retry} loadingMessage="Loading gallery…" errorMessage="Unable to load the gallery. Please try again." />;
   }
 
   const videos = data?.videos || [];
@@ -62,9 +54,7 @@ export function GalleryPage() {
                   type="button"
                   onClick={() => setAlbumCat(cat)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border ${
-                    albumCat === cat
-                      ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]'
-                      : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
+                    albumCat === cat ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]' : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
                   }`}
                 >
                   {cat === 'All' ? 'All albums' : cat}
@@ -76,12 +66,7 @@ export function GalleryPage() {
           {/* Photographs */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredPhotos.map((p, idx) => (
-              <button
-                key={p._id}
-                type="button"
-                onClick={() => openLightbox(lightboxList[idx], lightboxList)}
-                className="jdwa-surface rounded-xl overflow-hidden text-left group flex flex-col"
-              >
+              <button key={p._id} type="button" onClick={() => openLightbox(lightboxList[idx], lightboxList)} className="jdwa-surface rounded-xl overflow-hidden text-left group flex flex-col">
                 <div className="w-full h-52 overflow-hidden border-b border-[var(--border-subtle)]">
                   <img
                     src={safeUrl(p.photograph) || '/images/podium.svg'}
@@ -115,12 +100,7 @@ export function GalleryPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {videos.map((v) => (
-              <button
-                key={v._id}
-                type="button"
-                onClick={() => setSelectedVideo(v)}
-                className="jdwa-surface rounded-xl overflow-hidden text-left group flex flex-col"
-              >
+              <button key={v._id} type="button" onClick={() => setSelectedVideo(v)} className="jdwa-surface rounded-xl overflow-hidden text-left group flex flex-col">
                 <div className="relative aspect-video overflow-hidden border-b border-[var(--border-subtle)]">
                   <img
                     src={safeUrl(v.thumbnail) || '/images/taolu-sword.svg'}
@@ -155,9 +135,7 @@ export function GalleryPage() {
             ) : (
               <div className="relative rounded-lg overflow-hidden border border-[var(--border-subtle)]">
                 <img src={safeUrl(selectedVideo.thumbnail) || '/images/taolu-sword.svg'} alt={selectedVideo.title} className="w-full aspect-video object-cover" />
-                <div className="p-3 bg-[var(--bg-band)] text-xs text-[var(--text-muted)]">
-                  Video preview placeholder.
-                </div>
+                <div className="p-3 bg-[var(--bg-band)] text-xs text-[var(--text-muted)]">Video preview placeholder.</div>
               </div>
             )}
             <p className="text-sm text-[var(--text-muted)]">{selectedVideo.description}</p>

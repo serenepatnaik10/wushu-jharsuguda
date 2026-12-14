@@ -8,14 +8,7 @@ import { DemoLabel } from '../../shared/DemoLabel.jsx';
 import { safeUrl } from '../../shared/safeUrl.js';
 import { useAsyncData } from '../../shared/useAsyncData.js';
 
-const FAQ_CATS = [
-  'All',
-  'Introduction & History',
-  'Styles & Techniques',
-  'Training, Safety & Equipment',
-  'Competitions & Rules',
-  'Achievements'
-];
+const FAQ_CATS = ['All', 'Introduction & History', 'Styles & Techniques', 'Training, Safety & Equipment', 'Competitions & Rules', 'Achievements'];
 
 export function FaqsPage() {
   const { openLightbox } = useOutletContext();
@@ -27,11 +20,7 @@ export function FaqsPage() {
     const q = search.trim().toLowerCase();
     return (data?.faqs || []).filter((f) => {
       const catOk = category === 'All' || f.category === category;
-      const qOk =
-        !q ||
-        f.question.toLowerCase().includes(q) ||
-        f.answer.toLowerCase().includes(q) ||
-        f.category.toLowerCase().includes(q);
+      const qOk = !q || f.question.toLowerCase().includes(q) || f.answer.toLowerCase().includes(q) || f.category.toLowerCase().includes(q);
       return catOk && qOk;
     });
   }, [data, category, search]);
@@ -58,9 +47,7 @@ export function FaqsPage() {
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">YOUR QUESTIONS, ANSWERED</span>
             <h1 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">Curious About Wushu?</h1>
-            <p className="text-sm text-[var(--text-muted)] mt-1">
-              Start with the basics. For centre-specific guidance, get in touch with a coach.
-            </p>
+            <p className="text-sm text-[var(--text-muted)] mt-1">Start with the basics. For centre-specific guidance, get in touch with a coach.</p>
           </div>
 
           <input
@@ -78,9 +65,7 @@ export function FaqsPage() {
                 type="button"
                 onClick={() => setCategory(cat)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${
-                  category === cat
-                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]'
-                    : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
+                  category === cat ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]' : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
                 }`}
               >
                 {cat === 'All' ? 'All Categories' : cat}
@@ -117,12 +102,7 @@ export function FaqsPage() {
                   onClick={() => openLightbox({ src: alb.photograph, title: alb.title, description: alb.description, alt: alb.altText })}
                   className="jdwa-surface rounded-xl overflow-hidden text-left group"
                 >
-                  <img
-                    src={safeUrl(alb.photograph) || '/images/podium.svg'}
-                    alt={alb.altText}
-                    loading="lazy"
-                    className="w-full h-40 object-cover group-hover:scale-[1.02] transition-transform"
-                  />
+                  <img src={safeUrl(alb.photograph) || '/images/podium.svg'} alt={alb.altText} loading="lazy" className="w-full h-40 object-cover group-hover:scale-[1.02] transition-transform" />
                 </button>
               ))}
             </div>

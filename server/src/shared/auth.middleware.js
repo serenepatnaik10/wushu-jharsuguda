@@ -14,7 +14,7 @@ export function getCookieOptions() {
     httpOnly: true,
     secure: env.nodeEnv === 'production',
     sameSite: 'lax',
-    path: '/'
+    path: '/',
   };
 }
 
@@ -83,7 +83,7 @@ export async function requireAuth(req, res, next) {
       permissions: user.roleId.permissions || [],
       associationId: user.associationId ? String(user.associationId._id) : null,
       associationSlug: user.associationId?.slug || null,
-      associationName: user.associationId?.name || null
+      associationName: user.associationId?.name || null,
     };
 
     return next();

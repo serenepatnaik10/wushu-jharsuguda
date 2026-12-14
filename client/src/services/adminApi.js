@@ -44,7 +44,7 @@ export function deleteCollectionItem(resource, id) {
 export function setCollectionItemVisibility(resource, id, visible) {
   return apiRequest(`/api/admin/collections/${resource}/${id}/visibility`, {
     method: 'PATCH',
-    body: { visible }
+    body: { visible },
   });
 }
 

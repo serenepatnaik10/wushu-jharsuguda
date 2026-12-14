@@ -1,9 +1,9 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
-  --font-display: "Saira Stencil One", sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-serif: "Lora", Georgia, serif;
+  --font-display: 'Saira Stencil One', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
 }
 
 /* Unified Copper, Charcoal & Warm Ivory Identity (WCAG AA compliant in both modes) */
@@ -88,7 +88,9 @@ body {
   color: #151515;
   font-weight: 600;
   border: 1px solid rgba(184, 115, 74, 0.55);
-  transition: transform 150ms ease, filter 150ms ease;
+  transition:
+    transform 150ms ease,
+    filter 150ms ease;
 }
 
 .jdwa-btn-primary:hover {
@@ -106,7 +108,9 @@ html:not(.dark) .jdwa-btn-primary {
   color: var(--accent);
   background-color: transparent;
   font-weight: 600;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
 
 .jdwa-btn-outline:hover {

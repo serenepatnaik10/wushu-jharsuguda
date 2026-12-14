@@ -4,8 +4,8 @@ export const ADMIN_GROUPS = [
     items: [
       { key: 'hero', kind: 'singleton', label: 'Hero Section' },
       { key: 'ticker', kind: 'collection', label: 'Latest Updates Ticker' },
-      { key: 'homerules', kind: 'singleton', label: 'Home Preview Rules' }
-    ]
+      { key: 'homerules', kind: 'singleton', label: 'Home Preview Rules' },
+    ],
   },
   {
     title: 'About, Members & Athletes',
@@ -13,16 +13,16 @@ export const ADMIN_GROUPS = [
       { key: 'about', kind: 'singleton', label: 'About the Association' },
       { key: 'members', kind: 'collection', label: 'Association Members' },
       { key: 'coaches', kind: 'collection', label: 'Coaches' },
-      { key: 'athletes', kind: 'collection', label: 'Registered Athletes' }
-    ]
+      { key: 'athletes', kind: 'collection', label: 'Registered Athletes' },
+    ],
   },
   {
     title: 'Dojos & Training',
     items: [
       { key: 'dojos', kind: 'collection', label: 'Training Centres (Dojos)' },
       { key: 'sessions', kind: 'collection', label: 'Training Sessions' },
-      { key: 'traininghub', kind: 'singleton', label: 'Training Hub Summary' }
-    ]
+      { key: 'traininghub', kind: 'singleton', label: 'Training Hub Summary' },
+    ],
   },
   {
     title: 'Achievements & Recognition',
@@ -36,8 +36,8 @@ export const ADMIN_GROUPS = [
       { key: 'affiliations', kind: 'collection', label: 'Affiliations' },
       { key: 'sportsbodies', kind: 'collection', label: 'Recognised Sports Bodies' },
       { key: 'partners', kind: 'singleton', label: 'Partners Summary' },
-      { key: 'sponsors', kind: 'collection', label: 'Sponsors & Partners' }
-    ]
+      { key: 'sponsors', kind: 'collection', label: 'Sponsors & Partners' },
+    ],
   },
   {
     title: 'News, Gallery & Community',
@@ -47,8 +47,8 @@ export const ADMIN_GROUPS = [
       { key: 'videos', kind: 'collection', label: 'Gallery Videos' },
       { key: 'albums', kind: 'collection', label: 'Photo Albums' },
       { key: 'faqs', kind: 'collection', label: 'FAQs' },
-      { key: 'quiz', kind: 'collection', label: 'Wushu Quiz' }
-    ]
+      { key: 'quiz', kind: 'collection', label: 'Wushu Quiz' },
+    ],
   },
   {
     title: 'Contact & Enquiries',
@@ -56,9 +56,9 @@ export const ADMIN_GROUPS = [
       { key: 'contact', kind: 'singleton', label: 'Contact Details' },
       { key: 'map', kind: 'singleton', label: 'Map Configuration' },
       { key: 'enquiryform', kind: 'singleton', label: 'Enquiry Form Settings' },
-      { key: 'messages', kind: 'collection', label: 'Visitor Enquiries' }
-    ]
-  }
+      { key: 'messages', kind: 'collection', label: 'Visitor Enquiries' },
+    ],
+  },
 ];
 
 export const SINGLETON_SCHEMAS = {
@@ -85,9 +85,9 @@ export const SINGLETON_SCHEMAS = {
       {
         name: 'stripPhotographs',
         label: 'Hero strip photographs (each: image URL/upload, title, description, alt text)',
-        type: 'photoItems'
-      }
-    ]
+        type: 'photoItems',
+      },
+    ],
   },
   homerules: {
     label: 'Home Page Preview Rules',
@@ -96,8 +96,8 @@ export const SINGLETON_SCHEMAS = {
       { name: 'faqsShownInAccordion', label: 'FAQs shown in accordion', type: 'number', required: true },
       { name: 'awardsNamedInSummary', label: 'Awards named in summary list', type: 'number', required: true },
       { name: 'featuredRecordId', label: 'Featured record ID (optional)', type: 'text' },
-      { name: 'galleryAndMemberOrder', label: 'Gallery & member order', type: 'number', required: true }
-    ]
+      { name: 'galleryAndMemberOrder', label: 'Gallery & member order', type: 'number', required: true },
+    ],
   },
   about: {
     label: 'About the Association',
@@ -112,17 +112,17 @@ export const SINGLETON_SCHEMAS = {
       {
         name: 'showcasePhotographs',
         label: 'Showcase photographs (each: image URL/upload, title, description, alt text)',
-        type: 'photoItems'
-      }
-    ]
+        type: 'photoItems',
+      },
+    ],
   },
   traininghub: {
     label: 'Training Hub Summary & Schedule',
     fields: [
       { name: 'panelHeading', label: 'Panel heading', type: 'text', required: true },
       { name: 'weeklySchedule', label: 'Weekly schedule', type: 'textarea', required: true },
-      { name: 'monthlyScheduleAndCoaches', label: 'Monthly schedule and coaches', type: 'textarea' }
-    ]
+      { name: 'monthlyScheduleAndCoaches', label: 'Monthly schedule and coaches', type: 'textarea' },
+    ],
   },
   medalstats: {
     label: 'Medal Statistics & Filters',
@@ -132,14 +132,12 @@ export const SINGLETON_SCHEMAS = {
       { name: 'medalFilterLabels', label: 'Medal filter labels', type: 'text', required: true },
       { name: 'searchPlaceholder', label: 'Search placeholder', type: 'text' },
       { name: 'showChampionshipAndYearFilters', label: 'Show championship & year filters', type: 'boolean' },
-      { name: 'showMedalTotalsAndBreakdowns', label: 'Show medal totals & breakdowns', type: 'boolean' }
-    ]
+      { name: 'showMedalTotalsAndBreakdowns', label: 'Show medal totals & breakdowns', type: 'boolean' },
+    ],
   },
   partners: {
     label: 'Partners & Supporters Summary',
-    fields: [
-      { name: 'partnersAndSupportersList', label: 'Partners and supporters list', type: 'textarea', required: true }
-    ]
+    fields: [{ name: 'partnersAndSupportersList', label: 'Partners and supporters list', type: 'textarea', required: true }],
   },
   contact: {
     label: 'Association Contact Details',
@@ -149,8 +147,8 @@ export const SINGLETON_SCHEMAS = {
       { name: 'officeDetails', label: 'Association office details', type: 'textarea', required: true },
       { name: 'socialProfiles', label: 'Social profiles (one per line)', type: 'textarea', required: true },
       { name: 'locationCardDetails', label: 'Location card details', type: 'textarea', required: true },
-      { name: 'officeHours', label: 'Office hours', type: 'text' }
-    ]
+      { name: 'officeHours', label: 'Office hours', type: 'text' },
+    ],
   },
   map: {
     label: 'Map Configuration',
@@ -158,8 +156,8 @@ export const SINGLETON_SCHEMAS = {
       { name: 'mapSectionHeading', label: 'Map section heading', type: 'text' },
       { name: 'mapLocation', label: 'Map bounding box (minLon,minLat,maxLon,maxLat)', type: 'text', required: true },
       { name: 'mapButtonLabel', label: 'Map button label', type: 'text' },
-      { name: 'showMap', label: 'Show map on Contact page', type: 'boolean' }
-    ]
+      { name: 'showMap', label: 'Show map on Contact page', type: 'boolean' },
+    ],
   },
   enquiryform: {
     label: 'Enquiry Form Configuration',
@@ -173,9 +171,9 @@ export const SINGLETON_SCHEMAS = {
       { name: 'consentNote', label: 'Consent note', type: 'textarea', required: true },
       { name: 'submitButtonLabel', label: 'Submit button label', type: 'text', required: true },
       { name: 'successMessage', label: 'Success message', type: 'text', required: true },
-      { name: 'recipientEmail', label: 'Recipient email', type: 'text', required: true }
-    ]
-  }
+      { name: 'recipientEmail', label: 'Recipient email', type: 'text', required: true },
+    ],
+  },
 };
 
 export const COLLECTION_SCHEMAS = {
@@ -193,8 +191,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'endDate', label: 'End date (optional, blank = no expiry)', type: 'date' },
       { name: 'priority', label: 'Priority', type: 'select', options: ['Normal', 'Important', 'Urgent'], defaultValue: 'Normal' },
       { name: 'displayOrder', label: 'Order', type: 'number', defaultValue: 1 },
-      { name: 'isVisible', label: 'Show ticker item', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Show ticker item', type: 'boolean', defaultValue: true },
+    ],
   },
   members: {
     label: 'Association Members',
@@ -202,15 +200,21 @@ export const COLLECTION_SCHEMAS = {
     badgeField: 'designation',
     fields: [
       { name: 'fullName', label: 'Full name', type: 'text', required: true },
-      { name: 'designation', label: 'Designation', type: 'select', options: ['President', 'Vice President', 'General Secretary', 'Joint Secretary', 'Treasurer', 'Executive Committee'], required: true },
+      {
+        name: 'designation',
+        label: 'Designation',
+        type: 'select',
+        options: ['President', 'Vice President', 'General Secretary', 'Joint Secretary', 'Treasurer', 'Executive Committee'],
+        required: true,
+      },
       { name: 'ageStatusNote', label: 'Age / status note', type: 'text', defaultValue: 'To be updated' },
       { name: 'roleBiography', label: 'Role biography', type: 'textarea', required: true },
       { name: 'contactInfo', label: 'Contact information', type: 'text', required: true },
       { name: 'profilePhoto', label: 'Profile photograph', type: 'image' },
       { name: 'profilePhotoAlt', label: 'Photo alternative text', type: 'text' },
       { name: 'displayOrder', label: 'Display order', type: 'number', defaultValue: 1 },
-      { name: 'isVisible', label: 'Show member', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Show member', type: 'boolean', defaultValue: true },
+    ],
   },
   coaches: {
     label: 'Coaches',
@@ -226,8 +230,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'coachPhotoAlt', label: 'Photo alternative text', type: 'text' },
       { name: 'certificationDetails', label: 'Certification details', type: 'text' },
       { name: 'displayOrder', label: 'Display order', type: 'number', defaultValue: 1 },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
   },
   athletes: {
     label: 'Registered Athletes',
@@ -246,8 +250,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'guardianContact', label: 'Guardian contact (private)', type: 'text' },
       { name: 'medicalNotes', label: 'Medical notes (private)', type: 'textarea' },
       { name: 'identityDocumentNote', label: 'Identity document reference (private)', type: 'text' },
-      { name: 'isVisible', label: 'Visible on public registry', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible on public registry', type: 'boolean', defaultValue: true },
+    ],
   },
   dojos: {
     label: 'Training Centres (Dojos)',
@@ -271,8 +275,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'centrePhotoAlt', label: 'Photo alternative text', type: 'text' },
       { name: 'contactButtonLabel', label: 'Contact button label', type: 'text', defaultValue: 'Contact centre' },
       { name: 'publicationStatus', label: 'Publication status', type: 'select', options: ['Draft', 'Published', 'Hidden'], defaultValue: 'Published' },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
   },
   sessions: {
     label: 'Training Sessions',
@@ -292,8 +296,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'description', label: 'Session description', type: 'textarea', required: true },
       { name: 'sessionPhoto', label: 'Session photograph', type: 'image' },
       { name: 'sessionPhotoAlt', label: 'Photo alternative text', type: 'text' },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
   },
   achievements: {
     label: 'Achievement Profiles',
@@ -308,8 +312,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'additionalPhotos', label: 'Additional photo URLs (one per line)', type: 'lines' },
       { name: 'certificateProofImage', label: 'Certificate / proof image', type: 'image' },
       { name: 'relatedMediaLink', label: 'Related news or video link', type: 'text' },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
   },
   medals: {
     label: 'Championship Medal History',
@@ -322,8 +326,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'event', label: 'Event', type: 'text', required: true },
       { name: 'achievementDate', label: 'Achievement date', type: 'date' },
       { name: 'medal', label: 'Medal', type: 'select', options: ['Gold', 'Silver', 'Bronze'], required: true },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
   },
   championships: {
     label: 'Championships',
@@ -339,8 +343,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'eventHighlights', label: 'Event highlights', type: 'textarea', required: true },
       { name: 'championshipPhoto', label: 'Championship photograph', type: 'image' },
       { name: 'championshipPhotoAlt', label: 'Photo alternative text', type: 'text' },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
   },
   awards: {
     label: 'Awards',
@@ -355,8 +359,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'awardDescription', label: 'Award description', type: 'textarea', required: true },
       { name: 'awardPhoto', label: 'Award photograph', type: 'image' },
       { name: 'awardPhotoAlt', label: 'Photo alternative text', type: 'text' },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
   },
   certificates: {
     label: 'Certificates',
@@ -372,8 +376,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'borderStyle', label: 'Certificate border style', type: 'select', options: ['Gold', 'Silver', 'Bronze', 'Champagne', 'Copper', 'Burnished copper'], defaultValue: 'Gold' },
       { name: 'certificateScanFile', label: 'Certificate scan / file', type: 'image' },
       { name: 'isDemo', label: 'Mark as DEMO record', type: 'boolean', defaultValue: true },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
   },
   affiliations: {
     label: 'Affiliations',
@@ -388,8 +392,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'description', label: 'Description', type: 'textarea', required: true },
       { name: 'supportingDocument', label: 'Supporting document', type: 'image' },
       { name: 'isDemo', label: 'Mark as DEMO record', type: 'boolean', defaultValue: true },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
   },
   sportsbodies: {
     label: 'Recognised Sports Bodies',
@@ -397,12 +401,18 @@ export const COLLECTION_SCHEMAS = {
     badgeField: 'verificationBadge',
     fields: [
       { name: 'bodyName', label: 'Body / federation name', type: 'text', required: true },
-      { name: 'verificationBadge', label: 'Verification badge', type: 'select', options: ['Verified Governing Body', 'Verified National Federation', 'Verified National Framework', 'Demo Record'], required: true },
+      {
+        name: 'verificationBadge',
+        label: 'Verification badge',
+        type: 'select',
+        options: ['Verified Governing Body', 'Verified National Federation', 'Verified National Framework', 'Demo Record'],
+        required: true,
+      },
       { name: 'governanceRole', label: 'Governance role', type: 'text', required: true },
       { name: 'governanceNote', label: 'Governance note', type: 'textarea', required: true },
       { name: 'officialWebsiteUrl', label: 'Official website URL', type: 'text' },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
   },
   sponsors: {
     label: 'Sponsors & Partners',
@@ -416,8 +426,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'description', label: 'Description', type: 'textarea', required: true },
       { name: 'logo', label: 'Logo image', type: 'image' },
       { name: 'websiteLink', label: 'Website link', type: 'text' },
-      { name: 'showOnSite', label: 'Show on site', type: 'boolean', defaultValue: false }
-    ]
+      { name: 'showOnSite', label: 'Show on site', type: 'boolean', defaultValue: false },
+    ],
   },
   news: {
     label: 'News Articles',
@@ -435,8 +445,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'additionalPhotos', label: 'Additional photo URLs (one per line)', type: 'lines' },
       { name: 'authorSourceLabel', label: 'Author / source label', type: 'text', defaultValue: 'JDWA Editorial Team' },
       { name: 'publicationStatus', label: 'Publication status', type: 'select', options: ['Draft', 'Published', 'Archived'], defaultValue: 'Published' },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
   },
   photos: {
     label: 'Gallery Photographs',
@@ -450,8 +460,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'photograph', label: 'Photograph', type: 'image' },
       { name: 'altText', label: 'Alternative text', type: 'text', required: true },
       { name: 'displayOrder', label: 'Display order', type: 'number', defaultValue: 1 },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
   },
   videos: {
     label: 'Gallery Videos',
@@ -464,8 +474,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'description', label: 'Video description', type: 'textarea', required: true },
       { name: 'thumbnail', label: 'Video thumbnail', type: 'image' },
       { name: 'videoUrl', label: 'Video file or URL', type: 'text' },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
   },
   albums: {
     label: 'Photo Albums',
@@ -478,8 +488,8 @@ export const COLLECTION_SCHEMAS = {
       { name: 'photograph', label: 'Photograph', type: 'image' },
       { name: 'altText', label: 'Alternative text', type: 'text', required: true },
       { name: 'displayOrder', label: 'Display order', type: 'number', defaultValue: 1 },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
   },
   messages: {
     label: 'Visitor Enquiries',
@@ -491,22 +501,28 @@ export const COLLECTION_SCHEMAS = {
       { name: 'email', label: 'Email address', type: 'text' },
       { name: 'phone', label: 'Phone', type: 'text' },
       { name: 'enquiryType', label: 'Enquiry type', type: 'text' },
-      { name: 'message', label: 'Message', type: 'textarea' }
-    ]
+      { name: 'message', label: 'Message', type: 'textarea' },
+    ],
   },
   faqs: {
     label: 'FAQs',
     summaryField: 'question',
     badgeField: 'category',
     fields: [
-      { name: 'category', label: 'FAQ category', type: 'select', options: ['Introduction & History', 'Styles & Techniques', 'Training, Safety & Equipment', 'Competitions & Rules', 'Achievements'], required: true },
+      {
+        name: 'category',
+        label: 'FAQ category',
+        type: 'select',
+        options: ['Introduction & History', 'Styles & Techniques', 'Training, Safety & Equipment', 'Competitions & Rules', 'Achievements'],
+        required: true,
+      },
       { name: 'question', label: 'Question', type: 'text', required: true },
       { name: 'answer', label: 'Answer', type: 'textarea', required: true },
       { name: 'displayOrder', label: 'Display order', type: 'number', defaultValue: 1 },
       { name: 'publicationStatus', label: 'Publication status', type: 'select', options: ['Draft', 'Published', 'Hidden'], defaultValue: 'Published' },
       { name: 'featuredQuestion', label: 'Featured question', type: 'boolean', defaultValue: false },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
   },
   quiz: {
     label: 'Wushu Quiz',
@@ -521,7 +537,7 @@ export const COLLECTION_SCHEMAS = {
       { name: 'optionD', label: 'Option D', type: 'text', required: true },
       { name: 'correctAnswer', label: 'Correct answer', type: 'select', options: ['A', 'B', 'C', 'D'], required: true },
       { name: 'explanation', label: 'Explanation', type: 'textarea', required: true },
-      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true }
-    ]
-  }
+      { name: 'isVisible', label: 'Visible', type: 'boolean', defaultValue: true },
+    ],
+  },
 };

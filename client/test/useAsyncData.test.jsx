@@ -11,7 +11,7 @@ import { useAsyncData } from '../src/shared/useAsyncData.js';
 
 vi.mock('../src/services/publicApi.js', () => ({
   getSite: vi.fn(),
-  getAchievements: vi.fn()
+  getAchievements: vi.fn(),
 }));
 
 function deferred() {
@@ -34,7 +34,7 @@ const emptyAchievements = {
   affiliations: [],
   sportsBodies: [],
   partnersSummary: {},
-  albums: []
+  albums: [],
 };
 
 function renderAchievements() {
@@ -42,13 +42,13 @@ function renderAchievements() {
     return <Outlet context={{ openLightbox: vi.fn() }} />;
   }
   return render(
-        <MemoryRouter initialEntries={['/']}>
+    <MemoryRouter initialEntries={['/']}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<AchievementsPage />} />
         </Route>
       </Routes>
-    </MemoryRouter>
+    </MemoryRouter>,
   );
 }
 
@@ -71,10 +71,7 @@ describe('useAsyncData', () => {
   });
 
   it('retry re-runs the loader after an error without remounting', async () => {
-    const loader = vi
-      .fn()
-      .mockRejectedValueOnce(new Error('boom'))
-      .mockResolvedValueOnce('recovered');
+    const loader = vi.fn().mockRejectedValueOnce(new Error('boom')).mockResolvedValueOnce('recovered');
     const { result } = renderHook(() => useAsyncData(loader, []));
     await waitFor(() => expect(result.current.error?.message).toBe('boom'));
     expect(result.current.loading).toBe(false);
@@ -114,9 +111,7 @@ describe('useAsyncData', () => {
     unmount();
     pending.resolve('late');
     await new Promise((resolve) => setTimeout(resolve, 0));
-    const actWarnings = consoleError.mock.calls.filter((args) =>
-      String(args[0]).includes('not wrapped in act')
-    );
+    const actWarnings = consoleError.mock.calls.filter((args) => String(args[0]).includes('not wrapped in act'));
     expect(actWarnings).toHaveLength(0);
     consoleError.mockRestore();
   });
@@ -151,9 +146,7 @@ describe('AchievementsPage data states', () => {
   });
 
   it('shows an error and Try again loads content without a page reload', async () => {
-    vi.mocked(getAchievements)
-      .mockRejectedValueOnce(new Error('Failed to fetch'))
-      .mockResolvedValueOnce(emptyAchievements);
+    vi.mocked(getAchievements).mockRejectedValueOnce(new Error('Failed to fetch')).mockResolvedValueOnce(emptyAchievements);
     renderAchievements();
 
     expect(await screen.findByText(/Unable to load achievements/)).toBeTruthy();
@@ -169,14 +162,14 @@ describe('PublicLayout site failure', () => {
     vi.mocked(getSite).mockRejectedValue(new Error('Failed to fetch'));
     render(
       <ThemeProvider>
-    <MemoryRouter initialEntries={['/']}>
+        <MemoryRouter initialEntries={['/']}>
           <Routes>
             <Route element={<PublicLayout />}>
               <Route index element={<div>Page body</div>} />
             </Route>
           </Routes>
         </MemoryRouter>
-      </ThemeProvider>
+      </ThemeProvider>,
     );
 
     expect(await screen.findByText(/Unable to load the association website/)).toBeTruthy();
@@ -191,7 +184,7 @@ describe('Footer share timer', () => {
   it('clears the copied timer on unmount', async () => {
     vi.useFakeTimers();
     Object.assign(navigator, {
-      clipboard: { writeText: vi.fn().mockResolvedValue(undefined) }
+      clipboard: { writeText: vi.fn().mockResolvedValue(undefined) },
     });
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     const { unmount } = render(
@@ -199,7 +192,7 @@ describe('Footer share timer', () => {
         <MemoryRouter>
           <Footer sponsors={[]} association={{ name: 'JDWA', district: 'Jharsuguda', state: 'Odisha' }} />
         </MemoryRouter>
-      </ThemeProvider>
+      </ThemeProvider>,
     );
     fireEvent.click(screen.getByRole('button', { name: /Copy website link/ }));
     await act(async () => {});
@@ -208,9 +201,7 @@ describe('Footer share timer', () => {
     act(() => {
       vi.runAllTimers();
     });
-    const actWarnings = consoleError.mock.calls.filter((args) =>
-      String(args[0]).includes('not wrapped in act')
-    );
+    const actWarnings = consoleError.mock.calls.filter((args) => String(args[0]).includes('not wrapped in act'));
     expect(actWarnings).toHaveLength(0);
     consoleError.mockRestore();
   });

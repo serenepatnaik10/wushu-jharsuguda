@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  calcAgeAsOfJan1,
-  classifyAgeCategory,
-  computeAthletePublicSummary,
-  DEFAULT_AGE_RULES
-} from '../src/shared/ageCategory.js';
+import { calcAgeAsOfJan1, classifyAgeCategory, computeAthletePublicSummary, DEFAULT_AGE_RULES } from '../src/shared/ageCategory.js';
 
 describe('calcAgeAsOfJan1 (age as of 1 January of refYear)', () => {
   it('turns N on Jan 1 when born Jan 1', () => {
@@ -51,14 +46,11 @@ describe('computeAthletePublicSummary privacy', () => {
     centreName: 'Jharsuguda Martial Arts Academy',
     primaryDiscipline: 'Taolu',
     athletePhoto: '/images/avatar-athlete.svg',
-    athletePhotoAlt: 'Test Athlete photo'
+    athletePhotoAlt: 'Test Athlete photo',
   };
 
   it('never exposes DOB or private fields', () => {
-    const pub = computeAthletePublicSummary(
-      { ...base, dateOfBirth: '2012-05-01', medicalNotes: 'secret', guardianContact: 'secret' },
-      DEFAULT_AGE_RULES
-    );
+    const pub = computeAthletePublicSummary({ ...base, dateOfBirth: '2012-05-01', medicalNotes: 'secret', guardianContact: 'secret' }, DEFAULT_AGE_RULES);
     expect(pub.dateOfBirth).toBeUndefined();
     expect(pub.medicalNotes).toBeUndefined();
     expect(pub.guardianContact).toBeUndefined();

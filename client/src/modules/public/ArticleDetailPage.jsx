@@ -10,10 +10,7 @@ import { useAsyncData } from '../../shared/useAsyncData.js';
 export function ArticleDetailPage() {
   const { id } = useParams();
   const { openLightbox } = useOutletContext() || {};
-  const { data: article, loading, error, retry } = useAsyncData(
-    async () => (await getArticle(id)).article,
-    [id]
-  );
+  const { data: article, loading, error, retry } = useAsyncData(async () => (await getArticle(id)).article, [id]);
 
   if (loading || error) {
     return (
@@ -90,13 +87,18 @@ export function ArticleDetailPage() {
                         src: s,
                         title: article.title,
                         description: article.shortSummary,
-                        alt: `${article.title} — photo ${i + 1}`
-                      }))
+                        alt: `${article.title} — photo ${i + 1}`,
+                      })),
                     )
                   }
                   className="rounded-xl overflow-hidden border border-[var(--border-subtle)] group text-left"
                 >
-                  <img src={safeUrl(src) || '/images/group-practice.svg'} alt={`${article.title} — photo ${idx + 1}`} loading="lazy" className="w-full h-56 object-cover group-hover:scale-[1.03] transition-transform" />
+                  <img
+                    src={safeUrl(src) || '/images/group-practice.svg'}
+                    alt={`${article.title} — photo ${idx + 1}`}
+                    loading="lazy"
+                    className="w-full h-56 object-cover group-hover:scale-[1.03] transition-transform"
+                  />
                 </button>
               ))}
             </div>

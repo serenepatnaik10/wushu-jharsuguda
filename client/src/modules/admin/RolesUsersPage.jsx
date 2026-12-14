@@ -1,16 +1,6 @@
 import { Pencil, Plus, Shield, Trash2, Users } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import {
-  createRole,
-  createUser,
-  deleteRole,
-  deleteUser,
-  getPermissions,
-  getRoles,
-  getUsers,
-  updateRole,
-  updateUser
-} from '../../services/adminApi.js';
+import { createRole, createUser, deleteRole, deleteUser, getPermissions, getRoles, getUsers, updateRole, updateUser } from '../../services/adminApi.js';
 import { useAuth } from '../../shared/AuthContext.jsx';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
@@ -38,7 +28,7 @@ export function RolesUsersPage() {
       const [rolesRes, permsRes, usersRes] = await Promise.all([
         hasPermission('roles.view') ? getRoles() : Promise.resolve({ items: [] }),
         hasPermission('roles.view') ? getPermissions() : Promise.resolve({ sections: [] }),
-        hasPermission('users.view') ? getUsers() : Promise.resolve({ items: [] })
+        hasPermission('users.view') ? getUsers() : Promise.resolve({ items: [] }),
       ]);
       setRoles(rolesRes.items || []);
       setSections(permsRes.sections || []);
@@ -59,7 +49,7 @@ export function RolesUsersPage() {
       const has = prev.permissions.includes(perm);
       return {
         ...prev,
-        permissions: has ? prev.permissions.filter((p) => p !== perm) : [...prev.permissions, perm]
+        permissions: has ? prev.permissions.filter((p) => p !== perm) : [...prev.permissions, perm],
       };
     });
   };
@@ -106,9 +96,7 @@ export function RolesUsersPage() {
       <div>
         <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">ACCESS CONTROL</span>
         <h1 className="font-display text-3xl text-[var(--text-primary)]">Roles &amp; Admin Accounts</h1>
-        <p className="text-sm text-[var(--text-muted)]">
-          Roles are stored as data. Add new roles or adjust permissions without touching code.
-        </p>
+        <p className="text-sm text-[var(--text-muted)]">Roles are stored as data. Add new roles or adjust permissions without touching code.</p>
       </div>
 
       {error && <p className="text-sm text-rose-500 font-semibold">{error}</p>}
@@ -177,9 +165,7 @@ export function RolesUsersPage() {
                     )}
                   </div>
                 </div>
-                <span className="text-xs font-semibold text-[var(--accent)]">
-                  {r.permissions?.length || 0} permissions assigned
-                </span>
+                <span className="text-xs font-semibold text-[var(--accent)]">{r.permissions?.length || 0} permissions assigned</span>
               </div>
             ))}
           </div>
@@ -213,9 +199,7 @@ export function RolesUsersPage() {
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-base font-bold text-[var(--text-primary)]">{u.name}</h3>
-                    <span className="px-2 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold text-[var(--accent)]">
-                      {u.roleId?.name || 'Role'}
-                    </span>
+                    <span className="px-2 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold text-[var(--accent)]">{u.roleId?.name || 'Role'}</span>
                     {!u.isActive && <span className="text-xs font-bold text-rose-500">Disabled</span>}
                   </div>
                   <p className="text-xs text-[var(--text-muted)]">{u.email}</p>
@@ -231,7 +215,7 @@ export function RolesUsersPage() {
                           email: u.email,
                           password: '',
                           roleId: u.roleId?._id || '',
-                          isActive: u.isActive
+                          isActive: u.isActive,
                         });
                         setUserModal(true);
                       }}
@@ -306,11 +290,7 @@ export function RolesUsersPage() {
                         const perm = `${sec.key}.${act}`;
                         return (
                           <label key={perm} className="inline-flex items-center gap-1.5 cursor-pointer">
-                            <input
-                              type="checkbox"
-                              checked={roleForm.permissions.includes(perm)}
-                              onChange={() => togglePerm(perm)}
-                            />
+                            <input type="checkbox" checked={roleForm.permissions.includes(perm)} onChange={() => togglePerm(perm)} />
                             <span>{act}</span>
                           </label>
                         );
@@ -323,8 +303,12 @@ export function RolesUsersPage() {
           </div>
 
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setRoleModal(false)} className="jdwa-btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button>
-            <button type="submit" className="jdwa-btn-primary px-5 py-2 rounded-lg text-sm">Save Role</button>
+            <button type="button" onClick={() => setRoleModal(false)} className="jdwa-btn-outline px-4 py-2 rounded-lg text-sm">
+              Cancel
+            </button>
+            <button type="submit" className="jdwa-btn-primary px-5 py-2 rounded-lg text-sm">
+              Save Role
+            </button>
           </div>
         </form>
       </Modal>
@@ -353,9 +337,7 @@ export function RolesUsersPage() {
             />
           </label>
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-semibold">
-              {editingUserId ? 'New password (leave blank to keep current)' : 'Password (min 8 chars)'}
-            </span>
+            <span className="text-xs font-semibold">{editingUserId ? 'New password (leave blank to keep current)' : 'Password (min 8 chars)'}</span>
             <input
               type="password"
               required={!editingUserId}
@@ -375,21 +357,23 @@ export function RolesUsersPage() {
             >
               <option value="">Select role…</option>
               {roles.map((r) => (
-                <option key={r._id} value={r._id}>{r.name}</option>
+                <option key={r._id} value={r._id}>
+                  {r.name}
+                </option>
               ))}
             </select>
           </label>
           <label className="inline-flex items-center gap-2 py-1">
-            <input
-              type="checkbox"
-              checked={userForm.isActive}
-              onChange={(e) => setUserForm({ ...userForm, isActive: e.target.checked })}
-            />
+            <input type="checkbox" checked={userForm.isActive} onChange={(e) => setUserForm({ ...userForm, isActive: e.target.checked })} />
             <span className="text-sm font-semibold">Account active</span>
           </label>
           <div className="flex justify-end gap-2 pt-2">
-            <button type="button" onClick={() => setUserModal(false)} className="jdwa-btn-outline px-4 py-2 rounded-lg text-sm">Cancel</button>
-            <button type="submit" className="jdwa-btn-primary px-5 py-2 rounded-lg text-sm">Save User</button>
+            <button type="button" onClick={() => setUserModal(false)} className="jdwa-btn-outline px-4 py-2 rounded-lg text-sm">
+              Cancel
+            </button>
+            <button type="submit" className="jdwa-btn-primary px-5 py-2 rounded-lg text-sm">
+              Save User
+            </button>
           </div>
         </form>
       </Modal>

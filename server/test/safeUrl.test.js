@@ -24,7 +24,7 @@ describe('isSafeUrl', () => {
     ['images/relative.png', false],
     ['/other/path.png', false],
     ['https://example.com\\@evil.example.com', false],
-    ['https://exa mple.com', false]
+    ['https://exa mple.com', false],
   ])('isSafeUrl(%j) === %s', (value, expected) => {
     expect(isSafeUrl(value)).toBe(expected);
   });
@@ -45,7 +45,7 @@ const newsBase = {
   displayMonthYear: 'January 2027',
   title: 'Safe URL test article',
   shortSummary: 'A sufficiently long summary for validation.',
-  publicationDate: '2027-01-05'
+  publicationDate: '2027-01-05',
 };
 
 describe('cmsSchemas safeUrl enforcement', () => {
@@ -64,7 +64,7 @@ describe('cmsSchemas safeUrl enforcement', () => {
       ...newsBase,
       relatedMediaLink: 'https://example.com/story',
       coverPhoto: '/images/group-practice.svg',
-      additionalPhotos: ['/uploads/general/a.png', 'https://cdn.example.com/b.jpg']
+      additionalPhotos: ['/uploads/general/a.png', 'https://cdn.example.com/b.jpg'],
     });
     expect(res.success).toBe(true);
   });
@@ -81,8 +81,8 @@ describe('cmsSchemas safeUrl enforcement', () => {
         primaryMedalTier: 'Gold',
         activeAchievementYears: '2025',
         achievementStory: 'A story that is long enough.',
-        relatedMediaLink: 'data:text/html;base64,x'
-      }).success
+        relatedMediaLink: 'data:text/html;base64,x',
+      }).success,
     ).toBe(false);
 
     expect(
@@ -91,8 +91,8 @@ describe('cmsSchemas safeUrl enforcement', () => {
         verificationBadge: 'Demo Record',
         governanceRole: 'Example role description',
         governanceNote: 'Example note text',
-        officialWebsiteUrl: 'vbscript:msgbox(1)'
-      }).success
+        officialWebsiteUrl: 'vbscript:msgbox(1)',
+      }).success,
     ).toBe(false);
 
     expect(
@@ -100,8 +100,8 @@ describe('cmsSchemas safeUrl enforcement', () => {
         name: 'Example Sponsor',
         category: 'Gold',
         description: 'Example sponsor description',
-        websiteLink: 'javascript:alert(1)'
-      }).success
+        websiteLink: 'javascript:alert(1)',
+      }).success,
     ).toBe(false);
 
     expect(
@@ -110,8 +110,8 @@ describe('cmsSchemas safeUrl enforcement', () => {
         duration: '01:00',
         shortSubtitle: 'Subtitle',
         description: 'Example video description',
-        videoUrl: 'javascript:alert(1)'
-      }).success
+        videoUrl: 'javascript:alert(1)',
+      }).success,
     ).toBe(false);
   });
 
@@ -123,8 +123,8 @@ describe('cmsSchemas safeUrl enforcement', () => {
         shortSubtitle: 'Subtitle',
         description: 'Example video description',
         thumbnail: '/images/taolu-sword.svg',
-        videoUrl: 'https://cdn.example.com/videos/highlight.mp4'
-      }).success
+        videoUrl: 'https://cdn.example.com/videos/highlight.mp4',
+      }).success,
     ).toBe(true);
 
     expect(
@@ -134,8 +134,8 @@ describe('cmsSchemas safeUrl enforcement', () => {
         shortSubtitle: 'Subtitle',
         lightboxDescription: 'A description that is long enough.',
         photograph: '/uploads/general/photo.webp',
-        altText: 'Training photo'
-      }).success
+        altText: 'Training photo',
+      }).success,
     ).toBe(true);
   });
 
@@ -150,11 +150,9 @@ describe('cmsSchemas safeUrl enforcement', () => {
       stripLocationLabel: 'Loc',
       stripDisciplinesLabel: 'Disc',
       stripMottoLabel: 'Motto',
-      primaryButtonLabel: 'Enquire'
+      primaryButtonLabel: 'Enquire',
     };
     expect(cmsSchemas.hero.safeParse({ ...heroBase, primaryButtonLink: '/dojos' }).success).toBe(true);
-    expect(
-      cmsSchemas.hero.safeParse({ ...heroBase, primaryButtonLink: 'javascript:alert(1)' }).success
-    ).toBe(false);
+    expect(cmsSchemas.hero.safeParse({ ...heroBase, primaryButtonLink: 'javascript:alert(1)' }).success).toBe(false);
   });
 });

@@ -4,9 +4,9 @@ vi.mock('../src/models/AuditLog.js', () => ({
   default: {
     create: vi.fn(async () => ({})),
     collection: {
-      deleteMany: vi.fn(async () => ({ deletedCount: 3 }))
-    }
-  }
+      deleteMany: vi.fn(async () => ({ deletedCount: 3 })),
+    },
+  },
 }));
 
 vi.mock('../src/models/PlatformSettings.js', () => ({
@@ -15,24 +15,16 @@ vi.mock('../src/models/PlatformSettings.js', () => ({
       select: vi.fn(() => ({
         lean: vi.fn(async () => [
           { associationId: 'assoc-1', auditRetentionDays: 30 },
-          { associationId: 'assoc-2', auditRetentionDays: 365 }
-        ])
-      }))
-    }))
-  }
+          { associationId: 'assoc-2', auditRetentionDays: 365 },
+        ]),
+      })),
+    })),
+  },
 }));
 
 const { default: AuditLog } = await import('../src/models/AuditLog.js');
-const { escapeRegExp, parseAuditDateFilter } = await import(
-  '../src/modules/platform/platform.routes.js'
-);
-const {
-  buildAuditNote,
-  getChangedSensitiveFields,
-  purgeExpiredAuditLogs,
-  recordAudit,
-  sanitizeAuditPayload
-} = await import('../src/services/audit.service.js');
+const { escapeRegExp, parseAuditDateFilter } = await import('../src/modules/platform/platform.routes.js');
+const { buildAuditNote, getChangedSensitiveFields, purgeExpiredAuditLogs, recordAudit, sanitizeAuditPayload } = await import('../src/services/audit.service.js');
 
 const SECRET_NOTE = 'LIVESECRET inhaler asthma plan xyzzy';
 const SECRET_DOB = '2012-04-05';
@@ -44,7 +36,7 @@ const athleteBefore = {
   dateOfBirth: SECRET_DOB,
   medicalNotes: 'old note visible only to athletes.view',
   identityDocumentNote: SECRET_DOC,
-  guardianContact: SECRET_GUARDIAN
+  guardianContact: SECRET_GUARDIAN,
 };
 const athleteAfter = { ...athleteBefore, medicalNotes: SECRET_NOTE };
 
@@ -77,12 +69,8 @@ describe('audit snapshot redaction', () => {
   });
 
   it('records that a sensitive field changed without storing values', () => {
-    expect(buildAuditNote('', athleteBefore, athleteAfter)).toBe(
-      'Sensitive fields changed: medicalNotes.'
-    );
-    expect(buildAuditNote('manual note', athleteBefore, athleteAfter)).toBe(
-      'manual note Sensitive fields changed: medicalNotes.'
-    );
+    expect(buildAuditNote('', athleteBefore, athleteAfter)).toBe('Sensitive fields changed: medicalNotes.');
+    expect(buildAuditNote('manual note', athleteBefore, athleteAfter)).toBe('manual note Sensitive fields changed: medicalNotes.');
     expect(buildAuditNote('manual note', athleteBefore, athleteBefore)).toBe('manual note');
   });
 
@@ -93,7 +81,7 @@ describe('audit snapshot redaction', () => {
       resourceId: 'athlete-1',
       user: { _id: 'user-1', name: 'Editor', email: 'editor@example.com', roleName: 'Platform Admin' },
       before: athleteBefore,
-      after: athleteAfter
+      after: athleteAfter,
     });
     expect(AuditLog.create).toHaveBeenCalledTimes(1);
     const stored = AuditLog.create.mock.calls[0][0];

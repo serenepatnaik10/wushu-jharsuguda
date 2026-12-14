@@ -5,13 +5,13 @@ const photoItemSchema = new mongoose.Schema(
     url: { type: String, default: '' },
     title: { type: String, default: '' },
     description: { type: String, default: '' },
-    alt: { type: String, default: '' }
+    alt: { type: String, default: '' },
   },
-  { _id: false }
+  { _id: false },
 );
 
 const assocField = {
-  associationId: { type: mongoose.Schema.Types.ObjectId, ref: 'Association', required: true, unique: true }
+  associationId: { type: mongoose.Schema.Types.ObjectId, ref: 'Association', required: true, unique: true },
 };
 
 export const HeroConfig = mongoose.model(
@@ -37,10 +37,10 @@ export const HeroConfig = mongoose.model(
       primaryButtonLabel: { type: String, default: 'Explore dojos' },
       primaryButtonLink: { type: String, default: '/dojos' },
       championshipsButtonLabel: { type: String, default: 'Championships' },
-      registrationButtonLabel: { type: String, default: 'Register / Enquire' }
+      registrationButtonLabel: { type: String, default: 'Register / Enquire' },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const HomePreviewRules = mongoose.model(
@@ -53,10 +53,10 @@ export const HomePreviewRules = mongoose.model(
       faqsShownInAccordion: { type: Number, default: 4, min: 1, max: 20 },
       awardsNamedInSummary: { type: Number, default: 3, min: 1, max: 20 },
       featuredRecordId: { type: String, default: '' },
-      galleryAndMemberOrder: { type: Number, default: 1 }
+      galleryAndMemberOrder: { type: Number, default: 1 },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const AboutConfig = mongoose.model(
@@ -72,10 +72,10 @@ export const AboutConfig = mongoose.model(
       objective01: { type: String, default: 'Make Wushu accessible' },
       objective02: { type: String, default: 'Support athletes and coaches' },
       objective03: { type: String, default: 'Build a culture of sportsmanship' },
-      showcasePhotographs: [photoItemSchema]
+      showcasePhotographs: [photoItemSchema],
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const TrainingHubConfig = mongoose.model(
@@ -86,10 +86,10 @@ export const TrainingHubConfig = mongoose.model(
       isDemo: { type: Boolean, default: false },
       panelHeading: { type: String, default: 'Training Centres, Schedules & Sessions' },
       weeklySchedule: { type: String, default: '' },
-      monthlyScheduleAndCoaches: { type: String, default: '' }
+      monthlyScheduleAndCoaches: { type: String, default: '' },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const MedalStatsConfig = mongoose.model(
@@ -103,10 +103,10 @@ export const MedalStatsConfig = mongoose.model(
       medalFilterLabels: { type: String, default: 'All Winners; Gold, Silver, Bronze Medal Winners' },
       searchPlaceholder: { type: String, default: 'Search athlete name...' },
       showChampionshipAndYearFilters: { type: Boolean, default: true },
-      showMedalTotalsAndBreakdowns: { type: Boolean, default: true }
+      showMedalTotalsAndBreakdowns: { type: Boolean, default: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const PartnersSummary = mongoose.model(
@@ -115,10 +115,10 @@ export const PartnersSummary = mongoose.model(
     {
       ...assocField,
       isDemo: { type: Boolean, default: false },
-      partnersAndSupportersList: { type: String, default: '' }
+      partnersAndSupportersList: { type: String, default: '' },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const ContactInfo = mongoose.model(
@@ -132,10 +132,10 @@ export const ContactInfo = mongoose.model(
       officeDetails: { type: String, default: '' },
       socialProfiles: { type: String, default: '' },
       locationCardDetails: { type: String, default: '' },
-      officeHours: { type: String, default: 'Mon – Sat • 10:00 AM – 06:00 PM' }
+      officeHours: { type: String, default: 'Mon – Sat • 10:00 AM – 06:00 PM' },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const MapConfig = mongoose.model(
@@ -147,10 +147,10 @@ export const MapConfig = mongoose.model(
       mapSectionHeading: { type: String, default: 'Find us here.' },
       mapLocation: { type: String, default: '83.98,21.84,84.04,21.88' },
       mapButtonLabel: { type: String, default: 'Open map' },
-      showMap: { type: Boolean, default: true }
+      showMap: { type: Boolean, default: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const EnquiryFormConfig = mongoose.model(
@@ -165,14 +165,14 @@ export const EnquiryFormConfig = mongoose.model(
       phoneEnabled: { type: Boolean, default: true },
       enquiryTypeOptions: {
         type: [String],
-        default: ['Training & Dojo Admission', 'Events & Championships', 'General Association Enquiry']
+        default: ['Training & Dojo Admission', 'Events & Championships', 'General Association Enquiry'],
       },
       messageEnabled: { type: Boolean, default: true },
       consentNote: { type: String, default: 'By sending, you agree to be contacted about your enquiry.' },
       submitButtonLabel: { type: String, default: 'Send message' },
       successMessage: { type: String, default: 'Thank you — your enquiry has been recorded.' },
-      recipientEmail: { type: String, default: '' }
+      recipientEmail: { type: String, default: '' },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );

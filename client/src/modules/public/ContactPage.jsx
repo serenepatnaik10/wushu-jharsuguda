@@ -16,7 +16,7 @@ export function ContactPage() {
     email: '',
     phone: '',
     enquiryType: '',
-    message: ''
+    message: '',
   });
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState({ type: '', text: '' });
@@ -43,15 +43,7 @@ export function ContactPage() {
   };
 
   if (loading || error) {
-    return (
-      <LoadState
-        loading={loading}
-        error={error}
-        retry={retry}
-        loadingMessage="Loading contact details…"
-        errorMessage="Unable to load contact details. Please try again."
-      />
-    );
+    return <LoadState loading={loading} error={error} retry={retry} loadingMessage="Loading contact details…" errorMessage="Unable to load contact details. Please try again." />;
   }
 
   const contact = data?.contact || {};
@@ -66,9 +58,7 @@ export function ContactPage() {
         <div className="lg:col-span-5 flex flex-col gap-6">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">LET&apos;S CONNECT</span>
-            <h1 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">
-              {contact.sectionHeading || 'Step onto the mat.'}
-            </h1>
+            <h1 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">{contact.sectionHeading || 'Step onto the mat.'}</h1>
             <p className="text-sm text-[var(--text-muted)] mt-2">{contact.introPrompt}</p>
           </div>
 
@@ -90,7 +80,9 @@ export function ContactPage() {
                     {urlMatch[0]}
                   </a>
                 ) : (
-                  <p key={s} className="text-sm text-[var(--text-primary)]">{s}</p>
+                  <p key={s} className="text-sm text-[var(--text-primary)]">
+                    {s}
+                  </p>
                 );
               })}
             </div>
@@ -101,11 +93,7 @@ export function ContactPage() {
               <span className="text-xs font-bold uppercase text-[var(--accent)]">JHARSUGUDA / ODISHA</span>
               <h3 className="text-lg font-bold text-[var(--text-primary)]">{mapConfig.mapSectionHeading || 'Find us here.'}</h3>
               <p className="text-sm text-[var(--text-muted)]">{contact.locationCardDetails}</p>
-              <button
-                type="button"
-                onClick={() => setMapOpen(true)}
-                className="jdwa-btn-outline w-fit inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs mt-1"
-              >
+              <button type="button" onClick={() => setMapOpen(true)} className="jdwa-btn-outline w-fit inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs mt-1">
                 <MapPin className="w-4 h-4" />
                 <span>{mapConfig.mapButtonLabel || 'Open map'}</span>
               </button>
@@ -165,11 +153,11 @@ export function ContactPage() {
                 onChange={(e) => setForm({ ...form, enquiryType: e.target.value })}
                 className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2 text-sm text-[var(--text-primary)]"
               >
-                {(formCfg.enquiryTypeOptions || ['Training & Dojo Admission', 'Events & Championships', 'General Association Enquiry']).map(
-                  (opt) => (
-                    <option key={opt} value={opt}>{opt}</option>
-                  )
-                )}
+                {(formCfg.enquiryTypeOptions || ['Training & Dojo Admission', 'Events & Championships', 'General Association Enquiry']).map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
               </select>
             </label>
 
@@ -190,19 +178,12 @@ export function ContactPage() {
             <p className="text-xs italic text-[var(--text-muted)]">{formCfg.consentNote}</p>
 
             <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="submit"
-                disabled={submitting}
-                className="jdwa-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm disabled:opacity-50"
-              >
-                <span>{submitting ? 'Sending…' : (formCfg.submitButtonLabel || 'Send message')}</span>
+              <button type="submit" disabled={submitting} className="jdwa-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm disabled:opacity-50">
+                <span>{submitting ? 'Sending…' : formCfg.submitButtonLabel || 'Send message'}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
               {feedback.text && (
-                <p
-                  role="status"
-                  className={`text-sm font-semibold ${feedback.type === 'error' ? 'text-rose-500' : 'text-[var(--accent)]'}`}
-                >
+                <p role="status" className={`text-sm font-semibold ${feedback.type === 'error' ? 'text-rose-500' : 'text-[var(--accent)]'}`}>
                   {feedback.text}
                 </p>
               )}

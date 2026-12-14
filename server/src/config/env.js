@@ -23,5 +23,5 @@ export const env = {
   resendApiKey: process.env.RESEND_API_KEY || '',
   emailFrom: process.env.EMAIL_FROM || '',
   defaultAssociationSlug: process.env.DEFAULT_ASSOCIATION_SLUG || 'jharsuguda',
-  siteUrl: (process.env.SITE_URL || '').replace(/\/$/, '')
+  siteUrl: (process.env.SITE_URL || '').replace(/\/$/, ''),
 };

@@ -4,7 +4,7 @@ const assocRef = {
   type: mongoose.Schema.Types.ObjectId,
   ref: 'Association',
   required: true,
-  index: true
+  index: true,
 };
 
 export const TickerItem = mongoose.model(
@@ -17,7 +17,7 @@ export const TickerItem = mongoose.model(
       tag: {
         type: String,
         enum: ['Championship', 'Registration', 'Training', 'Camp', 'Achievements', 'Selection', 'Association', 'Competition'],
-        required: true
+        required: true,
       },
       message: { type: String, required: true, trim: true },
       clickAction: { type: String, enum: ['Open event', 'Open article', 'Open page'], default: 'Open article' },
@@ -26,10 +26,10 @@ export const TickerItem = mongoose.model(
       endDate: { type: Date, default: null },
       priority: { type: String, enum: ['Normal', 'Important', 'Urgent'], default: 'Normal' },
       isVisible: { type: Boolean, default: true, index: true },
-      displayOrder: { type: Number, default: 1 }
+      displayOrder: { type: Number, default: 1 },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const Member = mongoose.model(
@@ -42,7 +42,7 @@ export const Member = mongoose.model(
       designation: {
         type: String,
         enum: ['President', 'Vice President', 'General Secretary', 'Joint Secretary', 'Treasurer', 'Executive Committee'],
-        required: true
+        required: true,
       },
       ageStatusNote: { type: String, default: 'To be updated' },
       roleBiography: { type: String, required: true },
@@ -50,10 +50,10 @@ export const Member = mongoose.model(
       profilePhoto: { type: String, default: '' },
       profilePhotoAlt: { type: String, default: '' },
       displayOrder: { type: Number, default: 1, index: true },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const Coach = mongoose.model(
@@ -71,10 +71,10 @@ export const Coach = mongoose.model(
       coachPhotoAlt: { type: String, default: '' },
       certificationDetails: { type: String, default: '' },
       displayOrder: { type: Number, default: 1 },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const Athlete = mongoose.model(
@@ -94,10 +94,10 @@ export const Athlete = mongoose.model(
       medicalNotes: { type: String, default: '' }, // Private
       identityDocumentNote: { type: String, default: '' }, // Private
       guardianContact: { type: String, default: '' }, // Private
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const Dojo = mongoose.model(
@@ -123,10 +123,10 @@ export const Dojo = mongoose.model(
       disciplinesOffered: { type: String, enum: ['Taolu', 'Sanda', 'Both'], default: 'Both' },
       facilities: { type: String, default: '' },
       publicationStatus: { type: String, enum: ['Draft', 'Published', 'Hidden'], default: 'Published', index: true },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const TrainingSession = mongoose.model(
@@ -148,10 +148,10 @@ export const TrainingSession = mongoose.model(
       description: { type: String, required: true },
       sessionPhoto: { type: String, default: '' },
       sessionPhotoAlt: { type: String, default: '' },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const AchievementProfile = mongoose.model(
@@ -168,10 +168,10 @@ export const AchievementProfile = mongoose.model(
       additionalPhotos: [{ type: String }],
       certificateProofImage: { type: String, default: '' },
       relatedMediaLink: { type: String, default: '' },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const Championship = mongoose.model(
@@ -189,10 +189,10 @@ export const Championship = mongoose.model(
       eventHighlights: { type: String, required: true },
       championshipPhoto: { type: String, default: '' },
       championshipPhotoAlt: { type: String, default: '' },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const MedalRecord = mongoose.model(
@@ -207,10 +207,10 @@ export const MedalRecord = mongoose.model(
       event: { type: String, required: true, trim: true },
       achievementDate: { type: Date, default: null },
       medal: { type: String, enum: ['Gold', 'Silver', 'Bronze'], required: true, index: true },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const Award = mongoose.model(
@@ -227,10 +227,10 @@ export const Award = mongoose.model(
       awardDescription: { type: String, required: true },
       awardPhoto: { type: String, default: '' },
       awardPhotoAlt: { type: String, default: '' },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const Certificate = mongoose.model(
@@ -248,14 +248,14 @@ export const Certificate = mongoose.model(
       borderStyle: {
         type: String,
         enum: ['Gold', 'Silver', 'Bronze', 'Champagne', 'Copper', 'Burnished copper'],
-        default: 'Gold'
+        default: 'Gold',
       },
       certificateScanFile: { type: String, default: '' },
       isDemo: { type: Boolean, default: true },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const Affiliation = mongoose.model(
@@ -272,10 +272,10 @@ export const Affiliation = mongoose.model(
       description: { type: String, required: true },
       supportingDocument: { type: String, default: '' },
       isDemo: { type: Boolean, default: true },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const SportsBody = mongoose.model(
@@ -288,15 +288,15 @@ export const SportsBody = mongoose.model(
       verificationBadge: {
         type: String,
         enum: ['Verified Governing Body', 'Verified National Federation', 'Verified National Framework', 'Demo Record'],
-        required: true
+        required: true,
       },
       governanceRole: { type: String, required: true },
       governanceNote: { type: String, required: true },
       officialWebsiteUrl: { type: String, default: '' },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const SponsorPartner = mongoose.model(
@@ -309,16 +309,16 @@ export const SponsorPartner = mongoose.model(
       category: {
         type: String,
         enum: ['Title', 'Gold', 'Supporting Sponsor', 'Training', 'Community Partner', 'Sports Body'],
-        required: true
+        required: true,
       },
       icon: { type: String, default: 'award' },
       description: { type: String, required: true },
       logo: { type: String, default: '' },
       websiteLink: { type: String, default: '' },
-      showOnSite: { type: Boolean, default: false, index: true }
+      showOnSite: { type: Boolean, default: false, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const NewsArticle = mongoose.model(
@@ -338,10 +338,10 @@ export const NewsArticle = mongoose.model(
       additionalPhotos: [{ type: String }],
       authorSourceLabel: { type: String, default: 'JDWA Editorial Team' },
       publicationStatus: { type: String, enum: ['Draft', 'Published', 'Archived'], default: 'Published', index: true },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const GalleryPhoto = mongoose.model(
@@ -357,10 +357,10 @@ export const GalleryPhoto = mongoose.model(
       photograph: { type: String, default: '' },
       altText: { type: String, required: true },
       displayOrder: { type: Number, default: 1, index: true },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const GalleryVideo = mongoose.model(
@@ -375,10 +375,10 @@ export const GalleryVideo = mongoose.model(
       description: { type: String, required: true },
       thumbnail: { type: String, default: '' },
       videoUrl: { type: String, default: '' },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const PhotoAlbum = mongoose.model(
@@ -393,10 +393,10 @@ export const PhotoAlbum = mongoose.model(
       description: { type: String, default: '' },
       altText: { type: String, required: true },
       displayOrder: { type: Number, default: 1, index: true },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const EnquirySubmission = mongoose.model(
@@ -409,10 +409,10 @@ export const EnquirySubmission = mongoose.model(
       email: { type: String, default: '', trim: true, lowercase: true },
       phone: { type: String, default: '', trim: true },
       enquiryType: { type: String, required: true, trim: true },
-      message: { type: String, default: '', trim: true }
+      message: { type: String, default: '', trim: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const Faq = mongoose.model(
@@ -425,17 +425,17 @@ export const Faq = mongoose.model(
         type: String,
         enum: ['Introduction & History', 'Styles & Techniques', 'Training, Safety & Equipment', 'Competitions & Rules', 'Achievements'],
         required: true,
-        index: true
+        index: true,
       },
       question: { type: String, required: true, trim: true },
       answer: { type: String, required: true },
       displayOrder: { type: Number, default: 1, index: true },
       publicationStatus: { type: String, enum: ['Draft', 'Published', 'Hidden'], default: 'Published', index: true },
       featuredQuestion: { type: Boolean, default: false },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const QuizQuestion = mongoose.model(
@@ -452,10 +452,10 @@ export const QuizQuestion = mongoose.model(
       optionD: { type: String, required: true },
       correctAnswer: { type: String, enum: ['A', 'B', 'C', 'D'], required: true },
       explanation: { type: String, required: true },
-      isVisible: { type: Boolean, default: true, index: true }
+      isVisible: { type: Boolean, default: true, index: true },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 export const FixedEvent = mongoose.model(
@@ -477,10 +477,10 @@ export const FixedEvent = mongoose.model(
       desc: { type: String, default: '' },
       details: [{ type: String, trim: true }],
       isVisible: { type: Boolean, default: true, index: true },
-      displayOrder: { type: Number, default: 1 }
+      displayOrder: { type: Number, default: 1 },
     },
-    { timestamps: true }
-  )
+    { timestamps: true },
+  ),
 );
 
 FixedEvent.schema.index({ associationId: 1, eventKey: 1 }, { unique: true });

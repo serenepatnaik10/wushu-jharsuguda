@@ -12,10 +12,7 @@ export function asyncHandler(fn) {
 
 export function errorMiddleware(err, req, res, _next) {
   const status = err.statusCode || (err.name === 'ValidationError' ? 400 : 500);
-  const message =
-    status >= 500
-      ? 'An unexpected server error occurred. Please try again.'
-      : err.message || 'Request failed';
+  const message = status >= 500 ? 'An unexpected server error occurred. Please try again.' : err.message || 'Request failed';
 
   if (status >= 500) {
     console.error(`[ServerError] ${req.method} ${req.originalUrl}:`, err.message);
@@ -23,6 +20,6 @@ export function errorMiddleware(err, req, res, _next) {
 
   res.status(status).json({
     error: message,
-    ...(err.details && status < 500 ? { details: err.details } : {})
+    ...(err.details && status < 500 ? { details: err.details } : {}),
   });
 }

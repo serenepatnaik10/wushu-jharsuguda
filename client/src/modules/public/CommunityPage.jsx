@@ -9,19 +9,13 @@ import { useAsyncData } from '../../shared/useAsyncData.js';
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 export function CommunityPage() {
-  const { data, loading, error, retry } = useAsyncData(
-    async () => (await getQuiz()).questions || [],
-    []
-  );
+  const { data, loading, error, retry } = useAsyncData(async () => (await getQuiz()).questions || [], []);
   const questions = data || [];
   const [difficulty, setDifficulty] = useState('Beginner');
   const [answers, setAnswers] = useState({});
   const [submitted, setSubmitted] = useState(false);
 
-  const currentQuestions = useMemo(
-    () => questions.filter((q) => q.difficulty === difficulty),
-    [questions, difficulty]
-  );
+  const currentQuestions = useMemo(() => questions.filter((q) => q.difficulty === difficulty), [questions, difficulty]);
 
   const score = useMemo(() => {
     if (!submitted) return 0;
@@ -55,9 +49,7 @@ export function CommunityPage() {
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">COMMUNITY ENGAGEMENT</span>
             <h1 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">Interactive Wushu Quiz</h1>
-            <p className="text-sm text-[var(--text-muted)] mt-1">
-              Select a difficulty level, choose A–D for each question, and submit to see your score and explanations.
-            </p>
+            <p className="text-sm text-[var(--text-muted)] mt-1">Select a difficulty level, choose A–D for each question, and submit to see your score and explanations.</p>
           </div>
           <div className="flex gap-2">
             {['Beginner', 'Intermediate', 'Advanced'].map((d) => (
@@ -66,9 +58,7 @@ export function CommunityPage() {
                 type="button"
                 onClick={() => changeDifficulty(d)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border ${
-                  difficulty === d
-                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]'
-                    : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
+                  difficulty === d ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]' : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
                 }`}
               >
                 {d}
@@ -79,9 +69,7 @@ export function CommunityPage() {
 
         <div className="flex flex-col gap-4">
           {currentQuestions.length === 0 && (
-            <p className="jdwa-surface rounded-xl p-6 text-sm text-[var(--text-muted)]">
-              No {difficulty.toLowerCase()} questions are published yet. Please try another difficulty level.
-            </p>
+            <p className="jdwa-surface rounded-xl p-6 text-sm text-[var(--text-muted)]">No {difficulty.toLowerCase()} questions are published yet. Please try another difficulty level.</p>
           )}
           {currentQuestions.map((q, idx) => {
             const opts = { A: q.optionA, B: q.optionB, C: q.optionC, D: q.optionD };

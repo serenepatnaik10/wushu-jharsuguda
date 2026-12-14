@@ -8,9 +8,7 @@ const app = createApp();
 // The official website address must be confirmed and configured for
 // production; there is deliberately no assumed-domain fallback.
 if (env.nodeEnv === 'production' && !env.siteUrl) {
-  console.error(
-    'SITE_URL is required in production. Set SITE_URL in server/.env to the confirmed official website address (see docs/FACTS_TO_CONFIRM.md).'
-  );
+  console.error('SITE_URL is required in production. Set SITE_URL in server/.env to the confirmed official website address (see docs/FACTS_TO_CONFIRM.md).');
   process.exit(1);
 }
 

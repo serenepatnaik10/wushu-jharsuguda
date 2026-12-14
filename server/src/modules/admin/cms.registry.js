@@ -1,14 +1,4 @@
-import {
-  HeroConfig,
-  HomePreviewRules,
-  AboutConfig,
-  TrainingHubConfig,
-  MedalStatsConfig,
-  PartnersSummary,
-  ContactInfo,
-  MapConfig,
-  EnquiryFormConfig
-} from '../../models/ContentSingletons.js';
+import { HeroConfig, HomePreviewRules, AboutConfig, TrainingHubConfig, MedalStatsConfig, PartnersSummary, ContactInfo, MapConfig, EnquiryFormConfig } from '../../models/ContentSingletons.js';
 import {
   TickerItem,
   Member,
@@ -30,7 +20,7 @@ import {
   PhotoAlbum,
   EnquirySubmission,
   Faq,
-  QuizQuestion
+  QuizQuestion,
 } from '../../models/ContentCollections.js';
 import { cmsSchemas } from '../../shared/validators.js';
 
@@ -43,7 +33,7 @@ export const SINGLETON_RESOURCES = {
   partners: { model: PartnersSummary, schema: cmsSchemas.partners, label: 'Partners Summary' },
   contact: { model: ContactInfo, schema: cmsSchemas.contact, label: 'Contact Details' },
   map: { model: MapConfig, schema: cmsSchemas.map, label: 'Map Configuration' },
-  enquiryform: { model: EnquiryFormConfig, schema: cmsSchemas.enquiryform, label: 'Enquiry Form Settings' }
+  enquiryform: { model: EnquiryFormConfig, schema: cmsSchemas.enquiryform, label: 'Enquiry Form Settings' },
 };
 
 export const COLLECTION_RESOURCES = {
@@ -67,5 +57,5 @@ export const COLLECTION_RESOURCES = {
   albums: { model: PhotoAlbum, schema: cmsSchemas.albums, label: 'Photo Albums', sort: { section: 1, displayOrder: 1 } },
   messages: { model: EnquirySubmission, schema: null, readOnlyVisitor: true, label: 'Visitor Enquiry Messages', sort: { createdAt: -1 } },
   faqs: { model: Faq, schema: cmsSchemas.faqs, label: 'FAQs', sort: { displayOrder: 1, createdAt: 1 } },
-  quiz: { model: QuizQuestion, schema: cmsSchemas.quiz, label: 'Wushu Quiz', sort: { difficulty: 1, createdAt: 1 } }
+  quiz: { model: QuizQuestion, schema: cmsSchemas.quiz, label: 'Wushu Quiz', sort: { difficulty: 1, createdAt: 1 } },
 };

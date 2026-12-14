@@ -10,63 +10,120 @@ import { errorMiddleware } from '../src/shared/errors.js';
 // with chainable select/populate/sort/lean), so the route tests below run
 // with no database connection and no credentials.
 const h = vi.hoisted(() => {
-  const DISTRICT_MANAGER_PERMISSIONS = [
-    'users.view', 'users.create', 'users.edit', 'users.delete',
-    'roles.view', 'roles.create', 'roles.edit', 'roles.delete',
-    'news.view', 'news.create'
-  ];
+  const DISTRICT_MANAGER_PERMISSIONS = ['users.view', 'users.create', 'users.edit', 'users.delete', 'roles.view', 'roles.create', 'roles.edit', 'roles.delete', 'news.view', 'news.create'];
 
   const ROLE_FIXTURES = [
     {
-      _id: 'role-platform', name: 'Platform Admin', description: '', associationId: null,
-      isPlatformScope: true, isSystem: true,
-      permissions: ['users.view', 'users.create', 'users.edit', 'users.delete', 'roles.view', 'roles.create', 'roles.edit', 'roles.delete', 'settings.view', 'settings.edit', 'audit.view', 'news.view']
+      _id: 'role-platform',
+      name: 'Platform Admin',
+      description: '',
+      associationId: null,
+      isPlatformScope: true,
+      isSystem: true,
+      permissions: [
+        'users.view',
+        'users.create',
+        'users.edit',
+        'users.delete',
+        'roles.view',
+        'roles.create',
+        'roles.edit',
+        'roles.delete',
+        'settings.view',
+        'settings.edit',
+        'audit.view',
+        'news.view',
+      ],
     },
     {
-      _id: 'role-district-manager-a', name: 'District Manager A', description: '', associationId: 'assoc-a',
-      isPlatformScope: false, isSystem: false, permissions: [...DISTRICT_MANAGER_PERMISSIONS]
+      _id: 'role-district-manager-a',
+      name: 'District Manager A',
+      description: '',
+      associationId: 'assoc-a',
+      isPlatformScope: false,
+      isSystem: false,
+      permissions: [...DISTRICT_MANAGER_PERMISSIONS],
     },
     {
-      _id: 'role-news-a', name: 'News Helper A', description: '', associationId: 'assoc-a',
-      isPlatformScope: false, isSystem: false, permissions: ['news.view']
+      _id: 'role-news-a',
+      name: 'News Helper A',
+      description: '',
+      associationId: 'assoc-a',
+      isPlatformScope: false,
+      isSystem: false,
+      permissions: ['news.view'],
     },
     {
-      _id: 'role-elevated-a', name: 'Elevated A', description: '', associationId: 'assoc-a',
-      isPlatformScope: false, isSystem: false, permissions: ['news.view', 'athletes.delete']
+      _id: 'role-elevated-a',
+      name: 'Elevated A',
+      description: '',
+      associationId: 'assoc-a',
+      isPlatformScope: false,
+      isSystem: false,
+      permissions: ['news.view', 'athletes.delete'],
     },
     {
-      _id: 'role-system-a', name: 'District System A', description: '', associationId: 'assoc-a',
-      isPlatformScope: false, isSystem: true, permissions: ['news.view']
+      _id: 'role-system-a',
+      name: 'District System A',
+      description: '',
+      associationId: 'assoc-a',
+      isPlatformScope: false,
+      isSystem: true,
+      permissions: ['news.view'],
     },
     {
-      _id: 'role-district-b', name: 'District Manager B', description: '', associationId: 'assoc-b',
-      isPlatformScope: false, isSystem: false, permissions: ['news.view']
-    }
+      _id: 'role-district-b',
+      name: 'District Manager B',
+      description: '',
+      associationId: 'assoc-b',
+      isPlatformScope: false,
+      isSystem: false,
+      permissions: ['news.view'],
+    },
   ];
 
   const USER_FIXTURES = [
     { _id: 'user-platform', name: 'Platform User', email: 'platform@test.local', passwordHash: 'x', roleId: 'role-platform', associationId: null, isActive: true },
     { _id: 'user-mgr-a', name: 'District Manager', email: 'manager-a@test.local', passwordHash: 'x', roleId: 'role-district-manager-a', associationId: 'assoc-a', isActive: true },
     { _id: 'user-member-a', name: 'Member A', email: 'member-a@test.local', passwordHash: 'x', roleId: 'role-news-a', associationId: 'assoc-a', isActive: true },
-    { _id: 'user-member-b', name: 'Member B', email: 'member-b@test.local', passwordHash: 'x', roleId: 'role-district-b', associationId: 'assoc-b', isActive: true }
+    { _id: 'user-member-b', name: 'Member B', email: 'member-b@test.local', passwordHash: 'x', roleId: 'role-district-b', associationId: 'assoc-b', isActive: true },
   ];
 
-  const SESSION_FIXTURES = [
-    { _id: 'session-1', userId: 'user-member-a', tokenHash: 'hash-1' }
-  ];
+  const SESSION_FIXTURES = [{ _id: 'session-1', userId: 'user-member-a', tokenHash: 'hash-1' }];
 
   // Mirrors the req.user shape built by the real requireAuth middleware.
   const TEST_USERS = {
     platform: {
-      id: 'user-platform', _id: 'user-platform', roleId: 'role-platform', roleName: 'Platform Admin',
-      isPlatformScope: true, associationId: null,
-      permissions: ['users.view', 'users.create', 'users.edit', 'users.delete', 'roles.view', 'roles.create', 'roles.edit', 'roles.delete', 'settings.view', 'settings.edit', 'audit.view', 'news.view']
+      id: 'user-platform',
+      _id: 'user-platform',
+      roleId: 'role-platform',
+      roleName: 'Platform Admin',
+      isPlatformScope: true,
+      associationId: null,
+      permissions: [
+        'users.view',
+        'users.create',
+        'users.edit',
+        'users.delete',
+        'roles.view',
+        'roles.create',
+        'roles.edit',
+        'roles.delete',
+        'settings.view',
+        'settings.edit',
+        'audit.view',
+        'news.view',
+      ],
     },
     districtManager: {
-      id: 'user-mgr-a', _id: 'user-mgr-a', roleId: 'role-district-manager-a', roleName: 'District Manager A',
-      isPlatformScope: false, associationId: 'assoc-a',
-      permissions: [...DISTRICT_MANAGER_PERMISSIONS]
-    }
+      id: 'user-mgr-a',
+      _id: 'user-mgr-a',
+      roleId: 'role-district-manager-a',
+      roleName: 'District Manager A',
+      isPlatformScope: false,
+      associationId: 'assoc-a',
+      permissions: [...DISTRICT_MANAGER_PERMISSIONS],
+    },
   };
 
   function matches(doc, filter) {
@@ -84,14 +141,30 @@ const h = vi.hoisted(() => {
 
   function makeQuery(getValue) {
     const query = {
-      select() { return query; },
-      populate() { return query; },
-      sort() { return query; },
-      skip() { return query; },
-      limit() { return query; },
-      lean() { return Promise.resolve(getValue()); },
-      then(resolve, reject) { return Promise.resolve(getValue()).then(resolve, reject); },
-      catch(reject) { return Promise.resolve(getValue()).catch(reject); }
+      select() {
+        return query;
+      },
+      populate() {
+        return query;
+      },
+      sort() {
+        return query;
+      },
+      skip() {
+        return query;
+      },
+      limit() {
+        return query;
+      },
+      lean() {
+        return Promise.resolve(getValue());
+      },
+      then(resolve, reject) {
+        return Promise.resolve(getValue()).then(resolve, reject);
+      },
+      catch(reject) {
+        return Promise.resolve(getValue()).catch(reject);
+      },
     };
     return query;
   }
@@ -151,7 +224,7 @@ const h = vi.hoisted(() => {
           }
         }
         return { deletedCount: deleted };
-      }
+      },
     };
     model.__seed(fixtures);
     return model;
@@ -170,7 +243,7 @@ const h = vi.hoisted(() => {
       Role.__seed(ROLE_FIXTURES);
       User.__seed(USER_FIXTURES);
       Session.__seed(SESSION_FIXTURES);
-    }
+    },
   };
 });
 
@@ -186,7 +259,7 @@ vi.mock('../src/shared/auth.middleware.js', async () => {
       if (!user) return next(new AppError(401, 'Authentication required. Please sign in.'));
       req.user = user;
       return next();
-    }
+    },
   };
 });
 
@@ -230,11 +303,7 @@ describe('district-scoped user and role queries', () => {
   });
 
   it('returns 404 when editing another district user by ID', async () => {
-    await request(app)
-      .put('/api/platform/users/user-member-b')
-      .set('x-test-user', 'districtManager')
-      .send({ name: 'Hijacked' })
-      .expect(404);
+    await request(app).put('/api/platform/users/user-member-b').set('x-test-user', 'districtManager').send({ name: 'Hijacked' }).expect(404);
     expect(h.User.__store.get('user-member-b').name).toBe('Member B');
   });
 
@@ -357,48 +426,28 @@ describe('role assignment restrictions', () => {
   });
 
   it('rejects editing a user onto a role that grants permissions the caller lacks', async () => {
-    await request(app)
-      .put('/api/platform/users/user-member-a')
-      .set('x-test-user', 'districtManager')
-      .send({ roleId: 'role-elevated-a' })
-      .expect(403);
+    await request(app).put('/api/platform/users/user-member-a').set('x-test-user', 'districtManager').send({ roleId: 'role-elevated-a' }).expect(403);
     expect(h.User.__store.get('user-member-a').roleId).toBe('role-news-a');
   });
 
   it('rejects editing a user onto another district role', async () => {
-    await request(app)
-      .put('/api/platform/users/user-member-a')
-      .set('x-test-user', 'districtManager')
-      .send({ roleId: 'role-district-b' })
-      .expect(404);
+    await request(app).put('/api/platform/users/user-member-a').set('x-test-user', 'districtManager').send({ roleId: 'role-district-b' }).expect(404);
   });
 });
 
 describe('self-role and self-deactivation protection', () => {
   it('rejects changing your own roleId', async () => {
-    await request(app)
-      .put('/api/platform/users/user-mgr-a')
-      .set('x-test-user', 'districtManager')
-      .send({ roleId: 'role-news-a' })
-      .expect(400);
+    await request(app).put('/api/platform/users/user-mgr-a').set('x-test-user', 'districtManager').send({ roleId: 'role-news-a' }).expect(400);
     expect(h.User.__store.get('user-mgr-a').roleId).toBe('role-district-manager-a');
   });
 
   it('rejects deactivating your own account', async () => {
-    await request(app)
-      .put('/api/platform/users/user-mgr-a')
-      .set('x-test-user', 'districtManager')
-      .send({ isActive: false })
-      .expect(400);
+    await request(app).put('/api/platform/users/user-mgr-a').set('x-test-user', 'districtManager').send({ isActive: false }).expect(400);
     expect(h.User.__store.get('user-mgr-a').isActive).toBe(true);
   });
 
   it('still allows editing your own name', async () => {
-    const res = await request(app)
-      .put('/api/platform/users/user-mgr-a')
-      .set('x-test-user', 'districtManager')
-      .send({ name: 'Renamed Manager' })
-      .expect(200);
+    const res = await request(app).put('/api/platform/users/user-mgr-a').set('x-test-user', 'districtManager').send({ name: 'Renamed Manager' }).expect(200);
     expect(res.body.item.name).toBe('Renamed Manager');
   });
 });

@@ -55,27 +55,27 @@ npm run dev                 # starts BOTH together: server on http://localhost:4
 
 Demo accounts created by the seed (password = the `SEED_DEMO_PASSWORD` you set):
 
-| Email | Role |
-|---|---|
-| platform@jharsugudawushu.org | Platform Admin — everything, all associations |
-| secretary@jharsugudawushu.org | Association Admin (Secretary) |
-| coach@jharsugudawushu.org | Coach — centres/sessions, no deletes of centres |
-| media@jharsugudawushu.org | Media Volunteer — photos/videos only, no athlete records |
-| helper@jharsugudawushu.org | Office Helper |
+| Email                         | Role                                                     |
+| ----------------------------- | -------------------------------------------------------- |
+| platform@jharsugudawushu.org  | Platform Admin — everything, all associations            |
+| secretary@jharsugudawushu.org | Association Admin (Secretary)                            |
+| coach@jharsugudawushu.org     | Coach — centres/sessions, no deletes of centres          |
+| media@jharsugudawushu.org     | Media Volunteer — photos/videos only, no athlete records |
+| helper@jharsugudawushu.org    | Office Helper                                            |
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `npm run lint` | Checks client code style |
-| `npm run test:server` | Server tests (permissions, age categories, form validation) |
-| `npm run test:client` | Client tests (admin-menu consistency, modal, SEO tags, 404 page) |
-| `npm run build` | Builds the website for release |
-| `npm run ci` | All of the above, in order |
-| `npm run seed` | (Re)creates demo data in the database (local/demo only; needs a 12+ character `SEED_DEMO_PASSWORD`) |
-| `npm run create-admin` | Securely creates the real initial Platform Admin (prompts for email/password) |
-| `npm run dev` | Starts server + website together (use this one; works from root or client folder) |
-| `npm run dev:client` / `dev:server` | Starts only one side — the website alone shows a 502 error because its API calls need the server |
+| Command                             | What it does                                                                                        |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `npm run lint`                      | Checks client code style                                                                            |
+| `npm run test:server`               | Server tests (permissions, age categories, form validation)                                         |
+| `npm run test:client`               | Client tests (admin-menu consistency, modal, SEO tags, 404 page)                                    |
+| `npm run build`                     | Builds the website for release                                                                      |
+| `npm run ci`                        | All of the above, in order                                                                          |
+| `npm run seed`                      | (Re)creates demo data in the database (local/demo only; needs a 12+ character `SEED_DEMO_PASSWORD`) |
+| `npm run create-admin`              | Securely creates the real initial Platform Admin (prompts for email/password)                       |
+| `npm run dev`                       | Starts server + website together (use this one; works from root or client folder)                   |
+| `npm run dev:client` / `dev:server` | Starts only one side — the website alone shows a 502 error because its API calls need the server    |
 
 ## Putting it online (deploy)
 

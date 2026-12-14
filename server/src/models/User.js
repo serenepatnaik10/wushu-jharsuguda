@@ -10,9 +10,9 @@ const userSchema = new mongoose.Schema(
     isActive: { type: Boolean, default: true },
     isDemo: { type: Boolean, default: false },
     passwordChangedAt: { type: Date, default: Date.now },
-    lastLoginAt: { type: Date, default: null }
+    lastLoginAt: { type: Date, default: null },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 export default mongoose.model('User', userSchema);

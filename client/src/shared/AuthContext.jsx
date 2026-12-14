@@ -8,7 +8,7 @@ const AuthContext = createContext({
   hasAnyPermission: () => false,
   login: async () => {},
   logout: async () => {},
-  refreshUser: async () => {}
+  refreshUser: async () => {},
 });
 
 export function AuthProvider({ children }) {
@@ -44,21 +44,11 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const hasPermission = useCallback(
-    (perm) => Boolean(user?.permissions?.includes(perm)),
-    [user]
-  );
+  const hasPermission = useCallback((perm) => Boolean(user?.permissions?.includes(perm)), [user]);
 
-  const hasAnyPermission = useCallback(
-    (perms) => perms.some((p) => Boolean(user?.permissions?.includes(p))),
-    [user]
-  );
+  const hasAnyPermission = useCallback((perms) => perms.some((p) => Boolean(user?.permissions?.includes(p))), [user]);
 
-  return (
-    <AuthContext.Provider value={{ user, loading, hasPermission, hasAnyPermission, login, logout, refreshUser }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ user, loading, hasPermission, hasAnyPermission, login, logout, refreshUser }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

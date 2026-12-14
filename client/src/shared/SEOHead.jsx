@@ -2,9 +2,7 @@ import { useEffect } from 'react';
 
 export function SEOHead({ title, description }) {
   useEffect(() => {
-    const fullTitle = title
-      ? `${title} | JDWA — Jharsuguda District Wushu Association`
-      : 'JDWA — Jharsuguda District Wushu Association';
+    const fullTitle = title ? `${title} | JDWA — Jharsuguda District Wushu Association` : 'JDWA — Jharsuguda District Wushu Association';
     document.title = fullTitle;
     const setMeta = (selector, content) => {
       const el = document.querySelector(selector);

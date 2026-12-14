@@ -87,9 +87,7 @@ async function main() {
   await connectDB(env.mongodbUri);
   try {
     const platformRoleSpec = DEFAULT_ROLES.find((role) => role.isPlatformScope);
-    let role =
-      (await Role.findOne({ name: platformRoleSpec.name, isPlatformScope: true }).lean()) ||
-      (await Role.findOne({ isPlatformScope: true }).lean());
+    let role = (await Role.findOne({ name: platformRoleSpec.name, isPlatformScope: true }).lean()) || (await Role.findOne({ isPlatformScope: true }).lean());
     if (!role) {
       role = await Role.create({
         name: platformRoleSpec.name,
@@ -97,15 +95,13 @@ async function main() {
         isPlatformScope: true,
         isSystem: true,
         permissions: [...platformRoleSpec.permissions],
-        associationId: null
+        associationId: null,
       });
     }
 
     const existing = await User.findOne({ email }).lean();
     if (existing) {
-      throw new Error(
-        `An account with email ${email} already exists. Refusing to overwrite it; sign in and change the password from the admin panel instead.`
-      );
+      throw new Error(`An account with email ${email} already exists. Refusing to overwrite it; sign in and change the password from the admin panel instead.`);
     }
 
     const passwordHash = await bcrypt.hash(password, 12);
@@ -115,7 +111,7 @@ async function main() {
       passwordHash,
       roleId: role._id,
       associationId: null,
-      isActive: true
+      isActive: true,
     });
     console.log(`Platform Admin account created for ${email}.`);
   } finally {

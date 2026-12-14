@@ -60,10 +60,7 @@ function uniqueIp() {
 }
 
 async function login(email, password = PASSWORD, ip = uniqueIp()) {
-  return request(app)
-    .post('/api/auth/login')
-    .set('X-Forwarded-For', ip)
-    .send({ email, password });
+  return request(app).post('/api/auth/login').set('X-Forwarded-For', ip).send({ email, password });
 }
 
 async function cookieFor(key, email) {
@@ -82,7 +79,7 @@ function validNewsPayload(overrides = {}) {
     publicationDate: '2027-01-05',
     publicationStatus: 'Draft',
     isVisible: false,
-    ...overrides
+    ...overrides,
   };
 }
 
@@ -99,7 +96,7 @@ beforeAll(async () => {
     shortCode: 'DA',
     district: 'District A',
     state: 'Odisha',
-    isActive: true
+    isActive: true,
   });
   assocB = await Association.create({
     slug: 'other-district',
@@ -107,7 +104,7 @@ beforeAll(async () => {
     shortCode: 'DB',
     district: 'District B',
     state: 'Odisha',
-    isActive: true
+    isActive: true,
   });
   await PlatformSettings.create({ associationId: assocA._id });
 
@@ -117,50 +114,40 @@ beforeAll(async () => {
     permissions: ALL_PERMISSIONS,
     isPlatformScope: true,
     isSystem: true,
-    associationId: null
+    associationId: null,
   });
   adminARole = await Role.create({
     name: 'District A Admin',
     description: 'temp',
-    permissions: [
-      ...ASSOCIATION_ADMIN_PERMISSIONS,
-      'roles.view',
-      'roles.create',
-      'roles.edit',
-      'roles.delete',
-      'users.view',
-      'users.create',
-      'users.edit',
-      'users.delete'
-    ],
+    permissions: [...ASSOCIATION_ADMIN_PERMISSIONS, 'roles.view', 'roles.create', 'roles.edit', 'roles.delete', 'users.view', 'users.create', 'users.edit', 'users.delete'],
     isPlatformScope: false,
-    associationId: assocA._id
+    associationId: assocA._id,
   });
   limitedRole = await Role.create({
     name: 'News Viewer A',
     permissions: ['news.view'],
-    associationId: assocA._id
+    associationId: assocA._id,
   });
   auditorRole = await Role.create({
     name: 'Auditor A',
     permissions: ['audit.view'],
-    associationId: assocA._id
+    associationId: assocA._id,
   });
   achievementsOnlyRole = await Role.create({
     name: 'Achievements Viewer A',
     permissions: ['achievements.view'],
-    associationId: assocA._id
+    associationId: assocA._id,
   });
   bAdminRole = await Role.create({
     name: 'District B Admin',
     permissions: [...ASSOCIATION_ADMIN_PERMISSIONS],
-    associationId: assocB._id
+    associationId: assocB._id,
   });
   systemRoleA = await Role.create({
     name: 'District A System Role',
     permissions: ['news.view'],
     isSystem: true,
-    associationId: assocA._id
+    associationId: assocA._id,
   });
 
   platformAdmin = await User.create({
@@ -168,42 +155,42 @@ beforeAll(async () => {
     email: 'platform@test.local',
     passwordHash,
     roleId: platformRole._id,
-    associationId: null
+    associationId: null,
   });
   adminA = await User.create({
     name: 'District A Admin User',
     email: 'admin-a@test.local',
     passwordHash,
     roleId: adminARole._id,
-    associationId: assocA._id
+    associationId: assocA._id,
   });
   limitedA = await User.create({
     name: 'Limited A User',
     email: 'limited-a@test.local',
     passwordHash,
     roleId: limitedRole._id,
-    associationId: assocA._id
+    associationId: assocA._id,
   });
   auditorA = await User.create({
     name: 'Auditor A User',
     email: 'auditor-a@test.local',
     passwordHash,
     roleId: auditorRole._id,
-    associationId: assocA._id
+    associationId: assocA._id,
   });
   achLimitedA = await User.create({
     name: 'Achievements Limited A',
     email: 'ach-limited-a@test.local',
     passwordHash,
     roleId: achievementsOnlyRole._id,
-    associationId: assocA._id
+    associationId: assocA._id,
   });
   userB = await User.create({
     name: 'District B Admin User',
     email: 'admin-b@test.local',
     passwordHash,
     roleId: bAdminRole._id,
-    associationId: assocB._id
+    associationId: assocB._id,
   });
 
   athleteA = await Athlete.create({
@@ -216,7 +203,7 @@ beforeAll(async () => {
     medicalNotes: SECRET_MEDICAL,
     identityDocumentNote: SECRET_IDENTITY,
     guardianContact: SECRET_GUARDIAN,
-    isVisible: true
+    isVisible: true,
   });
   await AchievementProfile.create({
     associationId: assocA._id,
@@ -224,7 +211,7 @@ beforeAll(async () => {
     primaryMedalTier: 'Gold',
     activeAchievementYears: '2026',
     achievementStory: 'Integration achievement story.',
-    isVisible: true
+    isVisible: true,
   });
   newsA = await NewsArticle.create({
     associationId: assocA._id,
@@ -234,7 +221,7 @@ beforeAll(async () => {
     shortSummary: 'Public summary A.',
     publicationDate: '2027-01-05',
     publicationStatus: 'Published',
-    isVisible: true
+    isVisible: true,
   });
   newsB = await NewsArticle.create({
     associationId: assocB._id,
@@ -244,7 +231,7 @@ beforeAll(async () => {
     shortSummary: 'Public summary B.',
     publicationDate: '2027-01-05',
     publicationStatus: 'Published',
-    isVisible: true
+    isVisible: true,
   });
 
   await cookieFor('platform', platformAdmin.email);
@@ -296,35 +283,24 @@ describe('authentication routes', () => {
 
 describe('CMS permission and district scoping', () => {
   it('CMS requests without the required permission return HTTP 403', async () => {
-    const news = await request(app)
-      .get('/api/admin/collections/news')
-      .set('Cookie', cookies.limitedA);
+    const news = await request(app).get('/api/admin/collections/news').set('Cookie', cookies.limitedA);
     // limitedA holds news.view: listing news is allowed, athletes is not.
     expect(news.status).toBe(200);
-    const athletes = await request(app)
-      .get('/api/admin/collections/athletes')
-      .set('Cookie', cookies.limitedA);
+    const athletes = await request(app).get('/api/admin/collections/athletes').set('Cookie', cookies.limitedA);
     expect(athletes.status).toBe(403);
     const unauthenticated = await request(app).get('/api/admin/collections/news');
     expect(unauthenticated.status).toBe(401);
   });
 
   it('a district A user receives HTTP 404 for district B records', async () => {
-    const put = await request(app)
-      .put(`/api/admin/collections/news/${newsB._id}`)
-      .set('Cookie', cookies.adminA)
-      .send(validNewsPayload());
+    const put = await request(app).put(`/api/admin/collections/news/${newsB._id}`).set('Cookie', cookies.adminA).send(validNewsPayload());
     expect(put.status).toBe(404);
 
-    const del = await request(app)
-      .delete(`/api/admin/collections/news/${newsB._id}`)
-      .set('Cookie', cookies.adminA);
+    const del = await request(app).delete(`/api/admin/collections/news/${newsB._id}`).set('Cookie', cookies.adminA);
     expect(del.status).toBe(404);
     expect(await NewsArticle.findById(newsB._id).lean()).toBeTruthy();
 
-    const list = await request(app)
-      .get('/api/admin/collections/news?limit=100')
-      .set('Cookie', cookies.adminA);
+    const list = await request(app).get('/api/admin/collections/news?limit=100').set('Cookie', cookies.adminA);
     expect(list.status).toBe(200);
     expect(JSON.stringify(list.body)).not.toContain('District B secret news');
   });
@@ -348,15 +324,10 @@ describe('Fix 1 platform security rules (route level)', () => {
   });
 
   it('returns 404 when editing or deleting another district user or role by ID', async () => {
-    const putUser = await request(app)
-      .put(`/api/platform/users/${userB._id}`)
-      .set('Cookie', cookies.adminA)
-      .send({ name: 'Hijacked Name' });
+    const putUser = await request(app).put(`/api/platform/users/${userB._id}`).set('Cookie', cookies.adminA).send({ name: 'Hijacked Name' });
     expect(putUser.status).toBe(404);
 
-    const delUser = await request(app)
-      .delete(`/api/platform/users/${userB._id}`)
-      .set('Cookie', cookies.adminA);
+    const delUser = await request(app).delete(`/api/platform/users/${userB._id}`).set('Cookie', cookies.adminA);
     expect(delUser.status).toBe(404);
     expect(await User.findById(userB._id).lean()).toBeTruthy();
 
@@ -366,9 +337,7 @@ describe('Fix 1 platform security rules (route level)', () => {
       .send({ name: 'Hijacked Role', permissions: ['news.view'] });
     expect(putRole.status).toBe(404);
 
-    const delRole = await request(app)
-      .delete(`/api/platform/roles/${bAdminRole._id}`)
-      .set('Cookie', cookies.adminA);
+    const delRole = await request(app).delete(`/api/platform/roles/${bAdminRole._id}`).set('Cookie', cookies.adminA);
     expect(delRole.status).toBe(404);
     expect(await Role.findById(bAdminRole._id).lean()).toBeTruthy();
   });
@@ -381,7 +350,7 @@ describe('Fix 1 platform security rules (route level)', () => {
         name: 'Scoped Role Attempt',
         description: 'attempt platform scope',
         permissions: ['news.view'],
-        isPlatformScope: true
+        isPlatformScope: true,
       });
     expect(res.status).toBe(201);
     expect(res.body.item.isPlatformScope).toBe(false);
@@ -410,7 +379,7 @@ describe('Fix 1 platform security rules (route level)', () => {
         name: 'Cross Role User',
         email: 'cross-role@test.local',
         password: 'CrossRole2026!',
-        roleId: String(bAdminRole._id)
+        roleId: String(bAdminRole._id),
       });
     expect(otherDistrict.status).toBe(404);
 
@@ -421,14 +390,14 @@ describe('Fix 1 platform security rules (route level)', () => {
         name: 'Platform Role User',
         email: 'platform-role@test.local',
         password: 'PlatformRole2026!',
-        roleId: String(platformRole._id)
+        roleId: String(platformRole._id),
       });
     expect(platformRoleAssign.status).toBe(404);
 
     const overPrivilegedRole = await Role.create({
       name: 'Over Privileged A',
       permissions: ['audit.view', 'news.view'],
-      associationId: assocA._id
+      associationId: assocA._id,
     });
     const overPrivileged = await request(app)
       .post('/api/platform/users')
@@ -437,7 +406,7 @@ describe('Fix 1 platform security rules (route level)', () => {
         name: 'Over Privileged User',
         email: 'over-priv@test.local',
         password: 'OverPriv2026!',
-        roleId: String(overPrivilegedRole._id)
+        roleId: String(overPrivilegedRole._id),
       });
     expect(overPrivileged.status).toBe(403);
   });
@@ -449,16 +418,10 @@ describe('Fix 1 platform security rules (route level)', () => {
       .send({ roleId: String(limitedRole._id) });
     expect(selfRole.status).toBe(400);
 
-    const selfDeactivate = await request(app)
-      .put(`/api/platform/users/${adminA._id}`)
-      .set('Cookie', cookies.adminA)
-      .send({ isActive: false });
+    const selfDeactivate = await request(app).put(`/api/platform/users/${adminA._id}`).set('Cookie', cookies.adminA).send({ isActive: false });
     expect(selfDeactivate.status).toBe(400);
 
-    const selfName = await request(app)
-      .put(`/api/platform/users/${adminA._id}`)
-      .set('Cookie', cookies.adminA)
-      .send({ name: 'District A Admin Renamed' });
+    const selfName = await request(app).put(`/api/platform/users/${adminA._id}`).set('Cookie', cookies.adminA).send({ name: 'District A Admin Renamed' });
     expect(selfName.status).toBe(200);
     await User.findByIdAndUpdate(adminA._id, { name: adminA.name });
   });
@@ -476,9 +439,7 @@ describe('Fix 1 platform security rules (route level)', () => {
       .send({ name: 'Platform Role Hijack', permissions: ['news.view'] });
     expect(editPlatformSystem.status).toBe(404);
 
-    const deleteSystem = await request(app)
-      .delete(`/api/platform/roles/${platformRole._id}`)
-      .set('Cookie', cookies.platform);
+    const deleteSystem = await request(app).delete(`/api/platform/roles/${platformRole._id}`).set('Cookie', cookies.platform);
     expect(deleteSystem.status).toBe(400);
   });
 });
@@ -495,7 +456,7 @@ describe('public routes never expose sensitive athlete fields', () => {
       '/api/public/gallery',
       '/api/public/faqs',
       '/api/public/quiz',
-      '/api/public/contact'
+      '/api/public/contact',
     ];
     for (const route of routes) {
       const res = await request(app).get(route);
@@ -515,11 +476,7 @@ describe('public routes never expose sensitive athlete fields', () => {
 
 describe('unsafe uploads are rejected', () => {
   it('rejects SVG and text-as-PNG uploads but accepts a valid PNG', async () => {
-    const svg = await request(app)
-      .post('/api/admin/upload')
-      .set('Cookie', cookies.adminA)
-      .field('folder', 'general')
-      .attach('file', SVG_BYTES, { filename: 'evil.svg', contentType: 'image/svg+xml' });
+    const svg = await request(app).post('/api/admin/upload').set('Cookie', cookies.adminA).field('folder', 'general').attach('file', SVG_BYTES, { filename: 'evil.svg', contentType: 'image/svg+xml' });
     expect(svg.status).toBe(400);
 
     const textAsPng = await request(app)
@@ -529,11 +486,7 @@ describe('unsafe uploads are rejected', () => {
       .attach('file', TEXT_BYTES, { filename: 'notes.png', contentType: 'image/png' });
     expect(textAsPng.status).toBe(400);
 
-    const valid = await request(app)
-      .post('/api/admin/upload')
-      .set('Cookie', cookies.adminA)
-      .field('folder', 'general')
-      .attach('file', PNG_BYTES, { filename: 'photo.png', contentType: 'image/png' });
+    const valid = await request(app).post('/api/admin/upload').set('Cookie', cookies.adminA).field('folder', 'general').attach('file', PNG_BYTES, { filename: 'photo.png', contentType: 'image/png' });
     expect(valid.status).toBe(201);
     expect(valid.body.url).toMatch(/^\/uploads\/general\/.*\.png$/);
     uploadedPaths.push(path.resolve(env.uploadDir, valid.body.url.replace('/uploads/', '')));
@@ -562,8 +515,8 @@ describe('unsafe URL fields are rejected', () => {
       .send(
         validNewsPayload({
           relatedMediaLink: 'https://example.com/story',
-          coverPhoto: '/images/group-practice.svg'
-        })
+          coverPhoto: '/images/group-practice.svg',
+        }),
       );
     expect(res.status).toBe(201);
   });
@@ -571,9 +524,7 @@ describe('unsafe URL fields are rejected', () => {
 
 describe('audit log privacy and filtering', () => {
   it('never exposes edited medical notes to an audit.view user without athletes.view', async () => {
-    const list = await request(app)
-      .get('/api/admin/collections/athletes?limit=5')
-      .set('Cookie', cookies.adminA);
+    const list = await request(app).get('/api/admin/collections/athletes?limit=5').set('Cookie', cookies.adminA);
     expect(list.status).toBe(200);
     const athlete = list.body.items.find((a) => String(a._id) === String(athleteA._id));
     expect(athlete).toBeTruthy();
@@ -584,9 +535,7 @@ describe('audit log privacy and filtering', () => {
       .send({ ...athlete, medicalNotes: AUDIT_CANARY });
     expect(edited.status).toBe(200);
 
-    const audit = await request(app)
-      .get('/api/platform/audit-logs?action=athletes.edit&limit=5')
-      .set('Cookie', cookies.auditorA);
+    const audit = await request(app).get('/api/platform/audit-logs?action=athletes.edit&limit=5').set('Cookie', cookies.auditorA);
     expect(audit.status).toBe(200);
     const text = JSON.stringify(audit.body);
     expect(text).not.toContain(AUDIT_CANARY);
@@ -598,33 +547,23 @@ describe('audit log privacy and filtering', () => {
   });
 
   it('validates date filters and escapes regex filters', async () => {
-    const badFrom = await request(app)
-      .get('/api/platform/audit-logs?from=not-a-date')
-      .set('Cookie', cookies.auditorA);
+    const badFrom = await request(app).get('/api/platform/audit-logs?from=not-a-date').set('Cookie', cookies.auditorA);
     expect(badFrom.status).toBe(400);
     expect(badFrom.body.error).toMatch(/Invalid "from" date filter/);
 
-    const badRange = await request(app)
-      .get('/api/platform/audit-logs?from=2026-02-01&to=2026-01-01')
-      .set('Cookie', cookies.auditorA);
+    const badRange = await request(app).get('/api/platform/audit-logs?from=2026-02-01&to=2026-01-01').set('Cookie', cookies.auditorA);
     expect(badRange.status).toBe(400);
 
-    const goodRange = await request(app)
-      .get('/api/platform/audit-logs?from=2026-01-01&to=2027-12-31')
-      .set('Cookie', cookies.auditorA);
+    const goodRange = await request(app).get('/api/platform/audit-logs?from=2026-01-01&to=2027-12-31').set('Cookie', cookies.auditorA);
     expect(goodRange.status).toBe(200);
 
-    const regexUser = await request(app)
-      .get('/api/platform/audit-logs?user=.*')
-      .set('Cookie', cookies.auditorA);
+    const regexUser = await request(app).get('/api/platform/audit-logs?user=.*').set('Cookie', cookies.auditorA);
     expect(regexUser.status).toBe(200);
     expect(regexUser.body.pagination.total).toBe(0);
   });
 
   it('achievements list hides full athlete details from users without athletes.view', async () => {
-    const limited = await request(app)
-      .get('/api/admin/collections/achievements?limit=5')
-      .set('Cookie', cookies.achLimitedA);
+    const limited = await request(app).get('/api/admin/collections/achievements?limit=5').set('Cookie', cookies.achLimitedA);
     expect(limited.status).toBe(200);
     const item = limited.body.items[0];
     expect(item.athleteSummary.computedCategory).toBeTruthy();

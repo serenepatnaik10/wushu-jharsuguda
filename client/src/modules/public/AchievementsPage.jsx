@@ -52,25 +52,13 @@ export function AchievementsPage() {
       const mOk = medalFilter === 'All' || p.primaryMedalTier === medalFilter;
       const cOk = champFilter === 'All' || (p.championshipHistory || []).some((h) => h.championshipName === champFilter);
       const yOk = yearFilter === 'All' || (p.championshipHistory || []).some((h) => String(h.year) === yearFilter);
-      const qOk =
-        !q ||
-        p.name.toLowerCase().includes(q) ||
-        p.discipline.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q);
+      const qOk = !q || p.name.toLowerCase().includes(q) || p.discipline.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
       return mOk && cOk && yOk && qOk;
     });
   }, [data, medalFilter, champFilter, yearFilter, search]);
 
   if (loading || error) {
-    return (
-      <LoadState
-        loading={loading}
-        error={error}
-        retry={retry}
-        loadingMessage="Loading achievements…"
-        errorMessage="Unable to load achievements. Please try again."
-      />
-    );
+    return <LoadState loading={loading} error={error} retry={retry} loadingMessage="Loading achievements…" errorMessage="Unable to load achievements. Please try again." />;
   }
 
   const stats = data?.stats || {};
@@ -85,7 +73,10 @@ export function AchievementsPage() {
 
   return (
     <div>
-      <SEOHead title="Achievements, Awards & Recognition" description="View Jharsuguda District Wushu Association medal statistics, athlete achievements, championships, awards, certificates, and affiliations." />
+      <SEOHead
+        title="Achievements, Awards & Recognition"
+        description="View Jharsuguda District Wushu Association medal statistics, athlete achievements, championships, awards, certificates, and affiliations."
+      />
 
       {/* Stats & Athlete Achievements */}
       <section className="py-16 border-b border-[var(--border-subtle)]">
@@ -93,9 +84,7 @@ export function AchievementsPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">ATHLETE ACHIEVEMENTS</span>
-              <h1 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">
-                {cfg.statisticsHeading || 'Championships & Medal Statistics'}
-              </h1>
+              <h1 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">{cfg.statisticsHeading || 'Championships & Medal Statistics'}</h1>
               <p className="text-sm text-[var(--text-muted)] mt-1">{cfg.introductoryText}</p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -115,7 +104,7 @@ export function AchievementsPage() {
                 { label: 'Gold Medals', val: stats.gold ?? 0, color: 'text-[var(--medal-gold)]' },
                 { label: 'Silver Medals', val: stats.silver ?? 0, color: 'text-[var(--medal-silver)]' },
                 { label: 'Bronze Medals', val: stats.bronze ?? 0, color: 'text-[var(--medal-bronze)]' },
-                { label: 'Total Medals', val: stats.totalMedals ?? 0, color: 'text-[var(--text-primary)]' }
+                { label: 'Total Medals', val: stats.totalMedals ?? 0, color: 'text-[var(--text-primary)]' },
               ].map((s, idx) => (
                 <div key={s.label} className={`jdwa-surface rounded-xl p-4 text-center ${idx === 4 ? 'col-span-2 sm:col-span-1' : ''}`}>
                   <span className={`block font-display text-3xl ${s.color}`}>{s.val}</span>
@@ -134,9 +123,7 @@ export function AchievementsPage() {
                   type="button"
                   onClick={() => setMedalFilter(m)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border ${
-                    medalFilter === m
-                      ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]'
-                      : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
+                    medalFilter === m ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]' : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
                   }`}
                 >
                   {m === 'All' ? 'All Winners' : `${m} Winners`}
@@ -161,7 +148,9 @@ export function AchievementsPage() {
                     className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--text-primary)]"
                   >
                     {champNames.map((c) => (
-                      <option key={c} value={c}>{c === 'All' ? 'All Championships' : c}</option>
+                      <option key={c} value={c}>
+                        {c === 'All' ? 'All Championships' : c}
+                      </option>
                     ))}
                   </select>
                   <select
@@ -171,7 +160,9 @@ export function AchievementsPage() {
                     className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--text-primary)]"
                   >
                     {yearsList.map((y) => (
-                      <option key={y} value={y}>{y === 'All' ? 'All Years' : y}</option>
+                      <option key={y} value={y}>
+                        {y === 'All' ? 'All Years' : y}
+                      </option>
                     ))}
                   </select>
                 </>
@@ -214,12 +205,12 @@ export function AchievementsPage() {
                       />
                       <div className="min-w-0">
                         <h3 className="text-base font-bold text-[var(--text-primary)] truncate">{p.name}</h3>
-                        <p className="text-xs text-[var(--text-muted)] truncate">{p.discipline} • {p.category}</p>
+                        <p className="text-xs text-[var(--text-muted)] truncate">
+                          {p.discipline} • {p.category}
+                        </p>
                       </div>
                     </div>
-                    <span className="px-2.5 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold uppercase text-[var(--accent)] shrink-0">
-                      {p.primaryMedalTier}
-                    </span>
+                    <span className="px-2.5 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold uppercase text-[var(--accent)] shrink-0">{p.primaryMedalTier}</span>
                   </div>
                   {p.isDemo && <DemoLabel />}
                   <p className="text-xs text-[var(--text-muted)] flex-1 line-clamp-2">{p.achievementStory}</p>
@@ -245,11 +236,7 @@ export function AchievementsPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <button
-              type="button"
-              onClick={() => setDocModal('certificates')}
-              className="jdwa-surface rounded-xl p-6 text-left flex flex-col gap-2 hover:border-[var(--border-strong)]"
-            >
+            <button type="button" onClick={() => setDocModal('certificates')} className="jdwa-surface rounded-xl p-6 text-left flex flex-col gap-2 hover:border-[var(--border-strong)]">
               <FileCheck className="w-6 h-6 text-[var(--accent)]" />
               <span className="text-xs font-bold uppercase text-[var(--accent)]">DOCUMENT / 01 • {certificates.length} CERTIFICATES</span>
               <h3 className="text-lg font-bold text-[var(--text-primary)]">Certificates</h3>
@@ -257,11 +244,7 @@ export function AchievementsPage() {
               <span className="text-xs font-semibold text-[var(--accent)] pt-2">Review details →</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setDocModal('affiliations')}
-              className="jdwa-surface rounded-xl p-6 text-left flex flex-col gap-2 hover:border-[var(--border-strong)]"
-            >
+            <button type="button" onClick={() => setDocModal('affiliations')} className="jdwa-surface rounded-xl p-6 text-left flex flex-col gap-2 hover:border-[var(--border-strong)]">
               <Shield className="w-6 h-6 text-[var(--accent)]" />
               <span className="text-xs font-bold uppercase text-[var(--accent)]">DOCUMENT / 02 • {affiliations.length} RECORDS</span>
               <h3 className="text-lg font-bold text-[var(--text-primary)]">Affiliations</h3>
@@ -269,11 +252,7 @@ export function AchievementsPage() {
               <span className="text-xs font-semibold text-[var(--accent)] pt-2">Review details →</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => setDocModal('bodies')}
-              className="jdwa-surface rounded-xl p-6 text-left flex flex-col gap-2 hover:border-[var(--border-strong)]"
-            >
+            <button type="button" onClick={() => setDocModal('bodies')} className="jdwa-surface rounded-xl p-6 text-left flex flex-col gap-2 hover:border-[var(--border-strong)]">
               <Medal className="w-6 h-6 text-[var(--accent)]" />
               <span className="text-xs font-bold uppercase text-[var(--accent)]">DOCUMENT / 03 • {sportsBodies.length} ORGANISATIONS</span>
               <h3 className="text-lg font-bold text-[var(--text-primary)]">Sports bodies</h3>
@@ -298,12 +277,7 @@ export function AchievementsPage() {
                   onClick={() => openLightbox({ src: alb.photograph, title: alb.title, description: alb.description, alt: alb.altText })}
                   className="jdwa-surface rounded-xl overflow-hidden text-left group"
                 >
-                  <img
-                    src={safeUrl(alb.photograph) || '/images/podium.svg'}
-                    alt={alb.altText}
-                    loading="lazy"
-                    className="w-full h-40 object-cover group-hover:scale-[1.02] transition-transform"
-                  />
+                  <img src={safeUrl(alb.photograph) || '/images/podium.svg'} alt={alb.altText} loading="lazy" className="w-full h-40 object-cover group-hover:scale-[1.02] transition-transform" />
                   <div className="p-3">
                     <span className="text-xs font-bold uppercase text-[var(--accent)]">{alb.section}</span>
                     {alb.isDemo && <DemoLabel />}
@@ -317,20 +291,11 @@ export function AchievementsPage() {
       </section>
 
       {/* Athlete Profile Modal */}
-      <Modal
-        open={Boolean(selectedAthlete)}
-        onClose={() => setSelectedAthlete(null)}
-        eyebrow="ATHLETE ACHIEVEMENT PROFILE"
-        title={selectedAthlete?.name}
-      >
+      <Modal open={Boolean(selectedAthlete)} onClose={() => setSelectedAthlete(null)} eyebrow="ATHLETE ACHIEVEMENT PROFILE" title={selectedAthlete?.name}>
         {selectedAthlete && (
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
-              <img
-                src={safeUrl(selectedAthlete.photo) || '/images/avatar-athlete.svg'}
-                alt={selectedAthlete.name}
-                className="w-20 h-20 rounded-full object-cover border-2 border-[var(--accent)]"
-              />
+              <img src={safeUrl(selectedAthlete.photo) || '/images/avatar-athlete.svg'} alt={selectedAthlete.name} className="w-20 h-20 rounded-full object-cover border-2 border-[var(--accent)]" />
               <div>
                 <p className="text-xs font-bold uppercase text-[var(--accent)]">
                   {selectedAthlete.discipline} • {selectedAthlete.category}
@@ -345,7 +310,7 @@ export function AchievementsPage() {
                 { label: 'Gold', v: selectedAthlete.medalCounts.gold },
                 { label: 'Silver', v: selectedAthlete.medalCounts.silver },
                 { label: 'Bronze', v: selectedAthlete.medalCounts.bronze },
-                { label: 'Total', v: selectedAthlete.medalCounts.total }
+                { label: 'Total', v: selectedAthlete.medalCounts.total },
               ].map((m) => (
                 <div key={m.label} className="p-2.5 rounded-lg bg-[var(--bg-band)]">
                   <span className="block font-display text-xl text-[var(--accent)]">{m.v}</span>
@@ -379,13 +344,18 @@ export function AchievementsPage() {
                             src: s,
                             title: selectedAthlete.name,
                             description: selectedAthlete.achievementStory,
-                            alt: selectedAthlete.name
-                          }))
+                            alt: selectedAthlete.name,
+                          })),
                         )
                       }
                       className="rounded-lg overflow-hidden border border-[var(--border-subtle)] group text-left"
                     >
-                      <img src={safeUrl(src) || '/images/podium.svg'} alt={`${selectedAthlete.name} — achievement photograph ${i + 1}`} loading="lazy" className="w-full h-28 object-cover group-hover:scale-[1.03] transition-transform" />
+                      <img
+                        src={safeUrl(src) || '/images/podium.svg'}
+                        alt={`${selectedAthlete.name} — achievement photograph ${i + 1}`}
+                        loading="lazy"
+                        className="w-full h-28 object-cover group-hover:scale-[1.03] transition-transform"
+                      />
                     </button>
                   ))}
                 </div>
@@ -401,19 +371,29 @@ export function AchievementsPage() {
                       src: selectedAthlete.certificateProofImage,
                       title: 'Certificate proof',
                       description: selectedAthlete.achievementStory,
-                      alt: 'Certificate proof image'
+                      alt: 'Certificate proof image',
                     })
                   }
                   className="rounded-lg overflow-hidden border border-[var(--border-subtle)] group text-left"
                 >
-                  <img src={safeUrl(selectedAthlete.certificateProofImage) || undefined} alt="Certificate proof" loading="lazy" className="w-full max-h-64 object-cover group-hover:scale-[1.02] transition-transform" />
+                  <img
+                    src={safeUrl(selectedAthlete.certificateProofImage) || undefined}
+                    alt="Certificate proof"
+                    loading="lazy"
+                    className="w-full max-h-64 object-cover group-hover:scale-[1.02] transition-transform"
+                  />
                 </button>
               </div>
             )}
             {selectedAthlete.relatedMediaLink && (
               <p className="text-sm">
                 <strong>Related media:</strong>{' '}
-                <a href={safeUrl(selectedAthlete.relatedMediaLink) || undefined} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[var(--accent)] font-semibold hover:underline break-all">
+                <a
+                  href={safeUrl(selectedAthlete.relatedMediaLink) || undefined}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-[var(--accent)] font-semibold hover:underline break-all"
+                >
                   <span>{selectedAthlete.relatedMediaLink}</span>
                   <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                 </a>
@@ -426,11 +406,11 @@ export function AchievementsPage() {
                   <div key={h.id} className="p-3 rounded-lg bg-[var(--bg-band)] flex items-center justify-between gap-2 text-sm">
                     <div>
                       <p className="font-semibold text-[var(--text-primary)]">{h.championshipName}</p>
-                      <p className="text-xs text-[var(--text-muted)]">{h.event} • {h.year}</p>
+                      <p className="text-xs text-[var(--text-muted)]">
+                        {h.event} • {h.year}
+                      </p>
                     </div>
-                    <span className="px-2.5 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold uppercase text-[var(--accent)]">
-                      {h.medal}
-                    </span>
+                    <span className="px-2.5 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold uppercase text-[var(--accent)]">{h.medal}</span>
                   </div>
                 ))}
               </div>
@@ -440,12 +420,7 @@ export function AchievementsPage() {
       </Modal>
 
       {/* Championships Hub & Detail Modals */}
-      <Modal
-        open={champsHubOpen && !selectedChamp}
-        onClose={() => setChampsHubOpen(false)}
-        eyebrow="CHAMPIONSHIPS HUB"
-        title={`Championships (${championships.length})`}
-      >
+      <Modal open={champsHubOpen && !selectedChamp} onClose={() => setChampsHubOpen(false)} eyebrow="CHAMPIONSHIPS HUB" title={`Championships (${championships.length})`}>
         <div className="flex flex-col gap-3">
           {championships.map((c) => (
             <button
@@ -456,9 +431,13 @@ export function AchievementsPage() {
             >
               <img src={safeUrl(c.championshipPhoto) || '/images/podium.svg'} alt={c.name} className="w-full sm:w-28 h-20 object-cover rounded-lg shrink-0" />
               <div className="flex-1">
-                <span className="text-xs font-bold uppercase text-[var(--accent)]">{c.associationRole} • {c.championshipDates}</span>
+                <span className="text-xs font-bold uppercase text-[var(--accent)]">
+                  {c.associationRole} • {c.championshipDates}
+                </span>
                 <h3 className="text-base font-bold text-[var(--text-primary)]">{c.name}</h3>
-                <p className="text-xs text-[var(--text-muted)]">{c.venue}, {c.cityState}</p>
+                <p className="text-xs text-[var(--text-muted)]">
+                  {c.venue}, {c.cityState}
+                </p>
               </div>
             </button>
           ))}
@@ -478,7 +457,9 @@ export function AchievementsPage() {
               <div>
                 <h3 className="text-xs font-bold uppercase text-[var(--accent)] mb-1">Participating Athletes &amp; Results</h3>
                 <ul className="flex flex-col gap-1 text-sm text-[var(--text-muted)] list-disc pl-5">
-                  {selectedChamp.participatingResults.map((r, i) => <li key={i}>{r}</li>)}
+                  {selectedChamp.participatingResults.map((r, i) => (
+                    <li key={i}>{r}</li>
+                  ))}
                 </ul>
               </div>
             )}
@@ -496,10 +477,14 @@ export function AchievementsPage() {
               onClick={() => setSelectedAward(a)}
               className="p-4 rounded-xl bg-[var(--bg-band)] border border-[var(--border-subtle)] text-left flex flex-col gap-1 hover:border-[var(--border-strong)]"
             >
-              <span className="text-xs font-bold uppercase text-[var(--medal-gold)]">{a.yearReceived} • {a.associatedEvent}</span>
+              <span className="text-xs font-bold uppercase text-[var(--medal-gold)]">
+                {a.yearReceived} • {a.associatedEvent}
+              </span>
               {a.isDemo && <DemoLabel />}
               <h3 className="text-base font-bold text-[var(--text-primary)]">{a.awardTitle}</h3>
-              <p className="text-xs text-[var(--text-muted)]">Recipient: {a.recipientName} ({a.categoryRole})</p>
+              <p className="text-xs text-[var(--text-muted)]">
+                Recipient: {a.recipientName} ({a.categoryRole})
+              </p>
             </button>
           ))}
         </div>
@@ -511,9 +496,15 @@ export function AchievementsPage() {
             <button type="button" onClick={() => setSelectedAward(null)} className="text-xs font-semibold text-[var(--accent)] w-fit hover:underline">
               ← Back to Awards
             </button>
-            <p className="text-sm"><strong>Recipient:</strong> {selectedAward.recipientName}</p>
-            <p className="text-sm"><strong>Category / Role:</strong> {selectedAward.categoryRole}</p>
-            <p className="text-sm"><strong>Year:</strong> {selectedAward.yearReceived}</p>
+            <p className="text-sm">
+              <strong>Recipient:</strong> {selectedAward.recipientName}
+            </p>
+            <p className="text-sm">
+              <strong>Category / Role:</strong> {selectedAward.categoryRole}
+            </p>
+            <p className="text-sm">
+              <strong>Year:</strong> {selectedAward.yearReceived}
+            </p>
             <p className="text-sm text-[var(--text-muted)]">{selectedAward.awardDescription}</p>
           </div>
         )}
@@ -524,13 +515,7 @@ export function AchievementsPage() {
         open={Boolean(docModal) && !selectedCert}
         onClose={() => setDocModal(null)}
         eyebrow="RECOGNITION DOCUMENTS"
-        title={
-          docModal === 'certificates'
-            ? `Certificates (${certificates.length})`
-            : docModal === 'affiliations'
-              ? `Affiliations (${affiliations.length})`
-              : `Sports Bodies (${sportsBodies.length})`
-        }
+        title={docModal === 'certificates' ? `Certificates (${certificates.length})` : docModal === 'affiliations' ? `Affiliations (${affiliations.length})` : `Sports Bodies (${sportsBodies.length})`}
       >
         {docModal === 'certificates' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -549,7 +534,9 @@ export function AchievementsPage() {
                   {cert.isDemo && <DemoLabel />}
                 </div>
                 <h3 className="text-sm font-bold text-[var(--text-primary)]">{cert.title}</h3>
-                <p className="text-xs text-[var(--text-muted)]">{cert.athleteName} • {cert.eventAchievement}</p>
+                <p className="text-xs text-[var(--text-muted)]">
+                  {cert.athleteName} • {cert.eventAchievement}
+                </p>
               </button>
             ))}
           </div>
@@ -576,9 +563,7 @@ export function AchievementsPage() {
           <div className="flex flex-col gap-3">
             {sportsBodies.map((b) => (
               <div key={b._id} className="p-4 rounded-xl bg-[var(--bg-band)] border border-[var(--border-subtle)] flex flex-col gap-1">
-                <span className="w-fit px-2 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold uppercase text-[var(--accent)]">
-                  {b.verificationBadge}
-                </span>
+                <span className="w-fit px-2 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold uppercase text-[var(--accent)]">{b.verificationBadge}</span>
                 {b.isDemo && <DemoLabel />}
                 <h3 className="text-base font-bold text-[var(--text-primary)]">{b.bodyName}</h3>
                 <p className="text-sm text-[var(--text-muted)]">{b.governanceRole}</p>
@@ -612,9 +597,7 @@ export function AchievementsPage() {
               </button>
             </div>
             <div className={`p-6 rounded-xl bg-[var(--bg-band)] border-2 border-[var(--border-strong)] text-center flex flex-col gap-2 transition-transform ${certZoom ? 'scale-105' : ''}`}>
-              <span className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
-                JDWA • {selectedCert.isDemo ? 'DEMO CERTIFICATE' : 'OFFICIAL CERTIFICATE'}
-              </span>
+              <span className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">JDWA • {selectedCert.isDemo ? 'DEMO CERTIFICATE' : 'OFFICIAL CERTIFICATE'}</span>
               <h3 className="font-display text-2xl text-[var(--medal-gold)]">{selectedCert.title}</h3>
               <p className="text-xs text-[var(--text-muted)]">Presented to</p>
               <p className="font-editorial text-xl font-semibold text-[var(--text-primary)]">{selectedCert.athleteName}</p>
@@ -622,9 +605,7 @@ export function AchievementsPage() {
               <p className="text-xs text-[var(--accent)]">
                 Issued by {selectedCert.issuingOrganisation} • {new Date(selectedCert.issueDate).toLocaleDateString('en-IN')}
               </p>
-              {selectedCert.certificateScanFile && (
-                <img src={safeUrl(selectedCert.certificateScanFile) || undefined} alt={selectedCert.title} className="mt-2 max-h-60 mx-auto rounded" />
-              )}
+              {selectedCert.certificateScanFile && <img src={safeUrl(selectedCert.certificateScanFile) || undefined} alt={selectedCert.title} className="mt-2 max-h-60 mx-auto rounded" />}
             </div>
           </div>
         )}

@@ -48,20 +48,18 @@ export function isSafeInternalLink(value) {
   }
 }
 
-export const safeUrl = (message = 'URL must be a valid http(s) URL or a safe internal path (/uploads/ or /images/).') =>
-  z.string().trim().refine(isSafeUrl, message);
+export const safeUrl = (message = 'URL must be a valid http(s) URL or a safe internal path (/uploads/ or /images/).') => z.string().trim().refine(isSafeUrl, message);
 
-export const safeInternalLink = (message = 'Link must be a valid http(s) URL or a safe internal path starting with /.') =>
-  z.string().trim().refine(isSafeInternalLink, message);
+export const safeInternalLink = (message = 'Link must be a valid http(s) URL or a safe internal path starting with /.') => z.string().trim().refine(isSafeInternalLink, message);
 
 export const loginSchema = z.object({
   email: z.string().trim().email('Valid email address is required.'),
-  password: z.string().min(6, 'Password must be at least 6 characters.')
+  password: z.string().min(6, 'Password must be at least 6 characters.'),
 });
 
 export const changePasswordSchema = z.object({
   currentPassword: z.string().min(1, 'Current password is required.'),
-  newPassword: z.string().min(8, 'New password must be at least 8 characters.')
+  newPassword: z.string().min(8, 'New password must be at least 8 characters.'),
 });
 
 // Base shape only: which fields are required depends on EnquiryFormConfig
@@ -77,14 +75,14 @@ export const enquirySubmissionSchema = z.object({
     .default(''),
   phone: z.string().trim().max(30).optional().default(''),
   enquiryType: z.string().trim().max(100).optional().default(''),
-  message: z.string().trim().max(2000).optional().default('')
+  message: z.string().trim().max(2000).optional().default(''),
 });
 
 export const roleSchema = z.object({
   name: z.string().trim().min(2, 'Role name is required.').max(80),
   description: z.string().trim().max(300).optional().default(''),
   permissions: z.array(z.string().trim()).min(1, 'Select at least one permission.'),
-  isPlatformScope: z.boolean().optional().default(false)
+  isPlatformScope: z.boolean().optional().default(false),
 });
 
 export const createUserSchema = z.object({
@@ -92,7 +90,7 @@ export const createUserSchema = z.object({
   email: z.string().trim().email('Valid email is required.').max(160),
   password: z.string().min(8, 'Password must be at least 8 characters.'),
   roleId: z.string().trim().min(1, 'Role is required.'),
-  isActive: z.boolean().optional().default(true)
+  isActive: z.boolean().optional().default(true),
 });
 
 export const updateUserSchema = z.object({
@@ -100,7 +98,7 @@ export const updateUserSchema = z.object({
   email: z.string().trim().email().max(160).optional(),
   password: z.string().min(8).optional(),
   roleId: z.string().trim().min(1).optional(),
-  isActive: z.boolean().optional()
+  isActive: z.boolean().optional(),
 });
 
 export const settingsSchema = z.object({
@@ -108,21 +106,21 @@ export const settingsSchema = z.object({
     refYear: z.coerce.number().int().min(2000).max(2100),
     subJunior: z.object({ min: z.coerce.number().int().min(3).max(20), max: z.coerce.number().int().min(4).max(25) }),
     junior: z.object({ min: z.coerce.number().int().min(8).max(25), max: z.coerce.number().int().min(10).max(30) }),
-    senior: z.object({ min: z.coerce.number().int().min(15).max(30), max: z.coerce.number().int().min(18).max(80) })
+    senior: z.object({ min: z.coerce.number().int().min(15).max(30), max: z.coerce.number().int().min(18).max(80) }),
   }),
   sessionInactivityMinutes: z.coerce.number().int().min(5).max(1440),
   auditRetentionDays: z.coerce.number().int().min(30).max(3650),
   defaultTheme: z.enum(['dark', 'light']),
   showEventsCalendarPublic: z.boolean(),
   siteBrandName: z.string().trim().min(1).max(30),
-  siteFullName: z.string().trim().min(2).max(150)
+  siteFullName: z.string().trim().min(2).max(150),
 });
 
 const photoItemSchema = z.object({
   url: safeUrl().optional().default(''),
   title: z.string().trim().optional().default(''),
   description: z.string().trim().optional().default(''),
-  alt: z.string().trim().optional().default('')
+  alt: z.string().trim().optional().default(''),
 });
 
 export const cmsSchemas = {
@@ -144,14 +142,14 @@ export const cmsSchemas = {
     primaryButtonLabel: z.string().trim().min(1),
     primaryButtonLink: z.string().trim().min(1, 'Primary button link is required.').refine(isSafeInternalLink, 'Link must be a valid http(s) URL or a safe internal path starting with /.'),
     championshipsButtonLabel: z.string().trim().optional().default('Championships'),
-    registrationButtonLabel: z.string().trim().optional().default('Register / Enquire')
+    registrationButtonLabel: z.string().trim().optional().default('Register / Enquire'),
   }),
   homerules: z.object({
     latestNewsCardsShown: z.coerce.number().int().min(1).max(12),
     faqsShownInAccordion: z.coerce.number().int().min(1).max(20),
     awardsNamedInSummary: z.coerce.number().int().min(1).max(20),
     featuredRecordId: z.string().trim().optional().default(''),
-    galleryAndMemberOrder: z.coerce.number().int().min(1).max(100)
+    galleryAndMemberOrder: z.coerce.number().int().min(1).max(100),
   }),
   ticker: z.object({
     stripLabel: z.string().trim().min(1).default('LATEST UPDATES'),
@@ -163,7 +161,7 @@ export const cmsSchemas = {
     endDate: z.string().nullable().optional(),
     priority: z.enum(['Normal', 'Important', 'Urgent']).optional().default('Normal'),
     isVisible: z.boolean().optional().default(true),
-    displayOrder: z.coerce.number().int().optional().default(1)
+    displayOrder: z.coerce.number().int().optional().default(1),
   }),
   about: z.object({
     sectionHeading: z.string().trim().min(1),
@@ -173,7 +171,7 @@ export const cmsSchemas = {
     objective01: z.string().trim().min(1),
     objective02: z.string().trim().min(1),
     objective03: z.string().trim().min(1),
-    showcasePhotographs: z.array(photoItemSchema).optional().default([])
+    showcasePhotographs: z.array(photoItemSchema).optional().default([]),
   }),
   members: z.object({
     fullName: z.string().trim().min(2),
@@ -184,7 +182,7 @@ export const cmsSchemas = {
     profilePhoto: safeUrl().optional().default(''),
     profilePhotoAlt: z.string().trim().optional().default(''),
     displayOrder: z.coerce.number().int().optional().default(1),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   coaches: z.object({
     coachName: z.string().trim().min(2),
@@ -196,11 +194,16 @@ export const cmsSchemas = {
     coachPhotoAlt: z.string().trim().optional().default(''),
     certificationDetails: z.string().trim().optional().default(''),
     displayOrder: z.coerce.number().int().optional().default(1),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   athletes: z.object({
     fullName: z.string().trim().min(2),
-    dateOfBirth: z.string().trim().regex(/^$|^\d{4}-\d{2}-\d{2}$/, 'Date of birth must be YYYY-MM-DD or blank.').optional().default(''),
+    dateOfBirth: z
+      .string()
+      .trim()
+      .regex(/^$|^\d{4}-\d{2}-\d{2}$/, 'Date of birth must be YYYY-MM-DD or blank.')
+      .optional()
+      .default(''),
     affiliatedDojoId: z.string().nullable().optional(),
     centreName: z.string().trim().min(2),
     primaryDiscipline: z.string().trim().min(2),
@@ -210,7 +213,7 @@ export const cmsSchemas = {
     medicalNotes: z.string().trim().optional().default(''),
     identityDocumentNote: z.string().trim().optional().default(''),
     guardianContact: z.string().trim().optional().default(''),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   dojos: z.object({
     centreTag: z.string().trim().min(2),
@@ -230,7 +233,7 @@ export const cmsSchemas = {
     disciplinesOffered: z.enum(['Taolu', 'Sanda', 'Both']).optional().default('Both'),
     facilities: z.string().trim().optional().default(''),
     publicationStatus: z.enum(['Draft', 'Published', 'Hidden']).optional().default('Published'),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   sessions: z.object({
     title: z.string().trim().min(2),
@@ -246,12 +249,12 @@ export const cmsSchemas = {
     description: z.string().trim().min(3),
     sessionPhoto: safeUrl().optional().default(''),
     sessionPhotoAlt: z.string().trim().optional().default(''),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   traininghub: z.object({
     panelHeading: z.string().trim().min(2),
     weeklySchedule: z.string().trim().min(2),
-    monthlyScheduleAndCoaches: z.string().trim().optional().default('')
+    monthlyScheduleAndCoaches: z.string().trim().optional().default(''),
   }),
   achievements: z.object({
     athleteId: z.string().trim().min(1, 'Linked athlete is required.'),
@@ -262,7 +265,7 @@ export const cmsSchemas = {
     additionalPhotos: z.array(safeUrl()).optional().default([]),
     certificateProofImage: safeUrl().optional().default(''),
     relatedMediaLink: safeUrl().optional().default(''),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   medals: z.object({
     athleteId: z.string().trim().min(1),
@@ -271,7 +274,7 @@ export const cmsSchemas = {
     event: z.string().trim().min(2),
     achievementDate: z.string().nullable().optional(),
     medal: z.enum(['Gold', 'Silver', 'Bronze']),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   championships: z.object({
     name: z.string().trim().min(2),
@@ -283,7 +286,7 @@ export const cmsSchemas = {
     eventHighlights: z.string().trim().min(2),
     championshipPhoto: safeUrl().optional().default(''),
     championshipPhotoAlt: z.string().trim().optional().default(''),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   awards: z.object({
     awardTitle: z.string().trim().min(2),
@@ -294,7 +297,7 @@ export const cmsSchemas = {
     awardDescription: z.string().trim().min(3),
     awardPhoto: safeUrl().optional().default(''),
     awardPhotoAlt: z.string().trim().optional().default(''),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   medalstats: z.object({
     statisticsHeading: z.string().trim().min(2),
@@ -302,7 +305,7 @@ export const cmsSchemas = {
     medalFilterLabels: z.string().trim().min(2),
     searchPlaceholder: z.string().trim().optional().default('Search athlete name...'),
     showChampionshipAndYearFilters: z.boolean().default(true),
-    showMedalTotalsAndBreakdowns: z.boolean().default(true)
+    showMedalTotalsAndBreakdowns: z.boolean().default(true),
   }),
   certificates: z.object({
     certificateCode: z.string().trim().optional().default(''),
@@ -314,7 +317,7 @@ export const cmsSchemas = {
     borderStyle: z.enum(['Gold', 'Silver', 'Bronze', 'Champagne', 'Copper', 'Burnished copper']),
     certificateScanFile: safeUrl().optional().default(''),
     isDemo: z.boolean().optional().default(true),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   affiliations: z.object({
     organisationName: z.string().trim().min(2),
@@ -325,7 +328,7 @@ export const cmsSchemas = {
     description: z.string().trim().min(3),
     supportingDocument: safeUrl().optional().default(''),
     isDemo: z.boolean().optional().default(true),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   sportsbodies: z.object({
     bodyName: z.string().trim().min(2),
@@ -333,10 +336,10 @@ export const cmsSchemas = {
     governanceRole: z.string().trim().min(3),
     governanceNote: z.string().trim().min(3),
     officialWebsiteUrl: safeUrl().optional().default(''),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   partners: z.object({
-    partnersAndSupportersList: z.string().trim().min(3)
+    partnersAndSupportersList: z.string().trim().min(3),
   }),
   sponsors: z.object({
     name: z.string().trim().min(2),
@@ -345,7 +348,7 @@ export const cmsSchemas = {
     description: z.string().trim().min(3),
     logo: safeUrl().optional().default(''),
     websiteLink: safeUrl().optional().default(''),
-    showOnSite: z.boolean().default(false)
+    showOnSite: z.boolean().default(false),
   }),
   news: z.object({
     category: z.enum(['Training', 'Association', 'Achievements', 'Championships']),
@@ -360,7 +363,7 @@ export const cmsSchemas = {
     additionalPhotos: z.array(safeUrl()).optional().default([]),
     authorSourceLabel: z.string().trim().optional().default('JDWA Editorial Team'),
     publicationStatus: z.enum(['Draft', 'Published', 'Archived']).optional().default('Published'),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   photos: z.object({
     albumCategory: z.enum(['Championships', 'Training', 'Awards']),
@@ -370,7 +373,7 @@ export const cmsSchemas = {
     photograph: safeUrl().optional().default(''),
     altText: z.string().trim().min(2),
     displayOrder: z.coerce.number().int().optional().default(1),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   videos: z.object({
     title: z.string().trim().min(2),
@@ -379,7 +382,7 @@ export const cmsSchemas = {
     description: z.string().trim().min(3),
     thumbnail: safeUrl().optional().default(''),
     videoUrl: safeUrl().optional().default(''),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   albums: z.object({
     section: z.enum(['Achievements', 'Recognition', 'FAQs']),
@@ -388,7 +391,7 @@ export const cmsSchemas = {
     description: z.string().trim().optional().default(''),
     altText: z.string().trim().min(2),
     displayOrder: z.coerce.number().int().optional().default(1),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   contact: z.object({
     sectionHeading: z.string().trim().min(2),
@@ -396,13 +399,13 @@ export const cmsSchemas = {
     officeDetails: z.string().trim().min(3),
     socialProfiles: z.string().trim().min(2),
     locationCardDetails: z.string().trim().min(3),
-    officeHours: z.string().trim().optional().default('')
+    officeHours: z.string().trim().optional().default(''),
   }),
   map: z.object({
     mapSectionHeading: z.string().trim().optional().default('Find us here.'),
     mapLocation: z.string().trim().min(3),
     mapButtonLabel: z.string().trim().optional().default('Open map'),
-    showMap: z.boolean().default(true)
+    showMap: z.boolean().default(true),
   }),
   enquiryform: z.object({
     formHeading: z.string().trim().min(2),
@@ -414,7 +417,7 @@ export const cmsSchemas = {
     consentNote: z.string().trim().min(3),
     submitButtonLabel: z.string().trim().min(2),
     successMessage: z.string().trim().min(2),
-    recipientEmail: z.string().trim().email()
+    recipientEmail: z.string().trim().email(),
   }),
   faqs: z.object({
     category: z.enum(['Introduction & History', 'Styles & Techniques', 'Training, Safety & Equipment', 'Competitions & Rules', 'Achievements']),
@@ -423,7 +426,7 @@ export const cmsSchemas = {
     displayOrder: z.coerce.number().int().optional().default(1),
     publicationStatus: z.enum(['Draft', 'Published', 'Hidden']).optional().default('Published'),
     featuredQuestion: z.boolean().optional().default(false),
-    isVisible: z.boolean().optional().default(true)
+    isVisible: z.boolean().optional().default(true),
   }),
   quiz: z.object({
     difficulty: z.enum(['Beginner', 'Intermediate', 'Advanced']),
@@ -434,6 +437,6 @@ export const cmsSchemas = {
     optionD: z.string().trim().min(1),
     correctAnswer: z.enum(['A', 'B', 'C', 'D']),
     explanation: z.string().trim().min(5),
-    isVisible: z.boolean().optional().default(true)
-  })
+    isVisible: z.boolean().optional().default(true),
+  }),
 };

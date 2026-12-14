@@ -2,17 +2,7 @@ import { Router } from 'express';
 import { env } from '../../config/env.js';
 import Association from '../../models/Association.js';
 import PlatformSettings from '../../models/PlatformSettings.js';
-import {
-  AboutConfig,
-  ContactInfo,
-  EnquiryFormConfig,
-  HeroConfig,
-  HomePreviewRules,
-  MapConfig,
-  MedalStatsConfig,
-  PartnersSummary,
-  TrainingHubConfig
-} from '../../models/ContentSingletons.js';
+import { AboutConfig, ContactInfo, EnquiryFormConfig, HeroConfig, HomePreviewRules, MapConfig, MedalStatsConfig, PartnersSummary, TrainingHubConfig } from '../../models/ContentSingletons.js';
 import {
   AchievementProfile,
   Affiliation,
@@ -35,17 +25,12 @@ import {
   SponsorPartner,
   SportsBody,
   TickerItem,
-  TrainingSession
+  TrainingSession,
 } from '../../models/ContentCollections.js';
 import { recordAudit } from '../../services/audit.service.js';
 import { sendEmail } from '../../services/email.service.js';
 import { associationHasDemoContent } from '../../shared/accessGuards.js';
-import {
-  calcAgeAsOfJan1,
-  classifyAgeCategory,
-  computeAthletePublicSummary,
-  DEFAULT_AGE_RULES
-} from '../../shared/ageCategory.js';
+import { calcAgeAsOfJan1, classifyAgeCategory, computeAthletePublicSummary, DEFAULT_AGE_RULES } from '../../shared/ageCategory.js';
 import { AppError, asyncHandler } from '../../shared/errors.js';
 import { publicEnquiryRateLimiter } from '../../shared/rateLimit.js';
 import { enquirySubmissionSchema } from '../../shared/validators.js';
@@ -79,20 +64,36 @@ function computeStatsFromRecords(championships, medalRecords) {
     gold,
     silver,
     bronze,
-    totalMedals: gold + silver + bronze
+    totalMedals: gold + silver + bronze,
   };
 }
 
 const DEMO_CHECK_MODELS = [
-  TickerItem, Member, Coach, Athlete, Dojo, TrainingSession, AchievementProfile, Championship,
-  MedalRecord, Award, Certificate, Affiliation, SportsBody, SponsorPartner, NewsArticle,
-  GalleryPhoto, GalleryVideo, PhotoAlbum, Faq, QuizQuestion, FixedEvent
+  TickerItem,
+  Member,
+  Coach,
+  Athlete,
+  Dojo,
+  TrainingSession,
+  AchievementProfile,
+  Championship,
+  MedalRecord,
+  Award,
+  Certificate,
+  Affiliation,
+  SportsBody,
+  SponsorPartner,
+  NewsArticle,
+  GalleryPhoto,
+  GalleryVideo,
+  PhotoAlbum,
+  Faq,
+  QuizQuestion,
+  FixedEvent,
 ];
 
 async function loadFixedEvents(associationId) {
-  const events = await FixedEvent.find({ associationId, isVisible: true })
-    .sort({ displayOrder: 1, date: 1 })
-    .lean();
+  const events = await FixedEvent.find({ associationId, isVisible: true }).sort({ displayOrder: 1, date: 1 }).lean();
   return events.map((event) => ({ ...event, id: event.eventKey || String(event._id) }));
 }
 
@@ -102,22 +103,7 @@ router.get(
     const { assoc, settings, ageRules } = await resolvePublicContext(req);
     const associationId = assoc._id;
 
-    const [
-      hero,
-      homeRules,
-      ticker,
-      about,
-      news,
-      dojos,
-      championships,
-      medals,
-      awards,
-      faqs,
-      sponsors,
-      contact,
-      mapConfig,
-      enquiryConfig
-    ] = await Promise.all([
+    const [hero, homeRules, ticker, about, news, dojos, championships, medals, awards, faqs, sponsors, contact, mapConfig, enquiryConfig] = await Promise.all([
       HeroConfig.findOne({ associationId }).lean(),
       HomePreviewRules.findOne({ associationId }).lean(),
       TickerItem.find({
@@ -125,50 +111,41 @@ router.get(
         isVisible: true,
         $and: [
           { $or: [{ startDate: null }, { startDate: { $exists: false } }, { startDate: { $lte: new Date() } }] },
-          { $or: [{ endDate: null }, { endDate: { $exists: false } }, { endDate: { $gte: new Date() } }] }
-        ]
+          { $or: [{ endDate: null }, { endDate: { $exists: false } }, { endDate: { $gte: new Date() } }] },
+        ],
       })
         .sort({ displayOrder: 1 })
         .lean(),
       AboutConfig.findOne({ associationId }).lean(),
-      NewsArticle.find({ associationId, isVisible: true, publicationStatus: 'Published' })
-        .sort({ publicationDate: -1 })
-        .lean(),
-      Dojo.find({ associationId, isVisible: true, publicationStatus: 'Published' })
-        .sort({ centreTag: 1 })
-        .lean(),
+      NewsArticle.find({ associationId, isVisible: true, publicationStatus: 'Published' }).sort({ publicationDate: -1 }).lean(),
+      Dojo.find({ associationId, isVisible: true, publicationStatus: 'Published' }).sort({ centreTag: 1 }).lean(),
       Championship.find({ associationId, isVisible: true }).lean(),
       MedalRecord.find({ associationId, isVisible: true }).lean(),
       Award.find({ associationId, isVisible: true }).sort({ yearReceived: -1 }).lean(),
-      Faq.find({ associationId, isVisible: true, publicationStatus: 'Published' })
-        .sort({ displayOrder: 1 })
-        .lean(),
+      Faq.find({ associationId, isVisible: true, publicationStatus: 'Published' }).sort({ displayOrder: 1 }).lean(),
       SponsorPartner.find({ associationId, showOnSite: true }).lean(),
       ContactInfo.findOne({ associationId }).lean(),
       MapConfig.findOne({ associationId }).lean(),
-      EnquiryFormConfig.findOne({ associationId }).lean()
+      EnquiryFormConfig.findOne({ associationId }).lean(),
     ]);
 
     const athletesCount = await Athlete.countDocuments({ associationId, isVisible: true });
     const stats = computeStatsFromRecords(championships, medals);
-    const [fixedEvents, hasDemoContent] = await Promise.all([
-      loadFixedEvents(associationId),
-      associationHasDemoContent(DEMO_CHECK_MODELS, associationId)
-    ]);
+    const [fixedEvents, hasDemoContent] = await Promise.all([loadFixedEvents(associationId), associationHasDemoContent(DEMO_CHECK_MODELS, associationId)]);
 
     res.json({
       association: {
         name: assoc.name,
         shortCode: assoc.shortCode,
         district: assoc.district,
-        state: assoc.state
+        state: assoc.state,
       },
       settings: {
         defaultTheme: settings?.defaultTheme || 'dark',
         showEventsCalendarPublic: settings?.showEventsCalendarPublic ?? true,
         siteBrandName: settings?.siteBrandName || assoc.shortCode,
         siteFullName: settings?.siteFullName || assoc.name,
-        ageCategoryRules: ageRules
+        ageCategoryRules: ageRules,
       },
       hero,
       homeRules,
@@ -192,13 +169,13 @@ router.get(
             messageEnabled: enquiryConfig.messageEnabled,
             consentNote: enquiryConfig.consentNote,
             submitButtonLabel: enquiryConfig.submitButtonLabel,
-            successMessage: enquiryConfig.successMessage
+            successMessage: enquiryConfig.successMessage,
           }
         : null,
       hasDemoContent,
-      fixedEvents
+      fixedEvents,
     });
-  })
+  }),
 );
 
 router.get(
@@ -212,10 +189,7 @@ router.get(
       Member.find({ associationId, isVisible: true }).sort({ displayOrder: 1 }).lean(),
       Coach.find({ associationId, isVisible: true }).sort({ displayOrder: 1 }).lean(),
       // Strictly project only non-sensitive fields; compute category & enforce minor photo consent.
-      Athlete.find({ associationId, isVisible: true })
-        .select('fullName dateOfBirth centreName primaryDiscipline athletePhoto athletePhotoAlt publishConsent isDemo')
-        .sort({ fullName: 1 })
-        .lean()
+      Athlete.find({ associationId, isVisible: true }).select('fullName dateOfBirth centreName primaryDiscipline athletePhoto athletePhotoAlt publishConsent isDemo').sort({ fullName: 1 }).lean(),
     ]);
 
     const safeAthletes = athletes.map((a) => computeAthletePublicSummary(a, ageRules));
@@ -225,9 +199,9 @@ router.get(
       members,
       coaches,
       athletes: safeAthletes,
-      ageReferenceYear: ageRules.refYear
+      ageReferenceYear: ageRules.refYear,
     });
-  })
+  }),
 );
 
 router.get(
@@ -240,7 +214,7 @@ router.get(
       Dojo.find({ associationId, isVisible: true, publicationStatus: 'Published' }).sort({ centreTag: 1 }).lean(),
       TrainingSession.find({ associationId, isVisible: true }).sort({ sessionDate: 1 }).lean(),
       TrainingHubConfig.findOne({ associationId }).lean(),
-      Athlete.countDocuments({ associationId, isVisible: true })
+      Athlete.countDocuments({ associationId, isVisible: true }),
     ]);
 
     res.json({
@@ -251,10 +225,10 @@ router.get(
         centresCount: dojos.length,
         registeredTraineesCount: athletesCount,
         upcomingSessionsCount: sessions.filter((s) => s.status === 'Upcoming').length,
-        completedSessionsCount: sessions.filter((s) => s.status === 'Completed').length
-      }
+        completedSessionsCount: sessions.filter((s) => s.status === 'Completed').length,
+      },
     });
-  })
+  }),
 );
 
 router.get(
@@ -263,26 +237,9 @@ router.get(
     const { assoc, ageRules } = await resolvePublicContext(req);
     const associationId = assoc._id;
 
-    const [
-      profiles,
-      medals,
-      championships,
-      awards,
-      medalStatsConfig,
-      certificates,
-      affiliations,
-      sportsBodies,
-      partnersSummary,
-      albums
-    ] = await Promise.all([
-      AchievementProfile.find({ associationId, isVisible: true })
-        .populate('athleteId', 'fullName dateOfBirth centreName primaryDiscipline athletePhoto athletePhotoAlt publishConsent isDemo')
-        .lean(),
-      MedalRecord.find({ associationId, isVisible: true })
-        .populate('athleteId', 'fullName')
-        .populate('championshipId', 'name')
-        .sort({ year: -1 })
-        .lean(),
+    const [profiles, medals, championships, awards, medalStatsConfig, certificates, affiliations, sportsBodies, partnersSummary, albums] = await Promise.all([
+      AchievementProfile.find({ associationId, isVisible: true }).populate('athleteId', 'fullName dateOfBirth centreName primaryDiscipline athletePhoto athletePhotoAlt publishConsent isDemo').lean(),
+      MedalRecord.find({ associationId, isVisible: true }).populate('athleteId', 'fullName').populate('championshipId', 'name').sort({ year: -1 }).lean(),
       Championship.find({ associationId, isVisible: true }).lean(),
       Award.find({ associationId, isVisible: true }).sort({ yearReceived: -1 }).lean(),
       MedalStatsConfig.findOne({ associationId }).lean(),
@@ -292,7 +249,7 @@ router.get(
       PartnersSummary.findOne({ associationId }).lean(),
       PhotoAlbum.find({ associationId, isVisible: true, section: { $in: ['Achievements', 'Recognition'] } })
         .sort({ displayOrder: 1 })
-        .lean()
+        .lean(),
     ]);
 
     const medalsByAthlete = new Map();
@@ -313,7 +270,7 @@ router.get(
           year: m.year,
           event: m.event,
           achievementDate: m.achievementDate,
-          medal: m.medal
+          medal: m.medal,
         });
       }
       if (champId) {
@@ -335,7 +292,7 @@ router.get(
             else if (h.medal === 'Bronze') acc.bronze += 1;
             return acc;
           },
-          { gold: 0, silver: 0, bronze: 0 }
+          { gold: 0, silver: 0, bronze: 0 },
         );
         return {
           id: String(p._id),
@@ -351,17 +308,17 @@ router.get(
           activeAchievementYears: p.activeAchievementYears,
           achievementStory: p.achievementStory,
           awardsReceived: p.awardsReceived || [],
-          additionalPhotos: safeAth.publishConsent ? (p.additionalPhotos || []) : [],
+          additionalPhotos: safeAth.publishConsent ? p.additionalPhotos || [] : [],
           certificateProofImage: p.certificateProofImage,
           relatedMediaLink: p.relatedMediaLink,
           medalCounts: { ...counts, total: counts.gold + counts.silver + counts.bronze },
-          championshipHistory: history
+          championshipHistory: history,
         };
       });
 
     const enrichedChampionships = championships.map((c) => ({
       ...c,
-      participatingResults: resultsByChampionship.get(String(c._id)) || []
+      participatingResults: resultsByChampionship.get(String(c._id)) || [],
     }));
 
     const stats = computeStatsFromRecords(championships, medals);
@@ -376,9 +333,9 @@ router.get(
       affiliations,
       sportsBodies,
       partnersSummary,
-      albums
+      albums,
     });
-  })
+  }),
 );
 
 router.get(
@@ -389,7 +346,7 @@ router.get(
     const articles = await NewsArticle.find({
       associationId,
       isVisible: true,
-      publicationStatus: 'Published'
+      publicationStatus: 'Published',
     })
       .sort({ publicationDate: -1 })
       .lean();
@@ -398,9 +355,9 @@ router.get(
     res.json({
       articles,
       showEventsCalendarPublic: settings?.showEventsCalendarPublic ?? true,
-      fixedEvents
+      fixedEvents,
     });
-  })
+  }),
 );
 
 router.get(
@@ -411,11 +368,11 @@ router.get(
       _id: req.params.id,
       associationId: assoc._id,
       isVisible: true,
-      publicationStatus: 'Published'
+      publicationStatus: 'Published',
     }).lean();
     if (!article) throw new AppError(404, 'Article not found.');
     res.json({ article });
-  })
+  }),
 );
 
 router.get(
@@ -426,10 +383,10 @@ router.get(
     const [photos, videos, albums] = await Promise.all([
       GalleryPhoto.find({ associationId, isVisible: true }).sort({ displayOrder: 1 }).lean(),
       GalleryVideo.find({ associationId, isVisible: true }).lean(),
-      PhotoAlbum.find({ associationId, isVisible: true }).sort({ section: 1, displayOrder: 1 }).lean()
+      PhotoAlbum.find({ associationId, isVisible: true }).sort({ section: 1, displayOrder: 1 }).lean(),
     ]);
     res.json({ photos, videos, albums });
-  })
+  }),
 );
 
 router.get(
@@ -438,24 +395,20 @@ router.get(
     const { assoc } = await resolvePublicContext(req);
     const associationId = assoc._id;
     const [faqs, albums] = await Promise.all([
-      Faq.find({ associationId, isVisible: true, publicationStatus: 'Published' })
-        .sort({ displayOrder: 1 })
-        .lean(),
-      PhotoAlbum.find({ associationId, isVisible: true, section: 'FAQs' }).sort({ displayOrder: 1 }).lean()
+      Faq.find({ associationId, isVisible: true, publicationStatus: 'Published' }).sort({ displayOrder: 1 }).lean(),
+      PhotoAlbum.find({ associationId, isVisible: true, section: 'FAQs' }).sort({ displayOrder: 1 }).lean(),
     ]);
     res.json({ faqs, albums });
-  })
+  }),
 );
 
 router.get(
   '/quiz',
   asyncHandler(async (req, res) => {
     const { assoc } = await resolvePublicContext(req);
-    const questions = await QuizQuestion.find({ associationId: assoc._id, isVisible: true })
-      .sort({ difficulty: 1, createdAt: 1 })
-      .lean();
+    const questions = await QuizQuestion.find({ associationId: assoc._id, isVisible: true }).sort({ difficulty: 1, createdAt: 1 }).lean();
     res.json({ questions });
-  })
+  }),
 );
 
 router.get(
@@ -466,7 +419,7 @@ router.get(
     const [contact, mapConfig, enquiryConfig] = await Promise.all([
       ContactInfo.findOne({ associationId }).lean(),
       MapConfig.findOne({ associationId }).lean(),
-      EnquiryFormConfig.findOne({ associationId }).lean()
+      EnquiryFormConfig.findOne({ associationId }).lean(),
     ]);
     res.json({
       contact,
@@ -481,11 +434,11 @@ router.get(
             messageEnabled: enquiryConfig.messageEnabled,
             consentNote: enquiryConfig.consentNote,
             submitButtonLabel: enquiryConfig.submitButtonLabel,
-            successMessage: enquiryConfig.successMessage
+            successMessage: enquiryConfig.successMessage,
           }
-        : null
+        : null,
     });
-  })
+  }),
 );
 
 router.post(
@@ -521,7 +474,7 @@ router.post(
 
     const submission = await EnquirySubmission.create({
       associationId: assoc._id,
-      ...parsed.data
+      ...parsed.data,
     });
 
     const recipient = formConfig?.recipientEmail?.trim();
@@ -530,7 +483,7 @@ router.post(
         await sendEmail({
           to: recipient,
           subject: `[${assoc.shortCode}] New Website Enquiry: ${parsed.data.enquiryType}`,
-          text: `From: ${parsed.data.fullName} (${parsed.data.email}, ${parsed.data.phone || 'N/A'})\nType: ${parsed.data.enquiryType}\n\n${parsed.data.message}`
+          text: `From: ${parsed.data.fullName} (${parsed.data.email}, ${parsed.data.phone || 'N/A'})\nType: ${parsed.data.enquiryType}\n\n${parsed.data.message}`,
         });
       } catch (mailErr) {
         console.error('Enquiry notification email error:', mailErr.message);
@@ -547,15 +500,15 @@ router.post(
       resourceId: String(submission._id),
       req,
       result: 'success',
-      after: { enquiryType: parsed.data.enquiryType }
+      after: { enquiryType: parsed.data.enquiryType },
     });
 
     res.status(201).json({
       ok: true,
       id: String(submission._id),
-      message: formConfig?.successMessage || 'Thank you — your enquiry has been recorded.'
+      message: formConfig?.successMessage || 'Thank you — your enquiry has been recorded.',
     });
-  })
+  }),
 );
 
 export default router;

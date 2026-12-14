@@ -8,10 +8,7 @@ import { DemoLabel } from '../../shared/DemoLabel.jsx';
 import { safeUrl } from '../../shared/safeUrl.js';
 import { useAsyncData } from '../../shared/useAsyncData.js';
 
-const MONTH_NAMES = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December'
-];
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export function NewsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -31,11 +28,7 @@ export function NewsPage() {
     const q = search.trim().toLowerCase();
     return (data?.articles || []).filter((a) => {
       const catOk = category === 'All' || a.category === category;
-      const qOk =
-        !q ||
-        a.title.toLowerCase().includes(q) ||
-        a.shortSummary.toLowerCase().includes(q) ||
-        a.category.toLowerCase().includes(q);
+      const qOk = !q || a.title.toLowerCase().includes(q) || a.shortSummary.toLowerCase().includes(q) || a.category.toLowerCase().includes(q);
       return catOk && qOk;
     });
   }, [data, category, search]);
@@ -45,15 +38,7 @@ export function NewsPage() {
   }, [data, eventFilter]);
 
   if (loading || error) {
-    return (
-      <LoadState
-        loading={loading}
-        error={error}
-        retry={retry}
-        loadingMessage="Loading news and events…"
-        errorMessage="Unable to load news and events. Please try again."
-      />
-    );
+    return <LoadState loading={loading} error={error} retry={retry} loadingMessage="Loading news and events…" errorMessage="Unable to load news and events. Please try again." />;
   }
 
   const firstWeekday = new Date(calYear, calMonth, 1).getDay();
@@ -70,9 +55,7 @@ export function NewsPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">FROM THE COMMUNITY</span>
-              <h1 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">
-                The latest from the mat.
-              </h1>
+              <h1 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">The latest from the mat.</h1>
             </div>
             <input
               type="search"
@@ -90,9 +73,7 @@ export function NewsPage() {
                 type="button"
                 onClick={() => setCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border ${
-                  category === cat
-                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]'
-                    : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
+                  category === cat ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]' : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
                 }`}
               >
                 {cat}
@@ -119,10 +100,7 @@ export function NewsPage() {
                     {art.isDemo && <DemoLabel />}
                     <h2 className="text-lg font-bold text-[var(--text-primary)]">{art.title}</h2>
                     <p className="text-sm text-[var(--text-muted)] flex-1">{art.shortSummary}</p>
-                    <Link
-                      to={`/news/${art._id}`}
-                      className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent)] hover:underline pt-2"
-                    >
+                    <Link to={`/news/${art._id}`} className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent)] hover:underline pt-2">
                       <span>Read full article</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </Link>
@@ -140,9 +118,7 @@ export function NewsPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
-                  COMPETITION CALENDAR • FIXED SCHEDULE
-                </span>
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">COMPETITION CALENDAR • FIXED SCHEDULE</span>
                 <h2 className="font-display text-3xl text-[var(--text-primary)] mt-1">Train for what&apos;s next.</h2>
               </div>
 
@@ -178,16 +154,14 @@ export function NewsPage() {
               {[
                 { key: 'all', label: 'All Events' },
                 { key: 'upcoming', label: 'Upcoming Events' },
-                { key: 'completed', label: 'Completed Events' }
+                { key: 'completed', label: 'Completed Events' },
               ].map((f) => (
                 <button
                   key={f.key}
                   type="button"
                   onClick={() => setEventFilter(f.key)}
                   className={`px-3 py-1 rounded text-xs font-semibold border ${
-                    eventFilter === f.key
-                      ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]'
-                      : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
+                    eventFilter === f.key ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]' : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
                   }`}
                 >
                   {f.label}
@@ -204,7 +178,9 @@ export function NewsPage() {
                     </span>
                     {ev.isDemo && <DemoLabel />}
                     <h3 className="text-base font-bold text-[var(--text-primary)]">{ev.title}</h3>
-                    <p className="text-xs font-semibold text-[var(--accent)]">{ev.displayDate} • {ev.time}</p>
+                    <p className="text-xs font-semibold text-[var(--accent)]">
+                      {ev.displayDate} • {ev.time}
+                    </p>
                     <p className="text-xs text-[var(--text-muted)]">{ev.venue}</p>
                     <p className="text-sm text-[var(--text-muted)] flex-1">{ev.desc}</p>
                   </article>
@@ -252,7 +228,13 @@ export function NewsPage() {
                   </div>
 
                   <div className="grid grid-cols-7 gap-1.5 text-center text-xs font-bold uppercase text-[var(--text-muted)]">
-                    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                    <span>Sun</span>
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
                   </div>
                   <div className="grid grid-cols-7 gap-1.5">
                     {Array.from({ length: firstWeekday }).map((_, i) => (
@@ -269,9 +251,7 @@ export function NewsPage() {
                           type="button"
                           onClick={() => setSelectedDate(iso)}
                           className={`h-11 rounded flex flex-col items-center justify-center text-xs border transition-colors ${
-                            isSel
-                              ? 'border-2 border-[var(--accent)] bg-[var(--badge-bg)] font-bold text-[var(--accent)]'
-                              : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
+                            isSel ? 'border-2 border-[var(--accent)] bg-[var(--badge-bg)] font-bold text-[var(--accent)]' : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
                           }`}
                         >
                           <span>{d}</span>
@@ -292,7 +272,9 @@ export function NewsPage() {
                   ) : (
                     selectedDayEvents.map((ev) => (
                       <div key={ev.id} className="p-3.5 rounded-lg bg-[var(--bg-band)] flex flex-col gap-1">
-                        <span className="text-xs font-bold uppercase text-[var(--accent)]">{ev.status} • {ev.time}</span>
+                        <span className="text-xs font-bold uppercase text-[var(--accent)]">
+                          {ev.status} • {ev.time}
+                        </span>
                         {ev.isDemo && <DemoLabel />}
                         <h4 className="text-sm font-bold text-[var(--text-primary)]">{ev.title}</h4>
                         <p className="text-xs text-[var(--text-muted)]">{ev.venue}</p>

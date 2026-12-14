@@ -25,7 +25,7 @@ describe('client safeUrl()', () => {
     ['//evil.example.com/x.png', ''],
     ['not a url', ''],
     ['images/relative.png', ''],
-    ['https://exa mple.com', '']
+    ['https://exa mple.com', ''],
   ])('safeUrl(%j) === %j', (value, expected) => {
     expect(safeUrl(value)).toBe(expected);
   });
@@ -46,13 +46,13 @@ describe('client safeUrl at render sinks', () => {
                 description: 'Sponsor',
                 logo: 'data:image/svg+xml,<svg onload=alert(1)>',
                 websiteLink: 'javascript:alert(1)',
-                showOnSite: true
-              }
+                showOnSite: true,
+              },
             ]}
             association={{ name: 'JDWA', district: 'Jharsuguda', state: 'Odisha' }}
           />
         </MemoryRouter>
-      </ThemeProvider>
+      </ThemeProvider>,
     );
     fireEvent.click(screen.getByRole('button', { name: /Our Sponsors/ }));
     const link = screen.queryByText('javascript:alert(1)');
@@ -74,13 +74,13 @@ describe('client safeUrl at render sinks', () => {
                 description: 'Sponsor',
                 logo: '/images/logo-jdwa.svg',
                 websiteLink: 'https://example.com/sponsor',
-                showOnSite: true
-              }
+                showOnSite: true,
+              },
             ]}
             association={{ name: 'JDWA', district: 'Jharsuguda', state: 'Odisha' }}
           />
         </MemoryRouter>
-      </ThemeProvider>
+      </ThemeProvider>,
     );
     fireEvent.click(screen.getByRole('button', { name: /Our Sponsors/ }));
     const link = screen.getByText('https://example.com/sponsor');
@@ -90,14 +90,7 @@ describe('client safeUrl at render sinks', () => {
   });
 
   it('Lightbox replaces unsafe image sources with the local fallback', () => {
-    render(
-      <Lightbox
-        item={{ src: 'javascript:alert(1)', title: 'Unsafe photo', description: '' }}
-        items={[]}
-        onSelect={() => {}}
-        onClose={() => {}}
-      />
-    );
+    render(<Lightbox item={{ src: 'javascript:alert(1)', title: 'Unsafe photo', description: '' }} items={[]} onSelect={() => {}} onClose={() => {}} />);
     const img = screen.getByAltText('Unsafe photo');
     expect(img.getAttribute('src')).toContain('/images/podium.svg');
   });

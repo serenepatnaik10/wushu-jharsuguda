@@ -51,8 +51,7 @@ export function SingletonEditor() {
     try {
       const payload = {};
       for (const f of schema.fields) {
-        payload[f.name] =
-          (f.type === 'lines' || f.type === 'photoItems') && !Array.isArray(form[f.name]) ? [] : form[f.name];
+        payload[f.name] = (f.type === 'lines' || f.type === 'photoItems') && !Array.isArray(form[f.name]) ? [] : form[f.name];
       }
       const res = await updateSingleton(resource, payload);
       setForm(res.item || form);
@@ -72,22 +71,12 @@ export function SingletonEditor() {
           <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">CONTENT SECTION (ONE)</span>
           <h1 className="font-display text-3xl text-[var(--text-primary)]">{schema.label}</h1>
         </div>
-        {!canEdit && (
-          <span className="px-3 py-1 rounded bg-[var(--badge-bg)] text-xs font-semibold text-[var(--accent)]">
-            Read-only ({resource}.edit not assigned)
-          </span>
-        )}
+        {!canEdit && <span className="px-3 py-1 rounded bg-[var(--badge-bg)] text-xs font-semibold text-[var(--accent)]">Read-only ({resource}.edit not assigned)</span>}
       </div>
 
       <form onSubmit={handleSave} className="jdwa-surface rounded-xl p-6 flex flex-col gap-4">
         {schema.fields.map((field) => (
-          <FieldInput
-            key={field.name}
-            field={field}
-            value={form[field.name]}
-            disabled={!canEdit}
-            onChange={(val) => setForm((prev) => ({ ...prev, [field.name]: val }))}
-          />
+          <FieldInput key={field.name} field={field} value={form[field.name]} disabled={!canEdit} onChange={(val) => setForm((prev) => ({ ...prev, [field.name]: val }))} />
         ))}
 
         {status.text && (
@@ -97,11 +86,7 @@ export function SingletonEditor() {
         )}
 
         {canEdit && (
-          <button
-            type="submit"
-            disabled={saving}
-            className="jdwa-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm w-fit disabled:opacity-50"
-          >
+          <button type="submit" disabled={saving} className="jdwa-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg text-sm w-fit disabled:opacity-50">
             <Save className="w-4 h-4" />
             <span>{saving ? 'Saving…' : 'Save Changes'}</span>
           </button>

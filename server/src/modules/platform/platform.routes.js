@@ -15,7 +15,7 @@ import {
   loadAssignableRole,
   loadScopedRecord,
   resolveRolePlatformScope,
-  scopedFilter
+  scopedFilter,
 } from '../../shared/accessGuards.js';
 import { requireAuth } from '../../shared/auth.middleware.js';
 import { AppError, asyncHandler } from '../../shared/errors.js';
@@ -39,11 +39,7 @@ export function parseAuditDateFilter(value, field) {
   if (dateOnly) {
     const [, y, m, d] = dateOnly;
     const date = new Date(Date.UTC(Number(y), Number(m) - 1, Number(d)));
-    if (
-      date.getUTCFullYear() !== Number(y) ||
-      date.getUTCMonth() !== Number(m) - 1 ||
-      date.getUTCDate() !== Number(d)
-    ) {
+    if (date.getUTCFullYear() !== Number(y) || date.getUTCMonth() !== Number(m) - 1 || date.getUTCDate() !== Number(d)) {
       invalid();
     }
     return date;
@@ -59,7 +55,7 @@ router.get(
   requirePermission('roles.view'),
   asyncHandler(async (_req, res) => {
     res.json({ sections: SECTION_SPECS });
-  })
+  }),
 );
 
 // ---------- ROLES (data-driven) ----------
@@ -68,14 +64,10 @@ router.get(
   '/roles',
   requirePermission('roles.view'),
   asyncHandler(async (req, res) => {
-    const filter = isPlatformScopeUser(req)
-      ? { $or: [{ associationId: resolveScopedAssociationId(req) }, { associationId: null }] }
-      : { associationId: req.user.associationId };
-    const roles = await Role.find(filter)
-      .sort({ isPlatformScope: -1, name: 1 })
-      .lean();
+    const filter = isPlatformScopeUser(req) ? { $or: [{ associationId: resolveScopedAssociationId(req) }, { associationId: null }] } : { associationId: req.user.associationId };
+    const roles = await Role.find(filter).sort({ isPlatformScope: -1, name: 1 }).lean();
     res.json({ items: roles });
-  })
+  }),
 );
 
 router.post(
@@ -94,7 +86,7 @@ router.post(
       description: parsed.data.description,
       permissions: parsed.data.permissions,
       isPlatformScope,
-      associationId: isPlatformScope ? null : associationId
+      associationId: isPlatformScope ? null : associationId,
     });
 
     await recordAudit({
@@ -104,10 +96,10 @@ router.post(
       resourceType: 'role',
       resourceId: String(created._id),
       req,
-      after: created.toObject()
+      after: created.toObject(),
     });
     res.status(201).json({ item: created });
-  })
+  }),
 );
 
 router.put(
@@ -125,7 +117,7 @@ router.put(
     const updated = await Role.findOneAndUpdate(
       scopedFilter(req, { _id: req.params.id }),
       { $set: { name: parsed.data.name, description: parsed.data.description, permissions: parsed.data.permissions } },
-      { new: true, runValidators: true }
+      { new: true, runValidators: true },
     ).lean();
 
     await recordAudit({
@@ -136,10 +128,10 @@ router.put(
       resourceId: req.params.id,
       req,
       before: existing,
-      after: updated
+      after: updated,
     });
     res.json({ item: updated });
-  })
+  }),
 );
 
 router.delete(
@@ -163,10 +155,10 @@ router.delete(
       resourceType: 'role',
       resourceId: req.params.id,
       req,
-      before: existing
+      before: existing,
     });
     res.json({ ok: true });
-  })
+  }),
 );
 
 // ---------- NAMED ADMIN USERS ----------
@@ -177,14 +169,9 @@ router.get(
   asyncHandler(async (req, res) => {
     const associationId = resolveScopedAssociationId(req);
     const filter = req.user.isPlatformScope ? {} : { associationId };
-    const users = await User.find(filter)
-      .select('-passwordHash')
-      .populate('roleId', 'name isPlatformScope')
-      .populate('associationId', 'name slug')
-      .sort({ createdAt: 1 })
-      .lean();
+    const users = await User.find(filter).select('-passwordHash').populate('roleId', 'name isPlatformScope').populate('associationId', 'name slug').sort({ createdAt: 1 }).lean();
     res.json({ items: users });
-  })
+  }),
 );
 
 router.post(
@@ -208,7 +195,7 @@ router.post(
       passwordHash,
       roleId: role._id,
       associationId: role.isPlatformScope ? null : associationId,
-      isActive: parsed.data.isActive
+      isActive: parsed.data.isActive,
     });
 
     const safeUser = await User.findById(created._id).select('-passwordHash').populate('roleId', 'name').lean();
@@ -219,11 +206,11 @@ router.post(
       resourceType: 'user',
       resourceId: String(created._id),
       req,
-      after: safeUser
+      after: safeUser,
     });
 
     res.status(201).json({ item: safeUser });
-  })
+  }),
 );
 
 router.put(
@@ -269,11 +256,11 @@ router.put(
       resourceId: req.params.id,
       req,
       before: existing,
-      after: updated
+      after: updated,
     });
 
     res.json({ item: updated });
-  })
+  }),
 );
 
 router.delete(
@@ -295,11 +282,11 @@ router.delete(
       resourceType: 'user',
       resourceId: req.params.id,
       req,
-      before: existing
+      before: existing,
     });
 
     res.json({ ok: true });
-  })
+  }),
 );
 
 // ---------- PLATFORM SETTINGS (Platform Admin only) ----------
@@ -311,7 +298,7 @@ router.get(
     const associationId = resolveScopedAssociationId(req);
     const settings = await PlatformSettings.findOne({ associationId }).lean();
     res.json({ item: settings });
-  })
+  }),
 );
 
 router.put(
@@ -324,11 +311,7 @@ router.put(
     }
     const associationId = resolveScopedAssociationId(req);
     const before = await PlatformSettings.findOne({ associationId }).lean();
-    const updated = await PlatformSettings.findOneAndUpdate(
-      { associationId },
-      { $set: { ...parsed.data, associationId } },
-      { new: true, upsert: true, runValidators: true }
-    ).lean();
+    const updated = await PlatformSettings.findOneAndUpdate({ associationId }, { $set: { ...parsed.data, associationId } }, { new: true, upsert: true, runValidators: true }).lean();
 
     await recordAudit({
       associationId,
@@ -338,11 +321,11 @@ router.put(
       resourceId: String(updated._id),
       req,
       before,
-      after: updated
+      after: updated,
     });
 
     res.json({ item: updated });
-  })
+  }),
 );
 
 // ---------- APPEND-ONLY AUDIT LOG VIEWER ----------
@@ -376,24 +359,21 @@ router.get(
       if (toDate) filter.createdAt.$lte = toDate;
     }
 
-    const [rawItems, total] = await Promise.all([
-      AuditLog.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
-      AuditLog.countDocuments(filter)
-    ]);
+    const [rawItems, total] = await Promise.all([AuditLog.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(), AuditLog.countDocuments(filter)]);
     // Defense in depth for entries written before write-time redaction:
     // sensitive values are stripped again on read so they are never exposed
     // to audit.view users who may not hold athletes.view.
     const items = rawItems.map((item) => ({
       ...item,
       before: sanitizeAuditPayload(item.before),
-      after: sanitizeAuditPayload(item.after)
+      after: sanitizeAuditPayload(item.after),
     }));
 
     res.json({
       items,
-      pagination: { page, limit, total, pages: Math.max(1, Math.ceil(total / limit)) }
+      pagination: { page, limit, total, pages: Math.max(1, Math.ceil(total / limit)) },
     });
-  })
+  }),
 );
 
 export default router;

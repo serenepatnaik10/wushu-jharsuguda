@@ -30,9 +30,7 @@ export function NewsTicker({ items = [], onOpenEvent }) {
           onClick={() => handleClick(item)}
           className="inline-flex items-center gap-2 px-3 py-1 text-left text-sm hover:underline focus:outline-none focus:underline whitespace-nowrap"
         >
-          <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
-            [{item.tag}]
-          </span>
+          <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">[{item.tag}]</span>
           <span className="text-[var(--text-primary)]">{item.message}</span>
         </button>
         <span aria-hidden="true" className="px-2 text-[var(--accent-soft)]">
@@ -42,10 +40,7 @@ export function NewsTicker({ items = [], onOpenEvent }) {
     ));
 
   return (
-    <div
-      aria-label="Latest JDWA News and Updates"
-      className="w-full border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]"
-    >
+    <div aria-label="Latest JDWA News and Updates" className="w-full border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
       <div className="flex items-center overflow-hidden">
         <div className="shrink-0 inline-flex items-center gap-2 px-4 py-2 bg-[var(--badge-bg)] border-r border-[var(--border-subtle)] text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
           <span className="w-2 h-2 rounded-full bg-[var(--accent-strong)] animate-pulse" aria-hidden="true" />

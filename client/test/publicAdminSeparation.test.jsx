@@ -9,7 +9,7 @@ import { NotFoundPage } from '../src/shared/NotFoundPage.jsx';
 import { ThemeProvider } from '../src/shared/ThemeContext.jsx';
 
 vi.mock('../src/services/publicApi.js', () => ({
-  getSite: vi.fn()
+  getSite: vi.fn(),
 }));
 
 beforeEach(() => {
@@ -19,7 +19,7 @@ beforeEach(() => {
     settings: { siteBrandName: 'JDWA' },
     ticker: [],
     sponsors: [],
-    hasDemoContent: false
+    hasDemoContent: false,
   });
 });
 
@@ -27,7 +27,7 @@ function renderWithProviders(ui) {
   return render(
     <ThemeProvider>
       <MemoryRouter>{ui}</MemoryRouter>
-    </ThemeProvider>
+    </ThemeProvider>,
   );
 }
 
@@ -44,9 +44,7 @@ describe('public visitor/admin separation', () => {
   });
 
   it('Footer shows no Admin Portal link and no admin management note', () => {
-    renderWithProviders(
-      <Footer sponsors={[]} association={{ name: 'JDWA', district: 'Jharsuguda', state: 'Odisha' }} />
-    );
+    renderWithProviders(<Footer sponsors={[]} association={{ name: 'JDWA', district: 'Jharsuguda', state: 'Odisha' }} />);
     expect(screen.queryByText('Admin Portal')).toBeNull();
     expect(screen.queryByText(/Admin Panel/)).toBeNull();
     expect(document.querySelectorAll('a[href="/admin"]').length).toBe(0);

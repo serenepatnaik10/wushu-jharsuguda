@@ -35,7 +35,7 @@ router.get(
 
     const doc = await spec.model.findOne({ associationId }).lean();
     res.json({ item: doc || { associationId } });
-  })
+  }),
 );
 
 router.put(
@@ -54,13 +54,7 @@ router.put(
     }
 
     const before = await spec.model.findOne({ associationId }).lean();
-    const updated = await spec.model
-      .findOneAndUpdate(
-        { associationId },
-        { $set: { ...parsed.data, associationId } },
-        { new: true, upsert: true, runValidators: true }
-      )
-      .lean();
+    const updated = await spec.model.findOneAndUpdate({ associationId }, { $set: { ...parsed.data, associationId } }, { new: true, upsert: true, runValidators: true }).lean();
 
     await recordAudit({
       associationId,
@@ -71,11 +65,11 @@ router.put(
       req,
       result: 'success',
       before,
-      after: updated
+      after: updated,
     });
 
     res.json({ item: updated });
-  })
+  }),
 );
 
 // ---------- COLLECTION ("MANY" & "VISITOR") ROUTES ----------
@@ -98,15 +92,10 @@ router.get(
     if (key === 'achievements') {
       query = query.populate('athleteId', 'fullName centreName primaryDiscipline dateOfBirth publishConsent');
     } else if (key === 'medals') {
-      query = query
-        .populate('athleteId', 'fullName centreName primaryDiscipline')
-        .populate('championshipId', 'name');
+      query = query.populate('athleteId', 'fullName centreName primaryDiscipline').populate('championshipId', 'name');
     }
 
-    const [rawItems, total] = await Promise.all([
-      query.lean(),
-      spec.model.countDocuments({ associationId })
-    ]);
+    const [rawItems, total] = await Promise.all([query.lean(), spec.model.countDocuments({ associationId })]);
 
     let items = rawItems;
     if (key === 'athletes' || key === 'achievements') {
@@ -117,7 +106,7 @@ router.get(
           return {
             ...item,
             calculatedAge,
-            computedCategory: classifyAgeCategory(calculatedAge, rules)
+            computedCategory: classifyAgeCategory(calculatedAge, rules),
           };
         }
         const ath = item.athleteId;
@@ -138,12 +127,12 @@ router.get(
                   centreName: ath.centreName,
                   primaryDiscipline: ath.primaryDiscipline,
                   computedCategory,
-                  publishConsent: ath.publishConsent
+                  publishConsent: ath.publishConsent,
                 }
               : {
                   id: String(ath._id),
-                  computedCategory
-                }
+                  computedCategory,
+                },
           };
         }
         return item;
@@ -152,9 +141,9 @@ router.get(
 
     res.json({
       items,
-      pagination: { page, limit, total, pages: Math.max(1, Math.ceil(total / limit)) }
+      pagination: { page, limit, total, pages: Math.max(1, Math.ceil(total / limit)) },
     });
-  })
+  }),
 );
 
 router.post(
@@ -185,11 +174,11 @@ router.post(
       resourceId: String(created._id),
       req,
       result: 'success',
-      after: created.toObject()
+      after: created.toObject(),
     });
 
     res.status(201).json({ item: created });
-  })
+  }),
 );
 
 router.put(
@@ -213,9 +202,7 @@ router.put(
     const existing = await spec.model.findOne({ _id: id, associationId }).lean();
     if (!existing) throw new AppError(404, `${spec.label} record not found.`);
 
-    const updated = await spec.model
-      .findOneAndUpdate({ _id: id, associationId }, { $set: parsed.data }, { new: true, runValidators: true })
-      .lean();
+    const updated = await spec.model.findOneAndUpdate({ _id: id, associationId }, { $set: parsed.data }, { new: true, runValidators: true }).lean();
 
     await recordAudit({
       associationId,
@@ -226,11 +213,11 @@ router.put(
       req,
       result: 'success',
       before: existing,
-      after: updated
+      after: updated,
     });
 
     res.json({ item: updated });
-  })
+  }),
 );
 
 router.patch(
@@ -251,9 +238,7 @@ router.patch(
     if (!existing) throw new AppError(404, `${spec.label} record not found.`);
 
     const nextVisible = typeof req.body?.visible === 'boolean' ? req.body.visible : !existing[field];
-    const updated = await spec.model
-      .findOneAndUpdate({ _id: id, associationId }, { $set: { [field]: nextVisible } }, { new: true })
-      .lean();
+    const updated = await spec.model.findOneAndUpdate({ _id: id, associationId }, { $set: { [field]: nextVisible } }, { new: true }).lean();
 
     await recordAudit({
       associationId,
@@ -264,11 +249,11 @@ router.patch(
       req,
       result: 'success',
       before: { [field]: existing[field] },
-      after: { [field]: updated[field] }
+      after: { [field]: updated[field] },
     });
 
     res.json({ item: updated });
-  })
+  }),
 );
 
 router.delete(
@@ -294,11 +279,11 @@ router.delete(
       resourceId: id,
       req,
       result: 'success',
-      before: existing
+      before: existing,
     });
 
     res.json({ ok: true, id });
-  })
+  }),
 );
 
 export default router;

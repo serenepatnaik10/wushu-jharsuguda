@@ -14,7 +14,7 @@ export async function apiRequest(path, options = {}) {
     method,
     credentials: 'include',
     headers: reqHeaders,
-    body: payload
+    body: payload,
   });
 
   const contentType = response.headers.get('content-type') || '';
