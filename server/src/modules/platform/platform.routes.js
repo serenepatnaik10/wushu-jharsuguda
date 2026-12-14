@@ -7,6 +7,16 @@ import Role from '../../models/Role.js';
 import Session from '../../models/Session.js';
 import User from '../../models/User.js';
 import { recordAudit } from '../../services/audit.service.js';
+import {
+  assertPermissionsAssignable,
+  assertRoleEditable,
+  assertSelfAccountUpdateAllowed,
+  isPlatformScopeUser,
+  loadAssignableRole,
+  loadScopedRecord,
+  resolveRolePlatformScope,
+  scopedFilter
+} from '../../shared/accessGuards.js';
 import { requireAuth } from '../../shared/auth.middleware.js';
 import { AppError, asyncHandler } from '../../shared/errors.js';
 import { requirePermission, resolveScopedAssociationId } from '../../shared/permission.middleware.js';
@@ -30,10 +40,10 @@ router.get(
   '/roles',
   requirePermission('roles.view'),
   asyncHandler(async (req, res) => {
-    const associationId = req.user.isPlatformScope ? resolveScopedAssociationId(req) : req.user.associationId;
-    const roles = await Role.find({
-      $or: [{ associationId }, { associationId: null }]
-    })
+    const filter = isPlatformScopeUser(req)
+      ? { $or: [{ associationId: resolveScopedAssociationId(req) }, { associationId: null }] }
+      : { associationId: req.user.associationId };
+    const roles = await Role.find(filter)
       .sort({ isPlatformScope: -1, name: 1 })
       .lean();
     res.json({ items: roles });
@@ -48,10 +58,15 @@ router.post(
     if (!parsed.success) {
       throw new AppError(400, parsed.error.issues[0]?.message || 'Invalid role data.');
     }
+    assertPermissionsAssignable(req, parsed.data.permissions);
+    const isPlatformScope = resolveRolePlatformScope(req, parsed.data.isPlatformScope);
     const associationId = resolveScopedAssociationId(req);
     const created = await Role.create({
-      ...parsed.data,
-      associationId: parsed.data.isPlatformScope ? null : associationId
+      name: parsed.data.name,
+      description: parsed.data.description,
+      permissions: parsed.data.permissions,
+      isPlatformScope,
+      associationId: isPlatformScope ? null : associationId
     });
 
     await recordAudit({
@@ -75,11 +90,12 @@ router.put(
     if (!parsed.success) {
       throw new AppError(400, parsed.error.issues[0]?.message || 'Invalid role data.');
     }
-    const existing = await Role.findById(req.params.id).lean();
-    if (!existing) throw new AppError(404, 'Role not found.');
+    const existing = await loadScopedRecord(Role, req, req.params.id, { label: 'Role' });
+    assertRoleEditable(req, existing);
+    assertPermissionsAssignable(req, parsed.data.permissions);
 
-    const updated = await Role.findByIdAndUpdate(
-      req.params.id,
+    const updated = await Role.findOneAndUpdate(
+      scopedFilter(req, { _id: req.params.id }),
       { $set: { name: parsed.data.name, description: parsed.data.description, permissions: parsed.data.permissions } },
       { new: true, runValidators: true }
     ).lean();
@@ -102,8 +118,7 @@ router.delete(
   '/roles/:id',
   requirePermission('roles.delete'),
   asyncHandler(async (req, res) => {
-    const existing = await Role.findById(req.params.id).lean();
-    if (!existing) throw new AppError(404, 'Role not found.');
+    const existing = await loadScopedRecord(Role, req, req.params.id, { label: 'Role' });
     if (existing.isSystem) {
       throw new AppError(400, 'System roles cannot be deleted.');
     }
@@ -112,7 +127,7 @@ router.delete(
       throw new AppError(400, 'Reassign users before deleting this role.');
     }
 
-    await Role.deleteOne({ _id: req.params.id });
+    await Role.deleteOne(scopedFilter(req, { _id: req.params.id }));
     await recordAudit({
       associationId: req.user.associationId,
       user: req.user,
@@ -153,8 +168,7 @@ router.post(
       throw new AppError(400, parsed.error.issues[0]?.message || 'Invalid user data.');
     }
     const associationId = resolveScopedAssociationId(req);
-    const role = await Role.findById(parsed.data.roleId).lean();
-    if (!role) throw new AppError(400, 'Selected role does not exist.');
+    const role = await loadAssignableRole(req, Role, parsed.data.roleId);
 
     const exists = await User.findOne({ email: parsed.data.email.toLowerCase() }).lean();
     if (exists) throw new AppError(409, 'An admin account with this email already exists.');
@@ -193,8 +207,12 @@ router.put(
       throw new AppError(400, parsed.error.issues[0]?.message || 'Invalid user update payload.');
     }
 
-    const existing = await User.findById(req.params.id).select('-passwordHash').lean();
-    if (!existing) throw new AppError(404, 'User not found.');
+    const existing = await loadScopedRecord(User, req, req.params.id, { label: 'User', select: '-passwordHash' });
+
+    assertSelfAccountUpdateAllowed(req, req.params.id, parsed.data, existing.roleId);
+    if (parsed.data.roleId !== undefined) {
+      await loadAssignableRole(req, Role, parsed.data.roleId);
+    }
 
     const updates = {};
     if (parsed.data.name !== undefined) updates.name = parsed.data.name;
@@ -206,7 +224,7 @@ router.put(
       updates.passwordChangedAt = new Date();
     }
 
-    const updated = await User.findByIdAndUpdate(req.params.id, { $set: updates }, { new: true, runValidators: true })
+    const updated = await User.findOneAndUpdate(scopedFilter(req, { _id: req.params.id }), { $set: updates }, { new: true, runValidators: true })
       .select('-passwordHash')
       .populate('roleId', 'name')
       .lean();
@@ -237,11 +255,10 @@ router.delete(
     if (String(req.params.id) === req.user.id) {
       throw new AppError(400, 'You cannot delete your own active account.');
     }
-    const existing = await User.findById(req.params.id).select('-passwordHash').lean();
-    if (!existing) throw new AppError(404, 'User not found.');
+    const existing = await loadScopedRecord(User, req, req.params.id, { label: 'User', select: '-passwordHash' });
 
     await Session.deleteMany({ userId: req.params.id });
-    await User.deleteOne({ _id: req.params.id });
+    await User.deleteOne(scopedFilter(req, { _id: req.params.id }));
 
     await recordAudit({
       associationId: req.user.associationId,
