@@ -142,7 +142,7 @@ export const cmsSchemas = {
     stripCaption: z.string().trim().optional().default(''),
     stripPhotographs: z.array(photoItemSchema).optional().default([]),
     primaryButtonLabel: z.string().trim().min(1),
-    primaryButtonLink: safeInternalLink().min(1, 'Primary button link is required.'),
+    primaryButtonLink: z.string().trim().min(1, 'Primary button link is required.').refine(isSafeInternalLink, 'Link must be a valid http(s) URL or a safe internal path starting with /.'),
     championshipsButtonLabel: z.string().trim().optional().default('Championships'),
     registrationButtonLabel: z.string().trim().optional().default('Register / Enquire')
   }),
