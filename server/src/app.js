@@ -34,7 +34,18 @@ export function createApp() {
   app.use(cookieParser());
 
   // Serve locally uploaded media files when using the local storage adapter.
-  app.use('/uploads', express.static(env.uploadDir, { maxAge: '7d' }));
+  // PDFs are forced to download as attachments rather than render inline.
+  app.use(
+    '/uploads',
+    express.static(env.uploadDir, {
+      maxAge: '7d',
+      setHeaders(res, filePath) {
+        if (filePath.toLowerCase().endsWith('.pdf')) {
+          res.setHeader('Content-Disposition', 'attachment');
+        }
+      }
+    })
+  );
 
   app.use('/api/health', healthRouter);
   app.use('/api/auth', authRoutes);

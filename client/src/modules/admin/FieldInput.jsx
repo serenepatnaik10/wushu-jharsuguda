@@ -45,7 +45,7 @@ function PhotoItemsInput({ field, value, onChange, disabled }) {
               <label className="jdwa-btn-outline inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs cursor-pointer shrink-0">
                 <Upload className="w-3.5 h-3.5" />
                 <span>{uploadingIdx === idx ? 'Uploading…' : 'Upload'}</span>
-                <input type="file" accept="image/*,.pdf" className="hidden" onChange={(e) => handleUpload(e, idx)} />
+                <input type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" className="hidden" onChange={(e) => handleUpload(e, idx)} />
               </label>
             )}
             {!disabled && (
@@ -228,7 +228,7 @@ export function FieldInput({ field, value, onChange, disabled = false, lookups =
               <label className="jdwa-btn-outline inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs cursor-pointer shrink-0">
                 <Upload className="w-3.5 h-3.5" />
                 <span>{uploading ? 'Uploading…' : 'Upload'}</span>
-                <input type="file" accept="image/*,.pdf" className="hidden" onChange={handleFileUpload} />
+                <input type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" className="hidden" onChange={handleFileUpload} />
               </label>
             )}
           </div>
