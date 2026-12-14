@@ -11,7 +11,6 @@ const ROOTS = ['client/src', 'server/src'];
 const LEGACY_MAX_LINES = {
   'server/src/modules/public/public.routes.js': 514,
   'server/src/seed/seedData.js': 2242,
-  'server/src/shared/validators.js': 442,
 };
 
 const rootDir = resolve(fileURLToPath(new URL('..', import.meta.url)));
