@@ -1,4 +1,4 @@
-import { Compass, Home, Shield } from 'lucide-react';
+import { Compass, Home } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SEOHead } from './SEOHead.jsx';
 
@@ -18,9 +18,6 @@ export function NotFoundPage() {
           </Link>
           <Link to="/dojos" className="jdwa-btn-outline inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm">
             <Compass className="w-4 h-4" /> <span>Explore Dojos</span>
-          </Link>
-          <Link to="/admin" className="jdwa-btn-outline inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm">
-            <Shield className="w-4 h-4" /> <span>Admin Portal</span>
           </Link>
         </div>
       </div>

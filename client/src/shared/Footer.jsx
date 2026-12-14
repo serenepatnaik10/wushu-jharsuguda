@@ -1,4 +1,4 @@
-import { Award, Check, Copy, Handshake, Moon, Shield, Sun } from 'lucide-react';
+import { Award, Check, Copy, Handshake, Moon, Sun } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DemoLabel } from './DemoLabel.jsx';
@@ -73,11 +73,6 @@ export function Footer({ sponsors = [], association }) {
               <li><Link to="/achievements#recognition" className="hover:text-[var(--accent)]">Certificates & affiliations</Link></li>
               <li><Link to="/faqs" className="hover:text-[var(--accent)]">Frequently asked questions</Link></li>
               <li><Link to="/contact" className="hover:text-[var(--accent)]">Contact us</Link></li>
-              <li>
-                <Link to="/admin" className="inline-flex items-center gap-1.5 text-[var(--accent)] font-semibold hover:underline">
-                  <Shield className="w-3.5 h-3.5" /> Admin Portal
-                </Link>
-              </li>
             </ul>
           </div>
         </div>
@@ -150,9 +145,6 @@ export function Footer({ sponsors = [], association }) {
                   <h4 className="text-base font-bold text-[var(--accent)]">
                     {activePanel === 'sponsors' ? 'Our Sponsors (Sample / Demo)' : 'Our Partners (Sample / Demo)'}
                   </h4>
-                  <p className="text-xs text-[var(--text-muted)]">
-                    Manage confirmed sponsors and partners from the Admin Panel.
-                  </p>
                 </div>
               </div>
               {activeItems.length === 0 ? (

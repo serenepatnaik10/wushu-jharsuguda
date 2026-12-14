@@ -180,7 +180,7 @@ describe('PublicLayout site failure', () => {
     );
 
     expect(await screen.findByText(/Unable to load the association website/)).toBeTruthy();
-    expect(screen.getByText('Admin Portal')).toBeTruthy();
+    expect(screen.queryByText('Admin Portal')).toBeNull();
     expect(screen.getByText('Jharsuguda District Wushu Association')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy();
     expect(screen.queryByText('Page body')).toBeNull();

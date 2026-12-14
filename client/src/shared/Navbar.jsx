@@ -1,4 +1,4 @@
-import { Menu, Moon, Share2, Shield, Sun, X } from 'lucide-react';
+import { Menu, Moon, Share2, Sun, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useTheme } from './ThemeContext.jsx';
@@ -70,14 +70,6 @@ export function Navbar({ brandName = 'JDWA', onCopyShare }) {
               <span>Share</span>
             </button>
 
-            <Link
-              to="/admin"
-              className="jdwa-btn-outline hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold"
-            >
-              <Shield className="w-3.5 h-3.5" />
-              <span>Admin</span>
-            </Link>
-
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
@@ -120,13 +112,6 @@ export function Navbar({ brandName = 'JDWA', onCopyShare }) {
               >
                 <Share2 className="w-4 h-4" /> Share Site
               </button>
-              <Link
-                to="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="jdwa-btn-outline flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-sm"
-              >
-                <Shield className="w-4 h-4" /> Admin Portal
-              </Link>
             </div>
           </nav>
         )}

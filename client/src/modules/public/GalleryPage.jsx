@@ -155,7 +155,7 @@ export function GalleryPage() {
               <div className="relative rounded-lg overflow-hidden border border-[var(--border-subtle)]">
                 <img src={selectedVideo.thumbnail || '/images/taolu-sword.svg'} alt={selectedVideo.title} className="w-full aspect-video object-cover" />
                 <div className="p-3 bg-[var(--bg-band)] text-xs text-[var(--text-muted)]">
-                  Video preview placeholder — upload or attach a video URL in the Admin Panel to stream full footage.
+                  Video preview placeholder.
                 </div>
               </div>
             )}
