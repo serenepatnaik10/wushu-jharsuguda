@@ -1,7 +1,7 @@
 import { ExternalLink, FileClock, KeyRound, LogOut, Menu, Moon, Settings, Shield, Sun, Users, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { apiRequest } from '../../shared/api.js';
+import { changePassword } from '../../services/adminApi.js';
 import { useAuth } from '../../shared/AuthContext.jsx';
 import { Modal } from '../../shared/Modal.jsx';
 import { useTheme } from '../../shared/ThemeContext.jsx';
@@ -34,7 +34,7 @@ export function AdminLayout() {
     e.preventDefault();
     setPwMsg('');
     try {
-      await apiRequest('/api/auth/change-password', { method: 'POST', body: pwForm });
+      await changePassword(pwForm);
       setPwOpen(false);
       await logout();
       navigate('/admin/login');

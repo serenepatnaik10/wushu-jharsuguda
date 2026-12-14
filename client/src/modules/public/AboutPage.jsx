@@ -1,25 +1,20 @@
 import { ShieldCheck, Users } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
-import { apiRequest } from '../../shared/api.js';
+import { getAbout } from '../../services/publicApi.js';
+import { LoadState } from '../../shared/LoadState.jsx';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { useAsyncData } from '../../shared/useAsyncData.js';
 
 export function AboutPage() {
   const { openLightbox } = useOutletContext();
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { data, loading, error, retry } = useAsyncData(getAbout, []);
   const [selectedMember, setSelectedMember] = useState(null);
   const [selectedCoach, setSelectedCoach] = useState(null);
   const [athleteCat, setAthleteCat] = useState('All');
   const [athleteSearch, setAthleteSearch] = useState('');
-
-  useEffect(() => {
-    apiRequest('/api/public/about')
-      .then(setData)
-      .finally(() => setLoading(false));
-  }, []);
 
   const filteredAthletes = useMemo(() => {
     if (!data?.athletes) return [];
@@ -35,8 +30,16 @@ export function AboutPage() {
     });
   }, [data, athleteCat, athleteSearch]);
 
-  if (loading) {
-    return <div className="max-w-7xl mx-auto px-4 py-16 text-sm text-[var(--text-muted)]">Loading association profile…</div>;
+  if (loading || error) {
+    return (
+      <LoadState
+        loading={loading}
+        error={error}
+        retry={retry}
+        loadingMessage="Loading association profile…"
+        errorMessage="Unable to load the association profile. Please try again."
+      />
+    );
   }
 
   const about = data?.about || {};

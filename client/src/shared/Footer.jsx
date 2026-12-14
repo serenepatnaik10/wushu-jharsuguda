@@ -1,5 +1,5 @@
 import { Award, Check, Copy, Handshake, Moon, Shield, Sun } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { DemoLabel } from './DemoLabel.jsx';
 import { useTheme } from './ThemeContext.jsx';
@@ -7,7 +7,14 @@ import { useTheme } from './ThemeContext.jsx';
 export function Footer({ sponsors = [], association }) {
   const { theme, setTheme } = useTheme();
   const [copied, setCopied] = useState(false);
+  const copiedTimerRef = useRef(null);
   const [activePanel, setActivePanel] = useState(null);
+
+  useEffect(() => {
+    return () => {
+      if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+    };
+  }, []);
 
   const sponsorItems = sponsors.filter((s) => ['Title', 'Gold', 'Supporting Sponsor'].includes(s.category));
   const partnerItems = sponsors.filter((s) => ['Training', 'Community Partner', 'Sports Body'].includes(s.category));
@@ -16,7 +23,8 @@ export function Footer({ sponsors = [], association }) {
     try {
       await navigator.clipboard.writeText(window.location.origin);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+      copiedTimerRef.current = setTimeout(() => setCopied(false), 2500);
     } catch {
       setCopied(false);
     }

@@ -1,9 +1,11 @@
 import { ChevronDown } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
-import { apiRequest } from '../../shared/api.js';
+import { getFaqs } from '../../services/publicApi.js';
+import { LoadState } from '../../shared/LoadState.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { useAsyncData } from '../../shared/useAsyncData.js';
 
 const FAQ_CATS = [
   'All',
@@ -16,16 +18,9 @@ const FAQ_CATS = [
 
 export function FaqsPage() {
   const { openLightbox } = useOutletContext();
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { data, loading, error, retry } = useAsyncData(getFaqs, []);
   const [category, setCategory] = useState('All');
   const [search, setSearch] = useState('');
-
-  useEffect(() => {
-    apiRequest('/api/public/faqs')
-      .then(setData)
-      .finally(() => setLoading(false));
-  }, []);
 
   const filteredFaqs = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -40,8 +35,17 @@ export function FaqsPage() {
     });
   }, [data, category, search]);
 
-  if (loading) {
-    return <div className="max-w-5xl mx-auto px-4 py-16 text-sm text-[var(--text-muted)]">Loading FAQs…</div>;
+  if (loading || error) {
+    return (
+      <LoadState
+        loading={loading}
+        error={error}
+        retry={retry}
+        loadingMessage="Loading FAQs…"
+        errorMessage="Unable to load FAQs. Please try again."
+        className="max-w-5xl mx-auto px-4 py-16 text-sm text-[var(--text-muted)]"
+      />
+    );
   }
 
   return (

@@ -1,6 +1,16 @@
 import { Pencil, Plus, Shield, Trash2, Users } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { apiRequest } from '../../shared/api.js';
+import {
+  createRole,
+  createUser,
+  deleteRole,
+  deleteUser,
+  getPermissions,
+  getRoles,
+  getUsers,
+  updateRole,
+  updateUser
+} from '../../services/adminApi.js';
 import { useAuth } from '../../shared/AuthContext.jsx';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
@@ -26,9 +36,9 @@ export function RolesUsersPage() {
     setError('');
     try {
       const [rolesRes, permsRes, usersRes] = await Promise.all([
-        hasPermission('roles.view') ? apiRequest('/api/platform/roles') : Promise.resolve({ items: [] }),
-        hasPermission('roles.view') ? apiRequest('/api/platform/permissions') : Promise.resolve({ sections: [] }),
-        hasPermission('users.view') ? apiRequest('/api/platform/users') : Promise.resolve({ items: [] })
+        hasPermission('roles.view') ? getRoles() : Promise.resolve({ items: [] }),
+        hasPermission('roles.view') ? getPermissions() : Promise.resolve({ sections: [] }),
+        hasPermission('users.view') ? getUsers() : Promise.resolve({ items: [] })
       ]);
       setRoles(rolesRes.items || []);
       setSections(permsRes.sections || []);
@@ -59,9 +69,9 @@ export function RolesUsersPage() {
     setError('');
     try {
       if (editingRoleId) {
-        await apiRequest(`/api/platform/roles/${editingRoleId}`, { method: 'PUT', body: roleForm });
+        await updateRole(editingRoleId, roleForm);
       } else {
-        await apiRequest('/api/platform/roles', { method: 'POST', body: roleForm });
+        await createRole(roleForm);
       }
       setRoleModal(false);
       await loadAll();
@@ -77,9 +87,9 @@ export function RolesUsersPage() {
       const body = { ...userForm };
       if (editingUserId && !body.password) delete body.password;
       if (editingUserId) {
-        await apiRequest(`/api/platform/users/${editingUserId}`, { method: 'PUT', body });
+        await updateUser(editingUserId, body);
       } else {
-        await apiRequest('/api/platform/users', { method: 'POST', body });
+        await createUser(body);
       }
       setUserModal(false);
       await loadAll();
@@ -153,7 +163,7 @@ export function RolesUsersPage() {
                         onClick={async () => {
                           if (!window.confirm(`Delete role ${r.name}?`)) return;
                           try {
-                            await apiRequest(`/api/platform/roles/${r._id}`, { method: 'DELETE' });
+                            await deleteRole(r._id);
                             await loadAll();
                           } catch (err) {
                             setError(err.message);
@@ -236,7 +246,7 @@ export function RolesUsersPage() {
                       onClick={async () => {
                         if (!window.confirm(`Delete account ${u.email}?`)) return;
                         try {
-                          await apiRequest(`/api/platform/users/${u._id}`, { method: 'DELETE' });
+                          await deleteUser(u._id);
                           await loadAll();
                         } catch (err) {
                           setError(err.message);

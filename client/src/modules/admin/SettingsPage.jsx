@@ -1,6 +1,6 @@
 import { Save } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { apiRequest } from '../../shared/api.js';
+import { getPlatformSettings, updatePlatformSettings } from '../../services/adminApi.js';
 import { useAuth } from '../../shared/AuthContext.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 
@@ -14,7 +14,7 @@ export function SettingsPage() {
   const canEdit = hasPermission('settings.edit');
 
   useEffect(() => {
-    apiRequest('/api/platform/settings')
+    getPlatformSettings()
       .then((res) => setForm(res.item))
       .catch((err) => setStatus({ type: 'error', text: err.message }))
       .finally(() => setLoading(false));
@@ -40,7 +40,7 @@ export function SettingsPage() {
     setSaving(true);
     setStatus({ type: '', text: '' });
     try {
-      const res = await apiRequest('/api/platform/settings', { method: 'PUT', body: form });
+      const res = await updatePlatformSettings(form);
       setForm(res.item);
       setStatus({ type: 'success', text: 'Platform settings updated.' });
     } catch (err) {

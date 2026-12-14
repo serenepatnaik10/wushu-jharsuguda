@@ -1,27 +1,22 @@
 import { Calendar, Clock, MapPin, Phone, Users } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
-import { apiRequest } from '../../shared/api.js';
+import { getDojos } from '../../services/publicApi.js';
+import { LoadState } from '../../shared/LoadState.jsx';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { useAsyncData } from '../../shared/useAsyncData.js';
 
 export function DojosPage() {
   const { openLightbox } = useOutletContext() || {};
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { data, loading, error, retry } = useAsyncData(getDojos, []);
   const [areaFilter, setAreaFilter] = useState('All');
   const [search, setSearch] = useState('');
   const [sessionFilter, setSessionFilter] = useState('All');
   const [mapDojo, setMapDojo] = useState(null);
   const [contactDojo, setContactDojo] = useState(null);
   const [selectedSession, setSelectedSession] = useState(null);
-
-  useEffect(() => {
-    apiRequest('/api/public/dojos')
-      .then(setData)
-      .finally(() => setLoading(false));
-  }, []);
 
   const areaOptions = useMemo(() => {
     const areas = new Set((data?.dojos || []).map((d) => d.areaTown));
@@ -45,8 +40,16 @@ export function DojosPage() {
     return (data?.sessions || []).filter((s) => sessionFilter === 'All' || s.status === sessionFilter);
   }, [data, sessionFilter]);
 
-  if (loading) {
-    return <div className="max-w-7xl mx-auto px-4 py-16 text-sm text-[var(--text-muted)]">Loading training centres…</div>;
+  if (loading || error) {
+    return (
+      <LoadState
+        loading={loading}
+        error={error}
+        retry={retry}
+        loadingMessage="Loading training centres…"
+        errorMessage="Unable to load training centres. Please try again."
+      />
+    );
   }
 
   const hub = data?.trainingHub || {};

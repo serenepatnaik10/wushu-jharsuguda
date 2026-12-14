@@ -1,12 +1,13 @@
 import { ArrowUpRight, MapPin } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { apiRequest } from '../../shared/api.js';
+import { getContact, sendEnquiry } from '../../services/publicApi.js';
+import { LoadState } from '../../shared/LoadState.jsx';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
+import { useAsyncData } from '../../shared/useAsyncData.js';
 
 export function ContactPage() {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { data, loading, error, retry } = useAsyncData(getContact, []);
   const [mapOpen, setMapOpen] = useState(false);
 
   const [form, setForm] = useState({
@@ -20,24 +21,17 @@ export function ContactPage() {
   const [feedback, setFeedback] = useState({ type: '', text: '' });
 
   useEffect(() => {
-    apiRequest('/api/public/contact')
-      .then((res) => {
-        setData(res);
-        const firstType = res?.enquiryConfig?.enquiryTypeOptions?.[0] || 'General Association Enquiry';
-        setForm((f) => ({ ...f, enquiryType: firstType }));
-      })
-      .finally(() => setLoading(false));
-  }, []);
+    if (!data) return;
+    const firstType = data?.enquiryConfig?.enquiryTypeOptions?.[0] || 'General Association Enquiry';
+    setForm((f) => (f.enquiryType ? f : { ...f, enquiryType: firstType }));
+  }, [data]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
     setFeedback({ type: '', text: '' });
     try {
-      const res = await apiRequest('/api/public/enquiries', {
-        method: 'POST',
-        body: form
-      });
+      const res = await sendEnquiry(form);
       setFeedback({ type: 'success', text: res.message || 'Thank you — your enquiry has been recorded.' });
       setForm((f) => ({ ...f, fullName: '', email: '', phone: '', message: '' }));
     } catch (err) {
@@ -47,8 +41,16 @@ export function ContactPage() {
     }
   };
 
-  if (loading) {
-    return <div className="max-w-7xl mx-auto px-4 py-16 text-sm text-[var(--text-muted)]">Loading contact details…</div>;
+  if (loading || error) {
+    return (
+      <LoadState
+        loading={loading}
+        error={error}
+        retry={retry}
+        loadingMessage="Loading contact details…"
+        errorMessage="Unable to load contact details. Please try again."
+      />
+    );
   }
 
   const contact = data?.contact || {};

@@ -1,9 +1,11 @@
 import { ArrowUpRight, Calendar, ChevronLeft, ChevronRight, List } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { apiRequest } from '../../shared/api.js';
+import { getNews } from '../../services/publicApi.js';
+import { LoadState } from '../../shared/LoadState.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { useAsyncData } from '../../shared/useAsyncData.js';
 
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -12,8 +14,7 @@ const MONTH_NAMES = [
 
 export function NewsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { data, loading, error, retry } = useAsyncData(getNews, []);
 
   const [category, setCategory] = useState('All');
   const [search, setSearch] = useState('');
@@ -24,12 +25,6 @@ export function NewsPage() {
   const [calYear, setCalYear] = useState(2027);
   const [calMonth, setCalMonth] = useState(0); // Jan 2027
   const [selectedDate, setSelectedDate] = useState('2027-01-20');
-
-  useEffect(() => {
-    apiRequest('/api/public/news')
-      .then(setData)
-      .finally(() => setLoading(false));
-  }, []);
 
   const filteredArticles = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -48,8 +43,16 @@ export function NewsPage() {
     return (data?.fixedEvents || []).filter((e) => eventFilter === 'all' || e.status === eventFilter);
   }, [data, eventFilter]);
 
-  if (loading) {
-    return <div className="max-w-7xl mx-auto px-4 py-16 text-sm text-[var(--text-muted)]">Loading news and events…</div>;
+  if (loading || error) {
+    return (
+      <LoadState
+        loading={loading}
+        error={error}
+        retry={retry}
+        loadingMessage="Loading news and events…"
+        errorMessage="Unable to load news and events. Please try again."
+      />
+    );
   }
 
   const firstWeekday = new Date(calYear, calMonth, 1).getDay();

@@ -1,32 +1,45 @@
 import { ArrowLeft } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import { Link, useOutletContext, useParams } from 'react-router-dom';
-import { apiRequest } from '../../shared/api.js';
+import { getArticle } from '../../services/publicApi.js';
+import { LoadState } from '../../shared/LoadState.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { useAsyncData } from '../../shared/useAsyncData.js';
 
 export function ArticleDetailPage() {
   const { id } = useParams();
   const { openLightbox } = useOutletContext() || {};
-  const [article, setArticle] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const { data: article, loading, error, retry } = useAsyncData(
+    async () => (await getArticle(id)).article,
+    [id]
+  );
 
-  useEffect(() => {
-    apiRequest(`/api/public/news/${id}`)
-      .then((res) => setArticle(res.article))
-      .catch((err) => setError(err.message || 'Article not found.'))
-      .finally(() => setLoading(false));
-  }, [id]);
-
-  if (loading) {
-    return <div className="max-w-4xl mx-auto px-4 py-16 text-sm text-[var(--text-muted)]">Loading article…</div>;
+  if (loading || error) {
+    return (
+      <div>
+        <LoadState
+          loading={loading}
+          error={error}
+          retry={retry}
+          loadingMessage="Loading article…"
+          errorMessage="Unable to load this article. Please try again."
+          className="max-w-4xl mx-auto px-4 pt-16 pb-4 text-sm text-[var(--text-muted)]"
+        />
+        {!loading && (
+          <div className="max-w-4xl mx-auto px-4 pb-16">
+            <Link to="/news" className="jdwa-btn-outline w-fit px-4 py-2 rounded-lg text-sm inline-block">
+              ← Back to News
+            </Link>
+          </div>
+        )}
+      </div>
+    );
   }
 
-  if (error || !article) {
+  if (!article) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-16 flex flex-col gap-4">
-        <p className="text-base font-semibold">{error || 'Article not found.'}</p>
+        <p className="text-base font-semibold">Article not found.</p>
         <Link to="/news" className="jdwa-btn-outline w-fit px-4 py-2 rounded-lg text-sm">
           ← Back to News
         </Link>

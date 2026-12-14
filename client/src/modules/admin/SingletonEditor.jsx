@@ -1,7 +1,7 @@
 import { Save } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { apiRequest } from '../../shared/api.js';
+import { getSingleton, updateSingleton } from '../../services/adminApi.js';
 import { useAuth } from '../../shared/AuthContext.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { SINGLETON_SCHEMAS } from './cmsConfig.js';
@@ -27,7 +27,7 @@ export function SingletonEditor() {
     }
     setLoading(true);
     setStatus({ type: '', text: '' });
-    apiRequest(`/api/admin/singletons/${resource}`)
+    getSingleton(resource)
       .then((res) => setForm(res.item || {}))
       .catch((err) => setStatus({ type: 'error', text: err.message }))
       .finally(() => setLoading(false));
@@ -54,10 +54,7 @@ export function SingletonEditor() {
         payload[f.name] =
           (f.type === 'lines' || f.type === 'photoItems') && !Array.isArray(form[f.name]) ? [] : form[f.name];
       }
-      const res = await apiRequest(`/api/admin/singletons/${resource}`, {
-        method: 'PUT',
-        body: payload
-      });
+      const res = await updateSingleton(resource, payload);
       setForm(res.item || form);
       setStatus({ type: 'success', text: 'Changes saved and recorded in the audit log.' });
     } catch (err) {

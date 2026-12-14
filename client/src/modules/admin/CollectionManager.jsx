@@ -1,7 +1,13 @@
 import { Eye, EyeOff, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { apiRequest } from '../../shared/api.js';
+import {
+  createCollectionItem,
+  deleteCollectionItem,
+  getCollection,
+  setCollectionItemVisibility,
+  updateCollectionItem
+} from '../../services/adminApi.js';
 import { useAuth } from '../../shared/AuthContext.jsx';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
@@ -40,7 +46,7 @@ export function CollectionManager() {
     setLoading(true);
     setError('');
     try {
-      const res = await apiRequest(`/api/admin/collections/${resource}?limit=200`);
+      const res = await getCollection(resource);
       setItems(res.items || []);
 
       // Load any lookup collections needed by form fields
@@ -51,7 +57,7 @@ export function CollectionManager() {
         const entries = await Promise.all(
           lookupResources.map(async (lr) => {
             if (!hasPermission(`${lr}.view`)) return [lr, []];
-            const lrRes = await apiRequest(`/api/admin/collections/${lr}?limit=200`);
+            const lrRes = await getCollection(lr);
             return [lr, lrRes.items || []];
           })
         );
@@ -125,9 +131,9 @@ export function CollectionManager() {
       }
 
       if (editingId) {
-        await apiRequest(`/api/admin/collections/${resource}/${editingId}`, { method: 'PUT', body: payload });
+        await updateCollectionItem(resource, editingId, payload);
       } else {
-        await apiRequest(`/api/admin/collections/${resource}`, { method: 'POST', body: payload });
+        await createCollectionItem(resource, payload);
       }
       setModalOpen(false);
       await fetchItems();
@@ -141,10 +147,7 @@ export function CollectionManager() {
   const toggleVisibility = async (item) => {
     const visField = schema.visibilityField || 'isVisible';
     try {
-      await apiRequest(`/api/admin/collections/${resource}/${item._id}/visibility`, {
-        method: 'PATCH',
-        body: { visible: !item[visField] }
-      });
+      await setCollectionItemVisibility(resource, item._id, !item[visField]);
       await fetchItems();
     } catch (err) {
       setError(err.message);
@@ -154,7 +157,7 @@ export function CollectionManager() {
   const handleDelete = async (item) => {
     if (!window.confirm('Delete this record permanently? This action will be recorded in the audit log.')) return;
     try {
-      await apiRequest(`/api/admin/collections/${resource}/${item._id}`, { method: 'DELETE' });
+      await deleteCollectionItem(resource, item._id);
       await fetchItems();
     } catch (err) {
       setError(err.message);

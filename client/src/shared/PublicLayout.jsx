@@ -1,52 +1,45 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { apiRequest } from './api.js';
+import { getSite } from '../services/publicApi.js';
 import { Footer } from './Footer.jsx';
 import { Lightbox } from './Lightbox.jsx';
+import { LoadState } from './LoadState.jsx';
 import { Modal } from './Modal.jsx';
 import { Navbar } from './Navbar.jsx';
 import { NewsTicker } from './NewsTicker.jsx';
 import { useTheme } from './ThemeContext.jsx';
+import { useAsyncData } from './useAsyncData.js';
 
 export function PublicLayout() {
-  const [siteData, setSiteData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const { data: siteData, loading, error, retry } = useAsyncData(getSite, []);
   const [lightboxState, setLightboxState] = useState({ item: null, items: [] });
   const [eventModal, setEventModal] = useState(null);
   const [shareToast, setShareToast] = useState(false);
+  const shareTimerRef = useRef(null);
   const { setTheme } = useTheme();
 
   useEffect(() => {
-    let active = true;
-    apiRequest('/api/public/site')
-      .then((data) => {
-        if (!active) return;
-        setSiteData(data);
-        try {
-          if (!localStorage.getItem('jdwa_theme_mode') && data?.settings?.defaultTheme) {
-            setTheme(data.settings.defaultTheme);
-          }
-        } catch {
-          // ignore
-        }
-      })
-      .catch((err) => {
-        if (active) setError(err.message || 'Unable to load association website.');
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
+    try {
+      if (!localStorage.getItem('jdwa_theme_mode') && siteData?.settings?.defaultTheme) {
+        setTheme(siteData.settings.defaultTheme);
+      }
+    } catch {
+      // ignore
+    }
+  }, [siteData, setTheme]);
+
+  useEffect(() => {
     return () => {
-      active = false;
+      if (shareTimerRef.current) clearTimeout(shareTimerRef.current);
     };
-  }, [setTheme]);
+  }, []);
 
   const handleCopyShare = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
       setShareToast(true);
-      setTimeout(() => setShareToast(false), 2500);
+      if (shareTimerRef.current) clearTimeout(shareTimerRef.current);
+      shareTimerRef.current = setTimeout(() => setShareToast(false), 2500);
     } catch {
       setShareToast(false);
     }
@@ -60,27 +53,6 @@ export function PublicLayout() {
     const ev = siteData?.fixedEvents?.find((e) => e.id === eventId);
     if (ev) setEventModal(ev);
   };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-3 p-6">
-        <div className="w-10 h-10 rounded-full border-2 border-[var(--accent)] border-t-transparent animate-spin" />
-        <p className="text-sm text-[var(--text-muted)]">Loading Jharsuguda District Wushu Association…</p>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4 p-6 text-center">
-        <h1 className="font-display text-3xl text-[var(--accent)]">JDWA</h1>
-        <p className="text-base text-[var(--text-primary)]">{error}</p>
-        <button type="button" onClick={() => window.location.reload()} className="jdwa-btn-primary px-4 py-2 rounded-lg text-sm">
-          Retry
-        </button>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -105,7 +77,17 @@ export function PublicLayout() {
       )}
 
       <main className="flex-1">
-        <Outlet context={{ siteData, openLightbox, openEventById }} />
+        {loading || error ? (
+          <LoadState
+            loading={loading}
+            error={error}
+            retry={retry}
+            loadingMessage="Loading Jharsuguda District Wushu Association…"
+            errorMessage="Unable to load the association website. Please try again."
+          />
+        ) : (
+          <Outlet context={{ siteData, openLightbox, openEventById }} />
+        )}
       </main>
 
       <Footer sponsors={siteData?.sponsors || []} association={siteData?.association} />

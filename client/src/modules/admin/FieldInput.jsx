@@ -1,6 +1,6 @@
 import { Plus, Trash2, Upload } from 'lucide-react';
 import { useState } from 'react';
-import { apiRequest } from '../../shared/api.js';
+import { uploadFile } from '../../services/adminApi.js';
 import { useAuth } from '../../shared/AuthContext.jsx';
 
 function PhotoItemsInput({ field, value, onChange, disabled }) {
@@ -18,10 +18,7 @@ function PhotoItemsInput({ field, value, onChange, disabled }) {
     if (!file) return;
     setUploadingIdx(idx);
     try {
-      const fd = new FormData();
-      fd.append('file', file);
-      fd.append('folder', 'cms');
-      const uploaded = await apiRequest('/api/admin/upload', { method: 'POST', body: fd, isFormData: true });
+      const uploaded = await uploadFile(file);
       patch(idx, 'url', uploaded.url);
     } catch {
       // Upload errors surface via the parent form save path; keep URL editable manually.
@@ -97,14 +94,7 @@ export function FieldInput({ field, value, onChange, disabled = false, lookups =
     setUploading(true);
     setUploadErr('');
     try {
-      const fd = new FormData();
-      fd.append('file', file);
-      fd.append('folder', 'cms');
-      const uploaded = await apiRequest('/api/admin/upload', {
-        method: 'POST',
-        body: fd,
-        isFormData: true
-      });
+      const uploaded = await uploadFile(file);
       onChange(uploaded.url);
     } catch (err) {
       setUploadErr(err.message || 'Upload failed.');

@@ -1,23 +1,22 @@
 import { Award, RotateCcw } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
-import { apiRequest } from '../../shared/api.js';
+import { useMemo, useState } from 'react';
+import { getQuiz } from '../../services/publicApi.js';
+import { LoadState } from '../../shared/LoadState.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { useAsyncData } from '../../shared/useAsyncData.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 export function CommunityPage() {
-  const [questions, setQuestions] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { data, loading, error, retry } = useAsyncData(
+    async () => (await getQuiz()).questions || [],
+    []
+  );
+  const questions = data || [];
   const [difficulty, setDifficulty] = useState('Beginner');
   const [answers, setAnswers] = useState({});
   const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    apiRequest('/api/public/quiz')
-      .then((res) => setQuestions(res.questions || []))
-      .finally(() => setLoading(false));
-  }, []);
 
   const currentQuestions = useMemo(
     () => questions.filter((q) => q.difficulty === difficulty),
@@ -35,8 +34,17 @@ export function CommunityPage() {
     setSubmitted(false);
   };
 
-  if (loading) {
-    return <div className="max-w-4xl mx-auto px-4 py-16 text-sm text-[var(--text-muted)]">Loading Wushu quiz…</div>;
+  if (loading || error) {
+    return (
+      <LoadState
+        loading={loading}
+        error={error}
+        retry={retry}
+        loadingMessage="Loading Wushu quiz…"
+        errorMessage="Unable to load the Wushu quiz. Please try again."
+        className="max-w-4xl mx-auto px-4 py-16 text-sm text-[var(--text-muted)]"
+      />
+    );
   }
 
   return (

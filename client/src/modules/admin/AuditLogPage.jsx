@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { apiRequest } from '../../shared/api.js';
+import { getAuditLogs } from '../../services/adminApi.js';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 
 export function AuditLogPage() {
@@ -10,12 +10,12 @@ export function AuditLogPage() {
   const loadLogs = useCallback(async () => {
     setLoading(true);
     try {
-      const qs = new URLSearchParams();
-      if (filters.user) qs.set('user', filters.user);
-      if (filters.action) qs.set('action', filters.action);
-      if (filters.from) qs.set('from', filters.from);
-      if (filters.to) qs.set('to', filters.to);
-      const res = await apiRequest(`/api/platform/audit-logs?${qs.toString()}`);
+      const res = await getAuditLogs({
+        user: filters.user || undefined,
+        action: filters.action || undefined,
+        from: filters.from || undefined,
+        to: filters.to || undefined
+      });
       setLogs(res.items || []);
     } finally {
       setLoading(false);

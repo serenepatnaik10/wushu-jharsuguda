@@ -1,15 +1,16 @@
 import { Award as AwardIcon, ExternalLink, FileCheck, Medal, Shield, Trophy, ZoomIn } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
-import { apiRequest } from '../../shared/api.js';
+import { getAchievements } from '../../services/publicApi.js';
+import { LoadState } from '../../shared/LoadState.jsx';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { useAsyncData } from '../../shared/useAsyncData.js';
 
 export function AchievementsPage() {
   const { openLightbox } = useOutletContext();
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { data, loading, error, retry } = useAsyncData(getAchievements, []);
   const [medalFilter, setMedalFilter] = useState('All');
   const [champFilter, setChampFilter] = useState('All');
   const [yearFilter, setYearFilter] = useState('All');
@@ -23,12 +24,6 @@ export function AchievementsPage() {
   const [docModal, setDocModal] = useState(null); // 'certificates' | 'affiliations' | 'bodies'
   const [selectedCert, setSelectedCert] = useState(null);
   const [certZoom, setCertZoom] = useState(false);
-
-  useEffect(() => {
-    apiRequest('/api/public/achievements')
-      .then(setData)
-      .finally(() => setLoading(false));
-  }, []);
 
   const champNames = useMemo(() => {
     const s = new Set();
@@ -65,8 +60,16 @@ export function AchievementsPage() {
     });
   }, [data, medalFilter, champFilter, yearFilter, search]);
 
-  if (loading) {
-    return <div className="max-w-7xl mx-auto px-4 py-16 text-sm text-[var(--text-muted)]">Loading achievements…</div>;
+  if (loading || error) {
+    return (
+      <LoadState
+        loading={loading}
+        error={error}
+        retry={retry}
+        loadingMessage="Loading achievements…"
+        errorMessage="Unable to load achievements. Please try again."
+      />
+    );
   }
 
   const stats = data?.stats || {};

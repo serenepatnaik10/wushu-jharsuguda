@@ -1,23 +1,18 @@
 import { PlayCircle, ZoomIn } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
-import { apiRequest } from '../../shared/api.js';
+import { getGallery } from '../../services/publicApi.js';
+import { LoadState } from '../../shared/LoadState.jsx';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { useAsyncData } from '../../shared/useAsyncData.js';
 
 export function GalleryPage() {
   const { openLightbox } = useOutletContext();
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { data, loading, error, retry } = useAsyncData(getGallery, []);
   const [albumCat, setAlbumCat] = useState('All');
   const [selectedVideo, setSelectedVideo] = useState(null);
-
-  useEffect(() => {
-    apiRequest('/api/public/gallery')
-      .then(setData)
-      .finally(() => setLoading(false));
-  }, []);
 
   const filteredPhotos = useMemo(() => {
     return (data?.photos || []).filter((p) => albumCat === 'All' || p.albumCategory === albumCat);
@@ -34,8 +29,16 @@ export function GalleryPage() {
     [filteredPhotos]
   );
 
-  if (loading) {
-    return <div className="max-w-7xl mx-auto px-4 py-16 text-sm text-[var(--text-muted)]">Loading gallery…</div>;
+  if (loading || error) {
+    return (
+      <LoadState
+        loading={loading}
+        error={error}
+        retry={retry}
+        loadingMessage="Loading gallery…"
+        errorMessage="Unable to load the gallery. Please try again."
+      />
+    );
   }
 
   const videos = data?.videos || [];
