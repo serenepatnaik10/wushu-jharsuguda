@@ -4,6 +4,7 @@ import { useOutletContext } from 'react-router-dom';
 import { apiRequest } from '../../shared/api.js';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
+import { DemoLabel } from '../../shared/DemoLabel.jsx';
 
 export function GalleryPage() {
   const { openLightbox } = useOutletContext();
@@ -90,6 +91,7 @@ export function GalleryPage() {
                     <span className="text-xs font-bold uppercase text-[var(--accent)]">{p.albumCategory}</span>
                     <ZoomIn className="w-4 h-4 text-[var(--accent)]" />
                   </div>
+                  {p.isDemo && <DemoLabel />}
                   <h2 className="text-base font-bold text-[var(--text-primary)]">{p.title}</h2>
                   <p className="text-xs text-[var(--text-muted)]">{p.shortSubtitle}</p>
                 </div>
@@ -128,6 +130,7 @@ export function GalleryPage() {
                 </div>
                 <div className="p-4 flex flex-col gap-1">
                   <span className="text-xs font-bold uppercase text-[var(--accent)]">VIDEO • {v.duration}</span>
+                  {v.isDemo && <DemoLabel />}
                   <h3 className="text-sm font-bold text-[var(--text-primary)]">{v.title}</h3>
                   <p className="text-xs text-[var(--text-muted)]">{v.shortSubtitle}</p>
                 </div>

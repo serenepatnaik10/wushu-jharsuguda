@@ -11,6 +11,7 @@ import {
   Coach,
   Dojo,
   Faq,
+  FixedEvent,
   GalleryPhoto,
   GalleryVideo,
   MedalRecord,
@@ -59,6 +60,168 @@ export function validateDemoSeedEnvironment(environment = process.env) {
     );
   }
   return password;
+}
+
+// Sample fixed calendar events, seeded into the database (isDemo: true).
+// They used to be hardcoded in the public API routes; they belong here as
+// demo seed data until the association confirms real events.
+export const FIXED_EVENTS = [
+  {
+    eventKey: 'evt-jan-05',
+    date: '2027-01-05',
+    displayDate: '5 January 2027',
+    time: '06:30 AM – 09:30 AM',
+    title: 'District Wushu Training Camp',
+    venue: 'Sarbahal Indoor Sports Hall, Jharsuguda',
+    coach: 'Coach Amit Kumar',
+    category: 'TRAINING CAMP',
+    status: 'upcoming',
+    important: false,
+    desc: 'Intensive district-wide winter conditioning, stance alignment, and Taolu/Sanda fundamentals camp.',
+    details: ['Open to Sub-Junior, Junior, and Senior athletes', 'Stance endurance & flexibility clinic', 'Sanda ring footwork & pad work'],
+    displayOrder: 1
+  },
+  {
+    eventKey: 'evt-jan-10',
+    date: '2027-01-10',
+    displayDate: '10 January 2027',
+    time: '07:00 AM – 09:00 AM',
+    title: 'Weekly Wushu Training Session',
+    venue: 'Brajrajnagar Wushu Training Centre',
+    coach: 'Coach Rahul Singh',
+    category: 'WEEKLY SESSION',
+    status: 'upcoming',
+    important: false,
+    desc: 'Structured weekly squad session covering Changquan routines and controlled sparring drills.',
+    details: ['Morning mobility & warm-up', 'Taolu weapon form checkpoints', 'Controlled Sanda sparring rounds'],
+    displayOrder: 2
+  },
+  {
+    eventKey: 'evt-jan-15',
+    date: '2027-01-15',
+    displayDate: '15 January 2027',
+    time: '09:00 AM – 04:00 PM',
+    title: 'Inter-Academy Wushu Competition',
+    venue: 'Jharsuguda Martial Arts Academy, Sarbahal',
+    coach: 'JDWA Technical Panel',
+    category: 'COMPETITION',
+    status: 'upcoming',
+    important: true,
+    desc: 'Friendly inter-academy ranking bouts between Sarbahal and Brajrajnagar training centres.',
+    details: ['Taolu bare-hand & staff divisions', 'Sanda weight-category exhibition bouts', 'Scoring practice for junior athletes'],
+    displayOrder: 3
+  },
+  {
+    eventKey: 'evt-jan-20',
+    date: '2027-01-20',
+    displayDate: '20 January 2027',
+    time: '08:00 AM – 06:00 PM',
+    title: 'District Wushu Championship',
+    venue: 'District Stadium Complex, Jharsuguda, Odisha',
+    coach: 'JDWA Championship Committee',
+    category: 'CHAMPIONSHIP',
+    status: 'upcoming',
+    important: true,
+    desc: 'Flagship annual District Wushu Championship featuring Sub-Junior, Junior, and Senior categories.',
+    details: ['08:00 AM — Weigh-in & athlete verification', '10:00 AM — Opening ceremony & Taolu events', '02:00 PM — Sanda finals & medal presentation'],
+    displayOrder: 4
+  },
+  {
+    eventKey: 'evt-jan-25',
+    date: '2027-01-25',
+    displayDate: '25 January 2027',
+    time: '07:30 AM – 12:30 PM',
+    title: 'Athlete Selection and Assessment',
+    venue: 'Jharsuguda District Sports Hall',
+    coach: 'Coach Amit Kumar & Coach Rahul Singh',
+    category: 'SELECTION TRIAL',
+    status: 'upcoming',
+    important: true,
+    desc: 'District squad assessment and fitness trials for upcoming state-level representation.',
+    details: ['Physical conditioning & agility benchmarks', 'Taolu routine scoring evaluation', 'Sanda tactical sparring assessment'],
+    displayOrder: 5
+  },
+  {
+    eventKey: 'evt-nov-20',
+    date: '2026-11-20',
+    displayDate: '20 November 2026',
+    time: '09:00 AM – 01:00 PM',
+    title: 'Training & Technique Workshop',
+    venue: 'Jharsuguda, Odisha',
+    coach: 'Coach Amit Kumar',
+    category: 'TECHNICAL CLINIC',
+    status: 'completed',
+    important: false,
+    desc: 'Completed district-level technical workshop focused on stance alignment, Sanda ring tactics, and Taolu scoring standards.',
+    details: ['42 athletes participated across 2 centres', 'Standardized pre-championship warm-up and safety protocols'],
+    displayOrder: 6
+  }
+];
+
+const DEMO_STARTER_EMAILS = [
+  'platform@jharsugudawushu.org',
+  'secretary@jharsugudawushu.org',
+  'coach@jharsugudawushu.org',
+  'media@jharsugudawushu.org',
+  'helper@jharsugudawushu.org'
+];
+
+/**
+ * Marks every record created by this seed as demo/sample content so the
+ * public site can show its sample banner and labels until the association
+ * confirms and replaces them with real records.
+ */
+async function markSeededRecordsAsDemo(associationId) {
+  const filter = { associationId };
+  const update = { $set: { isDemo: true } };
+  await Promise.all([
+    TickerItem.updateMany(filter, update),
+    Member.updateMany(filter, update),
+    Coach.updateMany(filter, update),
+    Athlete.updateMany(filter, update),
+    Dojo.updateMany(filter, update),
+    TrainingSession.updateMany(filter, update),
+    AchievementProfile.updateMany(filter, update),
+    MedalRecord.updateMany(filter, update),
+    Championship.updateMany(filter, update),
+    Award.updateMany(filter, update),
+    Certificate.updateMany(filter, update),
+    Affiliation.updateMany(filter, update),
+    SportsBody.updateMany(filter, {
+      $set: {
+        isDemo: true,
+        verificationBadge: 'Demo Record',
+        governanceNote: 'Sample entry — recognition to be confirmed by the association.'
+      }
+    }),
+    SportsBody.updateMany(
+      { associationId, bodyName: 'Wushu Association of India (WAI)' },
+      { $set: { governanceRole: 'National sports federation for Wushu in India (sample listing — to be confirmed).' } }
+    ),
+    SportsBody.updateMany(
+      { associationId, bodyName: 'Indian Olympic Association (IOA) / MYAS' },
+      { $set: { governanceRole: 'National Olympic committee & Ministry of Youth Affairs and Sports framework (sample listing — to be confirmed).' } }
+    ),
+    SponsorPartner.updateMany(filter, update),
+    NewsArticle.updateMany(filter, update),
+    GalleryPhoto.updateMany(filter, update),
+    GalleryVideo.updateMany(filter, update),
+    PhotoAlbum.updateMany(filter, update),
+    Faq.updateMany(filter, update),
+    QuizQuestion.updateMany(filter, update),
+    FixedEvent.updateMany(filter, update),
+    HeroConfig.updateMany(filter, update),
+    HomePreviewRules.updateMany(filter, update),
+    AboutConfig.updateMany(filter, update),
+    TrainingHubConfig.updateMany(filter, update),
+    MedalStatsConfig.updateMany(filter, update),
+    PartnersSummary.updateMany(filter, update),
+    ContactInfo.updateMany(filter, update),
+    MapConfig.updateMany(filter, update),
+    EnquiryFormConfig.updateMany(filter, update),
+    Association.updateOne({ _id: associationId }, update),
+    User.updateMany({ email: { $in: DEMO_STARTER_EMAILS } }, update)
+  ]);
 }
 
 export async function seedAssociationData({ demoPassword } = {}) {
@@ -154,6 +317,16 @@ export async function seedAssociationData({ demoPassword } = {}) {
     );
   }
 
+  // Fixed public calendar events (sample records stored in the database)
+  for (const event of FIXED_EVENTS) {
+    await FixedEvent.findOneAndUpdate(
+      { associationId, eventKey: event.eventKey },
+      { $set: { ...event, associationId, isDemo: true } },
+      { upsert: true, new: true }
+    );
+  }
+  await markSeededRecordsAsDemo(associationId);
+
   // Skip content re-seeding if HeroConfig already exists for this association
   const existingHero = await HeroConfig.findOne({ associationId }).lean();
   if (existingHero) {
@@ -176,7 +349,7 @@ export async function seedAssociationData({ demoPassword } = {}) {
     stripLocationLabel: 'JHARSUGUDA, ODISHA',
     stripDisciplinesLabel: 'SANDA + TAOLU',
     stripMottoLabel: 'STRENGTH THROUGH PRACTICE',
-    stripCaption: 'Official district showcase • Sanda & Taolu disciplines (click any photo to enlarge)',
+    stripCaption: 'District showcase • Sanda & Taolu disciplines (sample photographs — click any photo to enlarge)',
     stripPhotographs: [
       {
         url: '/images/sanda-sparring.svg',
@@ -276,7 +449,7 @@ export async function seedAssociationData({ demoPassword } = {}) {
     consentNote: 'By sending, you agree to be contacted about your enquiry.',
     submitButtonLabel: 'Send message',
     successMessage: 'Thank you — your enquiry has been recorded.',
-    recipientEmail: 'contact@jharsugudawushu.org'
+    recipientEmail: ''
   });
 
   // 6. Dojos (2 listed centres)
@@ -524,7 +697,7 @@ export async function seedAssociationData({ demoPassword } = {}) {
       coachingBio: 'Leads full-contact Sanda sparring, defensive takedown drills, and competitive bout conditioning.',
       coachPhoto: '/images/avatar-coach.svg',
       coachPhotoAlt: 'Coach Rahul Singh',
-      certificationDetails: 'State Level Sanda Official (Demo Ref)',
+      certificationDetails: 'State Level Sanda (Demo Ref)',
       displayOrder: 2,
       isVisible: true
     },
@@ -732,9 +905,9 @@ export async function seedAssociationData({ demoPassword } = {}) {
 
   // 17. Recognised Sports Bodies (4 records)
   await SportsBody.insertMany([
-    { associationId, bodyName: 'International Wushu Federation (IWUF)', verificationBadge: 'Verified Governing Body', governanceRole: 'Global international federation governing Taolu & Sanda competition rules.', governanceNote: 'Listed for reference only; does not imply direct district affiliation.', officialWebsiteUrl: 'https://www.iwuf.org', isVisible: true },
-    { associationId, bodyName: 'Wushu Association of India (WAI)', verificationBadge: 'Verified National Federation', governanceRole: 'Recognised National Sports Federation for Wushu in India.', governanceNote: 'Listed for informational reference on national rules and championship pathways.', officialWebsiteUrl: 'https://wushuassociationofindia.com', isVisible: true },
-    { associationId, bodyName: 'Indian Olympic Association (IOA) / MYAS', verificationBadge: 'Verified National Framework', governanceRole: 'National Olympic committee & Ministry of Youth Affairs and Sports recognition framework.', governanceNote: 'Verified national sports governance framework.', officialWebsiteUrl: 'https://olympic.ind.in', isVisible: true },
+    { associationId, bodyName: 'International Wushu Federation (IWUF)', verificationBadge: 'Demo Record', governanceRole: 'Global international federation governing Taolu & Sanda competition rules (sample listing — to be confirmed).', governanceNote: 'Sample entry for reference only; does not imply direct district affiliation. Recognition to be confirmed by the association.', officialWebsiteUrl: 'https://www.iwuf.org', isVisible: true },
+    { associationId, bodyName: 'Wushu Association of India (WAI)', verificationBadge: 'Demo Record', governanceRole: 'National sports federation for Wushu in India (sample listing — to be confirmed).', governanceNote: 'Sample entry for informational reference on national rules and championship pathways. Recognition to be confirmed by the association.', officialWebsiteUrl: 'https://wushuassociationofindia.com', isVisible: true },
+    { associationId, bodyName: 'Indian Olympic Association (IOA) / MYAS', verificationBadge: 'Demo Record', governanceRole: 'National Olympic committee & Ministry of Youth Affairs and Sports framework (sample listing — to be confirmed).', governanceNote: 'Sample entry — recognition claims to be confirmed by the association.', officialWebsiteUrl: 'https://olympic.ind.in', isVisible: true },
     { associationId, bodyName: 'Jharsuguda District Sports Council (Demo Entry)', verificationBadge: 'Demo Record', governanceRole: 'Fictional demonstration entry showing how local district recognition records appear.', governanceNote: 'DEMO DATA ONLY — Placeholder for actual local government or district sports council documentation.', officialWebsiteUrl: '', isVisible: true }
   ]);
 
@@ -785,7 +958,7 @@ export async function seedAssociationData({ demoPassword } = {}) {
       category: 'Achievements',
       displayMonthYear: 'Oct 2026',
       title: 'Celebrating the journey to the podium',
-      shortSummary: 'Verified results and the athletes behind each achievement.',
+      shortSummary: 'Match results and the athletes behind each achievement.',
       fullArticleBody:
         'Behind every district and state medal lies months of disciplined preparation, early-morning conditioning, and constructive feedback from dedicated coaches.\n\nWe honour all demonstration medalists—including Aarav Sharma, Riya Patel, Aditya Das, Sneha Mishra, and our entire district squad—for representing Jharsuguda with integrity and sportsmanship.',
       coverPhoto: '/images/podium.svg',
@@ -911,6 +1084,8 @@ export async function seedAssociationData({ demoPassword } = {}) {
     { associationId, difficulty: 'Advanced', question: 'What is the standard annual reference date used by JDWA to calculate student age categories?', optionA: '1 April', optionB: '1 January', optionC: '1 July', optionD: 'Tournament Day', correctAnswer: 'B', explanation: 'Student age is calculated from Date of Birth using 1 January of the relevant year.', isVisible: true },
     { associationId, difficulty: 'Advanced', question: 'What happens in Sanda if a fighter steps or is thrown off the Lei Tai twice in one round?', optionA: 'Warning only', optionB: 'Opponent wins the round', optionC: 'Match restarts', optionD: 'Extra time', correctAnswer: 'B', explanation: 'Forcing an opponent off the Lei Tai platform twice in a round wins the round under standard Sanda rules.', isVisible: true }
   ]);
+
+  await markSeededRecordsAsDemo(associationId);
 
   return { associationId, skippedContent: false };
 }

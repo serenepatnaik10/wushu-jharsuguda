@@ -4,6 +4,7 @@ import { useOutletContext } from 'react-router-dom';
 import { apiRequest } from '../../shared/api.js';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
+import { DemoLabel } from '../../shared/DemoLabel.jsx';
 
 export function AboutPage() {
   const { openLightbox } = useOutletContext();
@@ -124,6 +125,7 @@ export function AboutPage() {
                   className="w-16 h-16 rounded-full object-cover border-2 border-[var(--accent)]"
                 />
                 <span className="text-xs font-bold uppercase text-[var(--accent)]">{m.designation}</span>
+                {m.isDemo && <DemoLabel />}
                 <h3 className="text-base font-bold text-[var(--text-primary)]">{m.fullName}</h3>
                 <p className="text-xs text-[var(--text-muted)] line-clamp-2">{m.roleBiography}</p>
               </button>
@@ -155,6 +157,7 @@ export function AboutPage() {
                 />
                 <div className="flex flex-col gap-0.5">
                   <span className="text-xs font-bold uppercase text-[var(--accent)]">{c.designation}</span>
+                  {c.isDemo && <DemoLabel />}
                   <h3 className="text-base font-bold text-[var(--text-primary)]">{c.coachName}</h3>
                   <p className="text-xs text-[var(--text-muted)]">{c.coachingExperience} • {c.assignedTrainingCentre}</p>
                 </div>
@@ -222,6 +225,7 @@ export function AboutPage() {
                 />
                 <div className="min-w-0">
                   <span className="text-xs font-bold uppercase text-[var(--accent)]">{a.computedCategory}</span>
+                  {a.isDemo && <DemoLabel />}
                   <h3 className="text-base font-bold text-[var(--text-primary)] truncate">{a.fullName}</h3>
                   <p className="text-xs text-[var(--text-muted)] truncate">{a.primaryDiscipline}</p>
                   <p className="text-xs text-[var(--text-muted)] truncate">{a.centreName}</p>

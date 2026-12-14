@@ -135,9 +135,12 @@ code changes.
 
 - **Logo and photos** — the current logo and pictures are placeholders. The association
   must supply the approved logo and real, consented photographs (PRD Section 9, item 8).
-- **Demo facts** — phone numbers, certificates, affiliations, results and the
-  "Verified" badges on sports bodies are sample data marked DEMO. Verify every record
-  and web link before publishing (Section 9, item 4).
+- **Demo facts** — phone numbers, certificates, affiliations, results, sports-body
+  listings, people, centres and events currently shown are sample content: seeded
+  records carry `isDemo: true`, cards show a "Sample" label, and a banner says
+  "This site is showing sample content." while any demo record exists. Verify or
+  replace every record and web link before publishing — see
+  `docs/FACTS_TO_CONFIRM.md` (Section 9, item 4).
 - **Age bands** — categories use Sub-Junior 6–11, Junior 12–17, Senior 18–40+ as of
   1 January. These are not yet confirmed by the association (Section 9, item 5).
 
@@ -151,7 +154,9 @@ code changes.
 
 ## Assumptions made
 
-- Website address `https://jharsugudawushu.org` (change with `SITE_URL`).
+- Official website address is **not yet confirmed** — no domain is assumed anywhere.
+  Set `SITE_URL` to the confirmed address (required in production; the server
+  refuses to start without it). See `docs/FACTS_TO_CONFIRM.md`.
 - The hero "Register" button links to the Contact enquiry form (online registration is
   out of scope in this version), and its label is editable.
 - Home previews (latest news, first FAQs, award summary) follow the Home Preview Rules;

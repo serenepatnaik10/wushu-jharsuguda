@@ -4,6 +4,7 @@ import { useOutletContext } from 'react-router-dom';
 import { apiRequest } from '../../shared/api.js';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
+import { DemoLabel } from '../../shared/DemoLabel.jsx';
 
 export function AchievementsPage() {
   const { openLightbox } = useOutletContext();
@@ -216,6 +217,7 @@ export function AchievementsPage() {
                       {p.primaryMedalTier}
                     </span>
                   </div>
+                  {p.isDemo && <DemoLabel />}
                   <p className="text-xs text-[var(--text-muted)] flex-1 line-clamp-2">{p.achievementStory}</p>
                   <div className="flex items-center justify-between pt-2 border-t border-[var(--border-subtle)] text-xs font-semibold">
                     <span className="text-[var(--accent)]">
@@ -270,8 +272,8 @@ export function AchievementsPage() {
             >
               <Medal className="w-6 h-6 text-[var(--accent)]" />
               <span className="text-xs font-bold uppercase text-[var(--accent)]">DOCUMENT / 03 • {sportsBodies.length} ORGANISATIONS</span>
-              <h3 className="text-lg font-bold text-[var(--text-primary)]">Recognised sports bodies</h3>
-              <p className="text-sm text-[var(--text-muted)] flex-1">Verified Governing Bodies &amp; Reference Directory</p>
+              <h3 className="text-lg font-bold text-[var(--text-primary)]">Sports bodies</h3>
+              <p className="text-sm text-[var(--text-muted)] flex-1">Sample listings — recognition to be confirmed</p>
               <span className="text-xs font-semibold text-[var(--accent)] pt-2">Review details →</span>
             </button>
           </div>
@@ -300,6 +302,7 @@ export function AchievementsPage() {
                   />
                   <div className="p-3">
                     <span className="text-xs font-bold uppercase text-[var(--accent)]">{alb.section}</span>
+                    {alb.isDemo && <DemoLabel />}
                     <p className="text-sm font-semibold text-[var(--text-primary)]">{alb.title}</p>
                   </div>
                 </button>
@@ -490,6 +493,7 @@ export function AchievementsPage() {
               className="p-4 rounded-xl bg-[var(--bg-band)] border border-[var(--border-subtle)] text-left flex flex-col gap-1 hover:border-[var(--border-strong)]"
             >
               <span className="text-xs font-bold uppercase text-[var(--medal-gold)]">{a.yearReceived} • {a.associatedEvent}</span>
+              {a.isDemo && <DemoLabel />}
               <h3 className="text-base font-bold text-[var(--text-primary)]">{a.awardTitle}</h3>
               <p className="text-xs text-[var(--text-muted)]">Recipient: {a.recipientName} ({a.categoryRole})</p>
             </button>
@@ -521,7 +525,7 @@ export function AchievementsPage() {
             ? `Certificates (${certificates.length})`
             : docModal === 'affiliations'
               ? `Affiliations (${affiliations.length})`
-              : `Recognised Sports Bodies (${sportsBodies.length})`
+              : `Sports Bodies (${sportsBodies.length})`
         }
       >
         {docModal === 'certificates' && (
@@ -538,7 +542,7 @@ export function AchievementsPage() {
               >
                 <div className="flex justify-between text-xs font-bold text-[var(--accent)]">
                   <span>{cert.certificateCode || 'CERT'}</span>
-                  {cert.isDemo && <span>DEMO</span>}
+                  {cert.isDemo && <DemoLabel />}
                 </div>
                 <h3 className="text-sm font-bold text-[var(--text-primary)]">{cert.title}</h3>
                 <p className="text-xs text-[var(--text-muted)]">{cert.athleteName} • {cert.eventAchievement}</p>
@@ -556,6 +560,7 @@ export function AchievementsPage() {
                   <span>{aff.referenceNumber}</span>
                 </div>
                 <h3 className="text-base font-bold text-[var(--text-primary)]">{aff.organisationName}</h3>
+                {aff.isDemo && <DemoLabel />}
                 <p className="text-xs text-[var(--text-muted)]">{aff.validityPeriod}</p>
                 <p className="text-sm text-[var(--text-muted)]">{aff.description}</p>
               </div>
@@ -570,6 +575,7 @@ export function AchievementsPage() {
                 <span className="w-fit px-2 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold uppercase text-[var(--accent)]">
                   {b.verificationBadge}
                 </span>
+                {b.isDemo && <DemoLabel />}
                 <h3 className="text-base font-bold text-[var(--text-primary)]">{b.bodyName}</h3>
                 <p className="text-sm text-[var(--text-muted)]">{b.governanceRole}</p>
                 <p className="text-xs text-[var(--text-muted)]">{b.governanceNote}</p>

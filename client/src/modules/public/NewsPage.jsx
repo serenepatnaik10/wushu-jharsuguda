@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { apiRequest } from '../../shared/api.js';
 import { SEOHead } from '../../shared/SEOHead.jsx';
+import { DemoLabel } from '../../shared/DemoLabel.jsx';
 
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -111,6 +112,7 @@ export function NewsPage() {
                     <span className="text-xs font-bold uppercase text-[var(--accent)]">
                       {art.category} / {art.displayMonthYear}
                     </span>
+                    {art.isDemo && <DemoLabel />}
                     <h2 className="text-lg font-bold text-[var(--text-primary)]">{art.title}</h2>
                     <p className="text-sm text-[var(--text-muted)] flex-1">{art.shortSummary}</p>
                     <Link
@@ -196,6 +198,7 @@ export function NewsPage() {
                     <span className="w-fit px-2 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold uppercase text-[var(--accent)]">
                       {ev.status} • {ev.category}
                     </span>
+                    {ev.isDemo && <DemoLabel />}
                     <h3 className="text-base font-bold text-[var(--text-primary)]">{ev.title}</h3>
                     <p className="text-xs font-semibold text-[var(--accent)]">{ev.displayDate} • {ev.time}</p>
                     <p className="text-xs text-[var(--text-muted)]">{ev.venue}</p>
@@ -286,6 +289,7 @@ export function NewsPage() {
                     selectedDayEvents.map((ev) => (
                       <div key={ev.id} className="p-3.5 rounded-lg bg-[var(--bg-band)] flex flex-col gap-1">
                         <span className="text-xs font-bold uppercase text-[var(--accent)]">{ev.status} • {ev.time}</span>
+                        {ev.isDemo && <DemoLabel />}
                         <h4 className="text-sm font-bold text-[var(--text-primary)]">{ev.title}</h4>
                         <p className="text-xs text-[var(--text-muted)]">{ev.venue}</p>
                         <p className="text-xs text-[var(--text-muted)]">{ev.desc}</p>

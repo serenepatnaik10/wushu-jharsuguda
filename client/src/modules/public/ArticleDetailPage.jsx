@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, useOutletContext, useParams } from 'react-router-dom';
 import { apiRequest } from '../../shared/api.js';
 import { SEOHead } from '../../shared/SEOHead.jsx';
+import { DemoLabel } from '../../shared/DemoLabel.jsx';
 
 export function ArticleDetailPage() {
   const { id } = useParams();
@@ -46,6 +47,7 @@ export function ArticleDetailPage() {
           <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
             {article.category} • {article.displayMonthYear} • {article.authorSourceLabel}
           </span>
+          {article.isDemo && <DemoLabel />}
           <h1 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)]">{article.title}</h1>
           <p className="font-editorial text-lg text-[var(--text-muted)]">{article.shortSummary}</p>
         </div>

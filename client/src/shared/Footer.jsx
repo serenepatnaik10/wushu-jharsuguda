@@ -1,6 +1,7 @@
 import { Award, Check, Copy, Handshake, Moon, Shield, Sun } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { DemoLabel } from './DemoLabel.jsx';
 import { useTheme } from './ThemeContext.jsx';
 
 export function Footer({ sponsors = [], association }) {
@@ -153,6 +154,7 @@ export function Footer({ sponsors = [], association }) {
                   {activeItems.map((item) => (
                     <article key={item._id || item.name} className="jdwa-surface rounded-lg p-4 flex flex-col gap-1.5">
                       <span className="text-xs font-bold uppercase text-[var(--accent)]">{item.category}</span>
+                      {item.isDemo && <DemoLabel />}
                       {item.logo ? (
                         <img src={item.logo} alt={`${item.name} logo`} loading="lazy" className="h-10 w-auto object-contain self-start" />
                       ) : null}

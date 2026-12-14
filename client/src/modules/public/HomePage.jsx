@@ -1,6 +1,7 @@
 import { ArrowUpRight, ChevronDown, HelpCircle, MapPin, Medal, Trophy } from 'lucide-react';
 import { Link, useOutletContext } from 'react-router-dom';
 import { SEOHead } from '../../shared/SEOHead.jsx';
+import { DemoLabel } from '../../shared/DemoLabel.jsx';
 
 export function HomePage() {
   const { siteData, openLightbox } = useOutletContext();
@@ -31,7 +32,7 @@ export function HomePage() {
     <div>
       <SEOHead
         title="Home"
-        description="Official website of Jharsuguda District Wushu Association (JDWA) — Taolu & Sanda training centres, coaches, achievements, news, and Wushu quiz."
+        description="Jharsuguda District Wushu Association (JDWA) — Taolu & Sanda training centres, coaches, achievements, news, and Wushu quiz."
       />
 
       {/* HERO SECTION */}
@@ -195,6 +196,7 @@ export function HomePage() {
                   <span className="text-xs font-bold uppercase text-[var(--accent)]">
                     {art.category} / {art.displayMonthYear}
                   </span>
+                  {art.isDemo && <DemoLabel />}
                   <h3 className="text-lg font-bold text-[var(--text-primary)]">{art.title}</h3>
                   <p className="text-sm text-[var(--text-muted)] flex-1">{art.shortSummary}</p>
                   <Link
@@ -252,6 +254,7 @@ export function HomePage() {
                   <span className="text-xs font-bold uppercase text-[var(--medal-gold)]">
                     {aw.yearReceived} • {aw.associatedEvent}
                   </span>
+                  {aw.isDemo && <DemoLabel />}
                   <h3 className="text-base font-bold text-[var(--text-primary)]">{aw.awardTitle}</h3>
                   <p className="text-sm text-[var(--text-muted)]">Recipient: {aw.recipientName}</p>
                 </div>
@@ -271,6 +274,7 @@ export function HomePage() {
               {dojos.map((d) => (
                 <div key={d._id} className="jdwa-surface rounded-xl p-4 flex flex-col gap-1">
                   <span className="text-xs font-bold uppercase text-[var(--accent)]">{d.centreTag}</span>
+                  {d.isDemo && <DemoLabel />}
                   <h3 className="text-base font-bold text-[var(--text-primary)]">{d.name}</h3>
                   <p className="text-sm text-[var(--text-muted)] inline-flex items-center gap-1.5">
                     <MapPin className="w-4 h-4 text-[var(--accent)] shrink-0" />

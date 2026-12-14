@@ -2,6 +2,7 @@ import { Award, RotateCcw } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { apiRequest } from '../../shared/api.js';
 import { SEOHead } from '../../shared/SEOHead.jsx';
+import { DemoLabel } from '../../shared/DemoLabel.jsx';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -79,6 +80,7 @@ export function CommunityPage() {
             const chosen = answers[q._id];
             return (
               <div key={q._id} className="jdwa-surface rounded-xl p-5 flex flex-col gap-3">
+                {q.isDemo && <DemoLabel />}
                 <p className="text-base font-bold text-[var(--text-primary)]">
                   {idx + 1}. {q.question}
                 </p>

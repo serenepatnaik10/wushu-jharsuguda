@@ -12,6 +12,7 @@ export const TickerItem = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       stripLabel: { type: String, default: 'LATEST UPDATES' },
       tag: {
         type: String,
@@ -36,6 +37,7 @@ export const Member = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       fullName: { type: String, required: true, trim: true },
       designation: {
         type: String,
@@ -59,6 +61,7 @@ export const Coach = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       coachName: { type: String, required: true, trim: true },
       designation: { type: String, required: true, trim: true },
       coachingExperience: { type: String, required: true, trim: true },
@@ -79,6 +82,7 @@ export const Athlete = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       fullName: { type: String, required: true, trim: true, index: true },
       dateOfBirth: { type: String, default: '' }, // Private: YYYY-MM-DD, never returned publicly
       affiliatedDojoId: { type: mongoose.Schema.Types.ObjectId, ref: 'Dojo', default: null },
@@ -101,6 +105,7 @@ export const Dojo = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       centreTag: { type: String, required: true, trim: true },
       name: { type: String, required: true, trim: true, index: true },
       fullAddress: { type: String, required: true, trim: true },
@@ -129,6 +134,7 @@ export const TrainingSession = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       title: { type: String, required: true, trim: true },
       sessionDate: { type: Date, required: true, index: true },
       timeWindow: { type: String, required: true, trim: true },
@@ -153,6 +159,7 @@ export const AchievementProfile = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       athleteId: { type: mongoose.Schema.Types.ObjectId, ref: 'Athlete', required: true, index: true },
       primaryMedalTier: { type: String, enum: ['Gold', 'Silver', 'Bronze'], required: true, index: true },
       activeAchievementYears: { type: String, required: true },
@@ -172,6 +179,7 @@ export const Championship = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       name: { type: String, required: true, trim: true, index: true },
       associationRole: { type: String, enum: ['Conducted', 'Participated'], required: true, index: true },
       championshipDates: { type: String, required: true },
@@ -192,6 +200,7 @@ export const MedalRecord = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       athleteId: { type: mongoose.Schema.Types.ObjectId, ref: 'Athlete', required: true, index: true },
       championshipId: { type: mongoose.Schema.Types.ObjectId, ref: 'Championship', required: true, index: true },
       year: { type: Number, required: true, index: true },
@@ -209,6 +218,7 @@ export const Award = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       awardTitle: { type: String, required: true, trim: true },
       recipientName: { type: String, required: true, trim: true },
       categoryRole: { type: String, required: true, trim: true },
@@ -228,6 +238,7 @@ export const Certificate = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       certificateCode: { type: String, default: '' },
       title: { type: String, required: true, trim: true },
       athleteName: { type: String, required: true, trim: true },
@@ -252,6 +263,7 @@ export const Affiliation = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       organisationName: { type: String, required: true, trim: true },
       affiliationType: { type: String, required: true },
       referenceNumber: { type: String, required: true },
@@ -271,6 +283,7 @@ export const SportsBody = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       bodyName: { type: String, required: true, trim: true },
       verificationBadge: {
         type: String,
@@ -291,6 +304,7 @@ export const SponsorPartner = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       name: { type: String, required: true, trim: true },
       category: {
         type: String,
@@ -312,6 +326,7 @@ export const NewsArticle = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       category: { type: String, enum: ['Training', 'Association', 'Achievements', 'Championships'], required: true, index: true },
       displayMonthYear: { type: String, required: true },
       title: { type: String, required: true, trim: true },
@@ -334,6 +349,7 @@ export const GalleryPhoto = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       albumCategory: { type: String, enum: ['Championships', 'Training', 'Awards'], required: true, index: true },
       title: { type: String, required: true, trim: true },
       shortSubtitle: { type: String, required: true },
@@ -352,6 +368,7 @@ export const GalleryVideo = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       title: { type: String, required: true, trim: true },
       duration: { type: String, required: true },
       shortSubtitle: { type: String, required: true },
@@ -369,6 +386,7 @@ export const PhotoAlbum = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       section: { type: String, enum: ['Achievements', 'Recognition', 'FAQs'], required: true, index: true },
       photograph: { type: String, default: '' },
       title: { type: String, required: true, trim: true },
@@ -402,6 +420,7 @@ export const Faq = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       category: {
         type: String,
         enum: ['Introduction & History', 'Styles & Techniques', 'Training, Safety & Equipment', 'Competitions & Rules', 'Achievements'],
@@ -424,6 +443,7 @@ export const QuizQuestion = mongoose.model(
   new mongoose.Schema(
     {
       associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
       difficulty: { type: String, enum: ['Beginner', 'Intermediate', 'Advanced'], required: true, index: true },
       question: { type: String, required: true, trim: true },
       optionA: { type: String, required: true },
@@ -437,3 +457,30 @@ export const QuizQuestion = mongoose.model(
     { timestamps: true }
   )
 );
+
+export const FixedEvent = mongoose.model(
+  'FixedEvent',
+  new mongoose.Schema(
+    {
+      associationId: assocRef,
+      isDemo: { type: Boolean, default: false, index: true },
+      eventKey: { type: String, required: true, trim: true },
+      date: { type: String, default: '' },
+      displayDate: { type: String, default: '' },
+      time: { type: String, default: '' },
+      title: { type: String, required: true, trim: true },
+      venue: { type: String, default: '', trim: true },
+      coach: { type: String, default: '', trim: true },
+      category: { type: String, default: '', trim: true },
+      status: { type: String, default: 'upcoming', trim: true },
+      important: { type: Boolean, default: false },
+      desc: { type: String, default: '' },
+      details: [{ type: String, trim: true }],
+      isVisible: { type: Boolean, default: true, index: true },
+      displayOrder: { type: Number, default: 1 }
+    },
+    { timestamps: true }
+  )
+);
+
+FixedEvent.schema.index({ associationId: 1, eventKey: 1 }, { unique: true });

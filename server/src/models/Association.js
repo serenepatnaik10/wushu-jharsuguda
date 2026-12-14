@@ -7,7 +7,8 @@ const associationSchema = new mongoose.Schema(
     shortCode: { type: String, required: true, trim: true },
     district: { type: String, required: true, trim: true },
     state: { type: String, default: 'Odisha', trim: true },
-    isActive: { type: Boolean, default: true }
+    isActive: { type: Boolean, default: true },
+    isDemo: { type: Boolean, default: false }
   },
   { timestamps: true }
 );

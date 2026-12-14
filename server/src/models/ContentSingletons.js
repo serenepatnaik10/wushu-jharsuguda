@@ -19,6 +19,7 @@ export const HeroConfig = mongoose.model(
   new mongoose.Schema(
     {
       ...assocField,
+      isDemo: { type: Boolean, default: false },
       topTagline: { type: String, default: 'DISCIPLINE. COURAGE. COMMUNITY.' },
       headlineLine1: { type: String, default: 'ROOTED IN DISCIPLINE.' },
       headlineLine2: { type: String, default: 'BUILT FOR GREATNESS.' },
@@ -47,6 +48,7 @@ export const HomePreviewRules = mongoose.model(
   new mongoose.Schema(
     {
       ...assocField,
+      isDemo: { type: Boolean, default: false },
       latestNewsCardsShown: { type: Number, default: 3, min: 1, max: 12 },
       faqsShownInAccordion: { type: Number, default: 4, min: 1, max: 20 },
       awardsNamedInSummary: { type: Number, default: 3, min: 1, max: 20 },
@@ -62,6 +64,7 @@ export const AboutConfig = mongoose.model(
   new mongoose.Schema(
     {
       ...assocField,
+      isDemo: { type: Boolean, default: false },
       sectionHeading: { type: String, default: 'More than a sport. A way forward.' },
       leadStatement: { type: String, default: '' },
       ourHistory: { type: String, default: '' },
@@ -80,6 +83,7 @@ export const TrainingHubConfig = mongoose.model(
   new mongoose.Schema(
     {
       ...assocField,
+      isDemo: { type: Boolean, default: false },
       panelHeading: { type: String, default: 'Training Centres, Schedules & Sessions' },
       weeklySchedule: { type: String, default: '' },
       monthlyScheduleAndCoaches: { type: String, default: '' }
@@ -93,6 +97,7 @@ export const MedalStatsConfig = mongoose.model(
   new mongoose.Schema(
     {
       ...assocField,
+      isDemo: { type: Boolean, default: false },
       statisticsHeading: { type: String, default: 'Championships & Medal Statistics' },
       introductoryText: { type: String, default: 'Calculated from championship and athlete records.' },
       medalFilterLabels: { type: String, default: 'All Winners; Gold, Silver, Bronze Medal Winners' },
@@ -109,6 +114,7 @@ export const PartnersSummary = mongoose.model(
   new mongoose.Schema(
     {
       ...assocField,
+      isDemo: { type: Boolean, default: false },
       partnersAndSupportersList: { type: String, default: '' }
     },
     { timestamps: true }
@@ -120,6 +126,7 @@ export const ContactInfo = mongoose.model(
   new mongoose.Schema(
     {
       ...assocField,
+      isDemo: { type: Boolean, default: false },
       sectionHeading: { type: String, default: 'Step onto the mat.' },
       introPrompt: { type: String, default: 'Have a question about training, events or the association? Send us a message.' },
       officeDetails: { type: String, default: '' },
@@ -136,6 +143,7 @@ export const MapConfig = mongoose.model(
   new mongoose.Schema(
     {
       ...assocField,
+      isDemo: { type: Boolean, default: false },
       mapSectionHeading: { type: String, default: 'Find us here.' },
       mapLocation: { type: String, default: '83.98,21.84,84.04,21.88' },
       mapButtonLabel: { type: String, default: 'Open map' },
@@ -150,6 +158,7 @@ export const EnquiryFormConfig = mongoose.model(
   new mongoose.Schema(
     {
       ...assocField,
+      isDemo: { type: Boolean, default: false },
       formHeading: { type: String, default: 'Send an enquiry' },
       fullNameEnabled: { type: Boolean, default: true },
       emailEnabled: { type: Boolean, default: true },
@@ -162,7 +171,7 @@ export const EnquiryFormConfig = mongoose.model(
       consentNote: { type: String, default: 'By sending, you agree to be contacted about your enquiry.' },
       submitButtonLabel: { type: String, default: 'Send message' },
       successMessage: { type: String, default: 'Thank you — your enquiry has been recorded.' },
-      recipientEmail: { type: String, default: 'contact@jharsugudawushu.org' }
+      recipientEmail: { type: String, default: '' }
     },
     { timestamps: true }
   )

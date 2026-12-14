@@ -44,7 +44,7 @@ export function createApp() {
   app.use('/api/platform', platformRoutes);
 
   // Dynamic sitemap: static pages + published news articles (SEO, PRD Section 6.11).
-  app.get('/sitemap.xml', async (_req, res) => {
+  app.get('/sitemap.xml', async (req, res) => {
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const urls = [
       '/',
@@ -72,8 +72,9 @@ export function createApp() {
     } catch {
       // Database unavailable: still serve the static pages so crawlers never get a 500.
     }
+    const baseUrl = env.siteUrl || `${req.protocol}://${req.get('host')}`;
     const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-      .map((u) => `  <url><loc>${esc(env.siteUrl + u)}</loc></url>`)
+      .map((u) => `  <url><loc>${esc(baseUrl + u)}</loc></url>`)
       .join('\n')}\n</urlset>\n`;
     res.type('application/xml').send(body);
   });

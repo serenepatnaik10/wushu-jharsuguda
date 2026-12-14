@@ -60,6 +60,7 @@ export function computeAthletePublicSummary(athlete, rules = DEFAULT_AGE_RULES) 
     primaryDiscipline: athlete.primaryDiscipline,
     computedCategory,
     publishConsent: Boolean(athlete.publishConsent),
+    isDemo: Boolean(athlete.isDemo),
     // Never leak DOB, medical notes, identity docs, or contact details publicly.
     athletePhoto: canShowPhoto ? athlete.athletePhoto : '',
     athletePhotoAlt: canShowPhoto ? (athlete.athletePhotoAlt || athlete.fullName) : ''

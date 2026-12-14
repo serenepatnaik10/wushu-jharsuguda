@@ -58,7 +58,7 @@ export function AdminLoginPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@jharsugudawushu.org"
+              placeholder="name@example.com"
               className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2 text-sm text-[var(--text-primary)]"
             />
           </label>

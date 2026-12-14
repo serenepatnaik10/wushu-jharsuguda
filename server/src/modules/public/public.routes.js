@@ -24,6 +24,7 @@ import {
   Dojo,
   EnquirySubmission,
   Faq,
+  FixedEvent,
   GalleryPhoto,
   GalleryVideo,
   MedalRecord,
@@ -38,6 +39,7 @@ import {
 } from '../../models/ContentCollections.js';
 import { recordAudit } from '../../services/audit.service.js';
 import { sendEmail } from '../../services/email.service.js';
+import { associationHasDemoContent } from '../../shared/accessGuards.js';
 import {
   calcAgeAsOfJan1,
   classifyAgeCategory,
@@ -81,93 +83,18 @@ function computeStatsFromRecords(championships, medalRecords) {
   };
 }
 
-// Fixed read-only public Competition Calendar items (per PRD Non-goals & Section 9 #2)
-const FIXED_PUBLIC_EVENTS = [
-  {
-    id: 'evt-jan-05',
-    date: '2027-01-05',
-    displayDate: '5 January 2027',
-    time: '06:30 AM – 09:30 AM',
-    title: 'District Wushu Training Camp',
-    venue: 'Sarbahal Indoor Sports Hall, Jharsuguda',
-    coach: 'Coach Amit Kumar',
-    category: 'TRAINING CAMP',
-    status: 'upcoming',
-    important: false,
-    desc: 'Intensive district-wide winter conditioning, stance alignment, and Taolu/Sanda fundamentals camp.',
-    details: ['Open to Sub-Junior, Junior, and Senior athletes', 'Stance endurance & flexibility clinic', 'Sanda ring footwork & pad work']
-  },
-  {
-    id: 'evt-jan-10',
-    date: '2027-01-10',
-    displayDate: '10 January 2027',
-    time: '07:00 AM – 09:00 AM',
-    title: 'Weekly Wushu Training Session',
-    venue: 'Brajrajnagar Wushu Training Centre',
-    coach: 'Coach Rahul Singh',
-    category: 'WEEKLY SESSION',
-    status: 'upcoming',
-    important: false,
-    desc: 'Structured weekly squad session covering Changquan routines and controlled sparring drills.',
-    details: ['Morning mobility & warm-up', 'Taolu weapon form checkpoints', 'Controlled Sanda sparring rounds']
-  },
-  {
-    id: 'evt-jan-15',
-    date: '2027-01-15',
-    displayDate: '15 January 2027',
-    time: '09:00 AM – 04:00 PM',
-    title: 'Inter-Academy Wushu Competition',
-    venue: 'Jharsuguda Martial Arts Academy, Sarbahal',
-    coach: 'JDWA Technical Panel',
-    category: 'COMPETITION',
-    status: 'upcoming',
-    important: true,
-    desc: 'Friendly inter-academy ranking bouts between Sarbahal and Brajrajnagar training centres.',
-    details: ['Taolu bare-hand & staff divisions', 'Sanda weight-category exhibition bouts', 'Official scoring practice for junior athletes']
-  },
-  {
-    id: 'evt-jan-20',
-    date: '2027-01-20',
-    displayDate: '20 January 2027',
-    time: '08:00 AM – 06:00 PM',
-    title: 'District Wushu Championship',
-    venue: 'District Stadium Complex, Jharsuguda, Odisha',
-    coach: 'JDWA Championship Committee',
-    category: 'CHAMPIONSHIP',
-    status: 'upcoming',
-    important: true,
-    desc: 'Flagship annual District Wushu Championship featuring Sub-Junior, Junior, and Senior categories.',
-    details: ['08:00 AM — Weigh-in & athlete verification', '10:00 AM — Opening ceremony & Taolu events', '02:00 PM — Sanda finals & medal presentation']
-  },
-  {
-    id: 'evt-jan-25',
-    date: '2027-01-25',
-    displayDate: '25 January 2027',
-    time: '07:30 AM – 12:30 PM',
-    title: 'Athlete Selection and Assessment',
-    venue: 'Jharsuguda District Sports Hall',
-    coach: 'Coach Amit Kumar & Coach Rahul Singh',
-    category: 'SELECTION TRIAL',
-    status: 'upcoming',
-    important: true,
-    desc: 'District squad assessment and fitness trials for upcoming state-level representation.',
-    details: ['Physical conditioning & agility benchmarks', 'Taolu routine scoring evaluation', 'Sanda tactical sparring assessment']
-  },
-  {
-    id: 'evt-nov-20',
-    date: '2026-11-20',
-    displayDate: '20 November 2026',
-    time: '09:00 AM – 01:00 PM',
-    title: 'Training & Technique Workshop',
-    venue: 'Jharsuguda, Odisha',
-    coach: 'Coach Amit Kumar',
-    category: 'TECHNICAL CLINIC',
-    status: 'completed',
-    important: false,
-    desc: 'Completed district-level technical workshop focused on stance alignment, Sanda ring tactics, and Taolu scoring standards.',
-    details: ['42 athletes participated across 2 centres', 'Standardized pre-championship warm-up and safety protocols']
-  }
+const DEMO_CHECK_MODELS = [
+  TickerItem, Member, Coach, Athlete, Dojo, TrainingSession, AchievementProfile, Championship,
+  MedalRecord, Award, Certificate, Affiliation, SportsBody, SponsorPartner, NewsArticle,
+  GalleryPhoto, GalleryVideo, PhotoAlbum, Faq, QuizQuestion, FixedEvent
 ];
+
+async function loadFixedEvents(associationId) {
+  const events = await FixedEvent.find({ associationId, isVisible: true })
+    .sort({ displayOrder: 1, date: 1 })
+    .lean();
+  return events.map((event) => ({ ...event, id: event.eventKey || String(event._id) }));
+}
 
 router.get(
   '/site',
@@ -224,6 +151,10 @@ router.get(
 
     const athletesCount = await Athlete.countDocuments({ associationId, isVisible: true });
     const stats = computeStatsFromRecords(championships, medals);
+    const [fixedEvents, hasDemoContent] = await Promise.all([
+      loadFixedEvents(associationId),
+      associationHasDemoContent(DEMO_CHECK_MODELS, associationId)
+    ]);
 
     res.json({
       association: {
@@ -264,7 +195,8 @@ router.get(
             successMessage: enquiryConfig.successMessage
           }
         : null,
-      fixedEvents: FIXED_PUBLIC_EVENTS
+      hasDemoContent,
+      fixedEvents
     });
   })
 );
@@ -281,7 +213,7 @@ router.get(
       Coach.find({ associationId, isVisible: true }).sort({ displayOrder: 1 }).lean(),
       // Strictly project only non-sensitive fields; compute category & enforce minor photo consent.
       Athlete.find({ associationId, isVisible: true })
-        .select('fullName dateOfBirth centreName primaryDiscipline athletePhoto athletePhotoAlt publishConsent')
+        .select('fullName dateOfBirth centreName primaryDiscipline athletePhoto athletePhotoAlt publishConsent isDemo')
         .sort({ fullName: 1 })
         .lean()
     ]);
@@ -344,7 +276,7 @@ router.get(
       albums
     ] = await Promise.all([
       AchievementProfile.find({ associationId, isVisible: true })
-        .populate('athleteId', 'fullName dateOfBirth centreName primaryDiscipline athletePhoto athletePhotoAlt publishConsent')
+        .populate('athleteId', 'fullName dateOfBirth centreName primaryDiscipline athletePhoto athletePhotoAlt publishConsent isDemo')
         .lean(),
       MedalRecord.find({ associationId, isVisible: true })
         .populate('athleteId', 'fullName')
@@ -415,6 +347,7 @@ router.get(
           photo: safeAth.athletePhoto,
           photoAlt: safeAth.athletePhotoAlt,
           primaryMedalTier: p.primaryMedalTier,
+          isDemo: Boolean(p.isDemo || safeAth.isDemo),
           activeAchievementYears: p.activeAchievementYears,
           achievementStory: p.achievementStory,
           awardsReceived: p.awardsReceived || [],
@@ -461,10 +394,11 @@ router.get(
       .sort({ publicationDate: -1 })
       .lean();
 
+    const fixedEvents = await loadFixedEvents(associationId);
     res.json({
       articles,
       showEventsCalendarPublic: settings?.showEventsCalendarPublic ?? true,
-      fixedEvents: FIXED_PUBLIC_EVENTS
+      fixedEvents
     });
   })
 );
@@ -590,15 +524,19 @@ router.post(
       ...parsed.data
     });
 
-    const recipient = formConfig?.recipientEmail || 'contact@jharsugudawushu.org';
-    try {
-      await sendEmail({
-        to: recipient,
-        subject: `[${assoc.shortCode}] New Website Enquiry: ${parsed.data.enquiryType}`,
-        text: `From: ${parsed.data.fullName} (${parsed.data.email}, ${parsed.data.phone || 'N/A'})\nType: ${parsed.data.enquiryType}\n\n${parsed.data.message}`
-      });
-    } catch (mailErr) {
-      console.error('Enquiry notification email error:', mailErr.message);
+    const recipient = formConfig?.recipientEmail?.trim();
+    if (recipient) {
+      try {
+        await sendEmail({
+          to: recipient,
+          subject: `[${assoc.shortCode}] New Website Enquiry: ${parsed.data.enquiryType}`,
+          text: `From: ${parsed.data.fullName} (${parsed.data.email}, ${parsed.data.phone || 'N/A'})\nType: ${parsed.data.enquiryType}\n\n${parsed.data.message}`
+        });
+      } catch (mailErr) {
+        console.error('Enquiry notification email error:', mailErr.message);
+      }
+    } else {
+      console.warn('Enquiry saved without an email notification: no recipientEmail is configured for this association.');
     }
 
     await recordAudit({

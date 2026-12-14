@@ -4,6 +4,7 @@ import { useOutletContext } from 'react-router-dom';
 import { apiRequest } from '../../shared/api.js';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
+import { DemoLabel } from '../../shared/DemoLabel.jsx';
 
 export function DojosPage() {
   const { openLightbox } = useOutletContext() || {};
@@ -107,6 +108,7 @@ export function DojosPage() {
                     </span>
                   </div>
                   <h2 className="text-xl font-bold text-[var(--text-primary)]">{d.name}</h2>
+                  {d.isDemo && <DemoLabel />}
                   <p className="text-sm text-[var(--text-muted)]">{d.overview}</p>
                   <div className="flex flex-col gap-1 text-sm text-[var(--text-muted)]">
                     <span className="inline-flex items-center gap-2"><MapPin className="w-4 h-4 text-[var(--accent)]" /> {d.fullAddress}</span>
@@ -236,6 +238,7 @@ export function DojosPage() {
                     {s.status} • {new Date(s.sessionDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} • {s.timeWindow}
                   </span>
                   <h4 className="text-base font-bold text-[var(--text-primary)]">{s.title}</h4>
+                  {s.isDemo && <DemoLabel />}
                   <p className="text-xs text-[var(--text-muted)]">
                     {s.academyName} • {s.assignedCoach} • {s.participatingTrainees} Trainees
                   </p>

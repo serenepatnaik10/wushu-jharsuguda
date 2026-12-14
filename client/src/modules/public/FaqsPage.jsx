@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { apiRequest } from '../../shared/api.js';
 import { SEOHead } from '../../shared/SEOHead.jsx';
+import { DemoLabel } from '../../shared/DemoLabel.jsx';
 
 const FAQ_CATS = [
   'All',
@@ -91,6 +92,7 @@ export function FaqsPage() {
                   <summary className="flex items-center justify-between cursor-pointer list-none gap-3 font-semibold text-base text-[var(--text-primary)]">
                     <span>{f.question}</span>
                     <div className="flex items-center gap-2 shrink-0">
+                      {f.isDemo && <DemoLabel />}
                       <span className="hidden sm:inline text-xs font-bold uppercase text-[var(--accent)]">{f.category}</span>
                       <ChevronDown className="w-4 h-4 text-[var(--accent)] transition-transform group-open:rotate-180" />
                     </div>

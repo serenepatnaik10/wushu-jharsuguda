@@ -88,3 +88,15 @@ export function assertSelfAccountUpdateAllowed(req, targetUserId, updates, curre
     throw new AppError(400, 'You cannot deactivate your own account.');
   }
 }
+
+/**
+ * True while any demo/sample record exists for the association, so the
+ * public site can show its sample-content banner.
+ */
+export async function associationHasDemoContent(models, associationId) {
+  for (const model of models) {
+    const count = await model.countDocuments({ associationId, isDemo: true });
+    if (count > 0) return true;
+  }
+  return false;
+}
