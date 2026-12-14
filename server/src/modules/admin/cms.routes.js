@@ -123,16 +123,27 @@ router.get(
         const ath = item.athleteId;
         if (ath && typeof ath === 'object') {
           const age = calcAgeAsOfJan1(ath.dateOfBirth, rules.refYear);
+          const computedCategory = classifyAgeCategory(age, rules);
+          // dateOfBirth is only used server-side to compute the category; it
+          // must never be returned by the achievements list.
+          const { dateOfBirth: _dateOfBirth, ...safeAthlete } = ath;
+          const canViewAthletes = req.user.permissions.includes('athletes.view');
           return {
             ...item,
-            athleteSummary: {
-              id: String(ath._id),
-              fullName: ath.fullName,
-              centreName: ath.centreName,
-              primaryDiscipline: ath.primaryDiscipline,
-              computedCategory: classifyAgeCategory(age, rules),
-              publishConsent: ath.publishConsent
-            }
+            athleteId: canViewAthletes ? safeAthlete : { _id: ath._id },
+            athleteSummary: canViewAthletes
+              ? {
+                  id: String(ath._id),
+                  fullName: ath.fullName,
+                  centreName: ath.centreName,
+                  primaryDiscipline: ath.primaryDiscipline,
+                  computedCategory,
+                  publishConsent: ath.publishConsent
+                }
+              : {
+                  id: String(ath._id),
+                  computedCategory
+                }
           };
         }
         return item;

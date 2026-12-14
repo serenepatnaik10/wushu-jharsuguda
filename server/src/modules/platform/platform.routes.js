@@ -6,7 +6,7 @@ import PlatformSettings from '../../models/PlatformSettings.js';
 import Role from '../../models/Role.js';
 import Session from '../../models/Session.js';
 import User from '../../models/User.js';
-import { recordAudit } from '../../services/audit.service.js';
+import { recordAudit, sanitizeAuditPayload } from '../../services/audit.service.js';
 import {
   assertPermissionsAssignable,
   assertRoleEditable,
@@ -24,6 +24,34 @@ import { createUserSchema, roleSchema, settingsSchema, updateUserSchema } from '
 
 const router = Router();
 router.use(requireAuth);
+
+export function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+export function parseAuditDateFilter(value, field) {
+  if (value === undefined || value === null || value === '') return null;
+  const raw = String(value).trim();
+  const invalid = () => {
+    throw new AppError(400, `Invalid "${field}" date filter. Provide a valid date such as 2026-01-01.`);
+  };
+  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  if (dateOnly) {
+    const [, y, m, d] = dateOnly;
+    const date = new Date(Date.UTC(Number(y), Number(m) - 1, Number(d)));
+    if (
+      date.getUTCFullYear() !== Number(y) ||
+      date.getUTCMonth() !== Number(m) - 1 ||
+      date.getUTCDate() !== Number(d)
+    ) {
+      invalid();
+    }
+    return date;
+  }
+  const date = new Date(raw);
+  if (Number.isNaN(date.getTime())) invalid();
+  return date;
+}
 
 // Catalog of all permissions (grouped by section) for building role editor UI
 router.get(
@@ -332,21 +360,34 @@ router.get(
       filter.associationId = req.user.associationId;
     }
     if (req.query.user) {
-      filter.userName = { $regex: String(req.query.user).trim(), $options: 'i' };
+      filter.userName = { $regex: escapeRegExp(String(req.query.user).trim()), $options: 'i' };
     }
     if (req.query.action) {
-      filter.action = { $regex: String(req.query.action).trim(), $options: 'i' };
+      filter.action = { $regex: escapeRegExp(String(req.query.action).trim()), $options: 'i' };
     }
-    if (req.query.from || req.query.to) {
+    const fromDate = parseAuditDateFilter(req.query.from, 'from');
+    const toDate = parseAuditDateFilter(req.query.to, 'to');
+    if (fromDate && toDate && fromDate > toDate) {
+      throw new AppError(400, 'Invalid date range: "from" must be on or before "to".');
+    }
+    if (fromDate || toDate) {
       filter.createdAt = {};
-      if (req.query.from) filter.createdAt.$gte = new Date(req.query.from);
-      if (req.query.to) filter.createdAt.$lte = new Date(req.query.to);
+      if (fromDate) filter.createdAt.$gte = fromDate;
+      if (toDate) filter.createdAt.$lte = toDate;
     }
 
-    const [items, total] = await Promise.all([
+    const [rawItems, total] = await Promise.all([
       AuditLog.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
       AuditLog.countDocuments(filter)
     ]);
+    // Defense in depth for entries written before write-time redaction:
+    // sensitive values are stripped again on read so they are never exposed
+    // to audit.view users who may not hold athletes.view.
+    const items = rawItems.map((item) => ({
+      ...item,
+      before: sanitizeAuditPayload(item.before),
+      after: sanitizeAuditPayload(item.after)
+    }));
 
     res.json({
       items,
