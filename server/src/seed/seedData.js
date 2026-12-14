@@ -38,7 +38,34 @@ import PlatformSettings from '../models/PlatformSettings.js';
 import Role from '../models/Role.js';
 import User from '../models/User.js';
 
-export async function seedAssociationData({ demoPassword = process.env.SEED_DEMO_PASSWORD || 'JdwaDemo@2026' } = {}) {
+export const MIN_DEMO_SEED_PASSWORD_LENGTH = 12;
+
+/**
+ * Demo seeding creates shared-password starter accounts, so it is only
+ * allowed outside production and only with an explicit strong password
+ * from the environment. There is deliberately no hardcoded fallback.
+ */
+export function validateDemoSeedEnvironment(environment = process.env) {
+  if (environment.NODE_ENV === 'production') {
+    throw new Error(
+      'Demo seeding is refused when NODE_ENV=production. Create the real initial Platform Admin with: npm run create-admin'
+    );
+  }
+  const password = environment.SEED_DEMO_PASSWORD || '';
+  if (password.length < MIN_DEMO_SEED_PASSWORD_LENGTH) {
+    throw new Error(
+      `SEED_DEMO_PASSWORD is required and must be at least ${MIN_DEMO_SEED_PASSWORD_LENGTH} characters long. ` +
+        'Set it in server/.env (this variable is never given a default value).'
+    );
+  }
+  return password;
+}
+
+export async function seedAssociationData({ demoPassword } = {}) {
+  const resolvedDemoPassword = validateDemoSeedEnvironment({
+    NODE_ENV: process.env.NODE_ENV,
+    SEED_DEMO_PASSWORD: demoPassword ?? process.env.SEED_DEMO_PASSWORD
+  });
   // 1. Association
   const assoc = await Association.findOneAndUpdate(
     { slug: 'jharsuguda' },
@@ -101,7 +128,7 @@ export async function seedAssociationData({ demoPassword = process.env.SEED_DEMO
   }
 
   // 4. Starter Named Admin Accounts
-  const passwordHash = await bcrypt.hash(demoPassword, 10);
+  const passwordHash = await bcrypt.hash(resolvedDemoPassword, 10);
   const starterUsers = [
     { name: 'Platform Administrator', email: 'platform@jharsugudawushu.org', role: 'Platform Admin', assoc: null },
     { name: 'Amit Kumar Sahu (Secretary)', email: 'secretary@jharsugudawushu.org', role: 'Association Admin (Secretary)', assoc: associationId },

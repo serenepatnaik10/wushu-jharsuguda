@@ -12,6 +12,7 @@
     "test:client": "npm --prefix client test",
     "build": "npm --prefix client run build",
     "seed": "npm --prefix server run seed",
+    "create-admin": "npm --prefix server run create-admin",
     "ci": "npm run lint && npm run test:server && npm run test:client && npm run build"
   },
   "devDependencies": {

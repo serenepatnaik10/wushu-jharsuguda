@@ -22,7 +22,7 @@ npm install                 # installs root tools
 npm --prefix client install
 npm --prefix server install
 
-cp server/.env.example server/.env   # then fill in MONGODB_URI and SEED_DEMO_PASSWORD
+cp server/.env.example server/.env   # then fill in MONGODB_URI and SEED_DEMO_PASSWORD (demo only, minimum 12 characters)
 npm run seed                # creates the association, demo content and demo accounts
 
 npm run dev                 # starts BOTH together: server on http://localhost:4000, website on http://localhost:5173 (same result from the project root or the client folder)
@@ -31,6 +31,27 @@ npm run dev                 # starts BOTH together: server on http://localhost:4
 - Website: http://localhost:5173
 - Admin panel: http://localhost:5173/admin
 - Health check: http://localhost:4000/api/health
+
+## Secure first-time setup
+
+- **Demo data (local only):** `npm run seed` requires `SEED_DEMO_PASSWORD` in
+  `server/.env` with at least 12 characters. There is no default password. The seed
+  refuses to run when `NODE_ENV=production`, and stops without creating any account
+  if the variable is missing or too short.
+- **Real initial Platform Admin:** run `npm run create-admin`. It asks for the
+  administrator's email and password at runtime (password input is hidden, minimum
+  12 characters, asked twice) and creates the Platform Admin account directly.
+  The password is never written to source code, `.env` files, or logs. If the email
+  is already registered, the script refuses to overwrite that account.
+- **Old demo password warning:** versions before this fix shipped with a hardcoded
+  demo password that is visible in the old source code and Git history. If any
+  database was seeded with an older version and is shared with other people, treat
+  all five demo accounts as compromised: **rotate every demo account password**
+  (have each user sign in and change it, or reset them from the admin panel), or
+  delete the demo users and reseed with a strong `SEED_DEMO_PASSWORD`. Note that
+  reseeding alone does not reset passwords of accounts that already exist, so
+  rotation or deletion is required. Confirm no account still uses the old password
+  before launch.
 
 Demo accounts created by the seed (password = the `SEED_DEMO_PASSWORD` you set):
 
@@ -51,7 +72,8 @@ Demo accounts created by the seed (password = the `SEED_DEMO_PASSWORD` you set):
 | `npm run test:client` | Client tests (admin-menu consistency, modal, SEO tags, 404 page) |
 | `npm run build` | Builds the website for release |
 | `npm run ci` | All of the above, in order |
-| `npm run seed` | (Re)creates demo data in the database |
+| `npm run seed` | (Re)creates demo data in the database (local/demo only; needs a 12+ character `SEED_DEMO_PASSWORD`) |
+| `npm run create-admin` | Securely creates the real initial Platform Admin (prompts for email/password) |
 | `npm run dev` | Starts server + website together (use this one; works from root or client folder) |
 | `npm run dev:client` / `dev:server` | Starts only one side — the website alone shows a 502 error because its API calls need the server |
 
@@ -62,7 +84,9 @@ Demo accounts created by the seed (password = the `SEED_DEMO_PASSWORD` you set):
    must fall back to `index.html` so addresses like `/dojos` work when refreshed.
 3. Run the server (`npm --prefix server start`) with a real `.env`:
    `MONGODB_URI`, `CLIENT_URL` (your website address), `SITE_URL` (used in the sitemap),
-   `SEED_DEMO_PASSWORD`, and storage settings (`STORAGE_PROVIDER=local` or Cloudinary).
+   and storage settings (`STORAGE_PROVIDER=local` or Cloudinary). Create the initial
+   Platform Admin with `npm run create-admin` — never put a real admin password in
+   `.env` or source code, and never run the demo seed in production.
 4. Send `/api` and `/uploads` requests to the server. In development the website already
    forwards them automatically; in production set up the same forwarding in your web
    server (for example Nginx `proxy_pass`), and forward `/sitemap.xml` to the server too —
