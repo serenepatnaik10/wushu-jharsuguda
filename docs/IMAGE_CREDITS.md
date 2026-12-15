@@ -1,54 +1,21 @@
 # Image credits and usage register
 
-Photographs in `client/public/images/photos/` are freely licensed Wikimedia Commons files, downloaded and resized locally (max 1200px, JPEG q76-80). Each photograph is assigned to exactly one content record (see register below); the same file is intentionally reused only within that record's own displays (e.g. a news article's cover on the news list, home preview, and article page, or a person's photo in their section card and modal).
+Photographs in `client/public/images/photos/` are freely licensed Wikimedia Commons files, downloaded and resized locally (max 1200px, JPEG q76-80). Each photograph is assigned to exactly one content record (see register below); the same file is intentionally reused only within that record's own displays (e.g. a news article's cover on the news list, home preview, and article page). Member, coach and athlete records deliberately use the neutral placeholder (`/images/placeholder-person.svg`) instead of photographs of unrelated people, and athlete photographs are published only when `publishConsent` is recorded. The public Photo Credits page (`/photo-credits`) mirrors the Sources and licences list below.
 
 ## Sources and licences
 
-- `20091004-kung-fu-corner-kowloon-park-1051-6945.jpg` — 20091004 Kung Fu Corner, Kowloon Park 1051 6945.jpg by Jakub Hałun · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/3/34/20091004_Kung_Fu_Corner%2C_Kowloon_Park_1051_6945.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Kung Fu show at at Kung Fu Corner, Kowloon Park, Hong Kong
-- `20091004-kung-fu-corner-kowloon-park-1052-6946.jpg` — 20091004 Kung Fu Corner, Kowloon Park 1052 6946.jpg by Jakub Hałun · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/f/fd/20091004_Kung_Fu_Corner%2C_Kowloon_Park_1052_6946.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Kung Fu show at at Kung Fu Corner, Kowloon Park, Hong Kong
-- `20091004-kung-fu-corner-kowloon-park-1052-6950.jpg` — 20091004 Kung Fu Corner, Kowloon Park 1052 6950.jpg by Jakub Hałun · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/7/7a/20091004_Kung_Fu_Corner%2C_Kowloon_Park_1052_6950.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Kung Fu show at at Kung Fu Corner, Kowloon Park, Hong Kong
-- `20091004-kung-fu-corner-kowloon-park-1052-6951.jpg` — 20091004 Kung Fu Corner, Kowloon Park 1052 6951.jpg by Jakub Hałun · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/0/05/20091004_Kung_Fu_Corner%2C_Kowloon_Park_1052_6951.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Kung Fu show at at Kung Fu Corner, Kowloon Park, Hong Kong
-- `bouddha-kungfu.jpg` — Bouddha KungFu.jpg by Emilie Morvant · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/2/27/Bouddha_KungFu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Style du Bouddha en Kung Fu
-- `chicken-kungfu.jpg` — Chicken KungFu.jpg by Emilie Morvant · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/d/db/Chicken_KungFu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Style du Coq en Kung Fu
-- `chinese-women-shows-kung-fu-in-heenvliet.jpg` — Chinese women shows kung fu in Heenvliet.jpg by Peter van der Sluijs · CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/0/0e/Chinese_women_shows_kung_fu_in_Heenvliet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Cinese vrouw demonstreert kung fu in Heenvliet
 - `dojo-interior.jpg` — Dojo SSC-Karlsruhe.jpg by Püppen · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
   - Original: https://upload.wikimedia.org/wikipedia/commons/5/5d/Dojo_SSC-Karlsruhe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Dojo SSC Karlsruhe
 - `drunken-boxing-shaolin-wushu-kwan-gustavo-milazzo-in.jpg` — Drunken boxing shaolin wushu kwan gustavo milazzo in the big wall Mutyanyu China.jpg by Gustavo milazzo · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
   - Original: https://upload.wikimedia.org/wikipedia/commons/2/21/Drunken_boxing_shaolin_wushu_kwan_gustavo_milazzo_in_the_big_wall_Mutyanyu_China.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Drunken boxing shaolin wushu kwan sifu gustavo milazzo in big wall.
-- `eagle-boxing-sifu-gustavo-milazzo-inside-shaolin-tem.jpg` — Eagle boxing sifu gustavo milazzo inside shaolin temple 2017.jpg by Gustavo milazzo · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/b/b4/Eagle_boxing_sifu_gustavo_milazzo_inside_shaolin_temple_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Shaolin temple sifu gustavo milazzo 2017
-- `eagle-kungfu.jpg` — Eagle KungFu.jpg by Emilie Morvant · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/f/f0/Eagle_KungFu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Style de l'aigle en Kung Fu
-- `een-man-laat-kung-fu-zien-in-heenvliet.jpg` — Een man laat kung fu zien in Heenvliet.jpg by Peter van der Sluijs · CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/b/b7/Een_man_laat_kung_fu_zien_in_Heenvliet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: A man shows kung fu in Heenvliet
 - `euro-wushu-2023.jpg` — Europsko prvenstvo u Wushu 2023.jpg by Bahmanh22 · Public domain ()
   - Original: https://upload.wikimedia.org/wikipedia/commons/5/59/Europsko_prvenstvo_u_Wushu_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Europsko prvenstvo u Wushu 2023
 - `event-floor.jpg` — 10th all china games floor 1624.jpg by Photo from Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
   - Original: https://upload.wikimedia.org/wikipedia/commons/9/95/10th_all_china_games_floor_1624.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Event floor of the 10th All China Games .
-- `forom-des-langues-2014-cole-shi-miaofeng-0007.jpg` — Forom des langues 2014 - École Shi Miaofeng - 0007.jpg by PierreSelim · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/b/b5/Forom_des_langues_2014_-_%C3%89cole_Shi_Miaofeng_-_0007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Shaolin Kung-fun demonstration by École Shi Miaofeng during Forom des langues 2014
 - `forom-des-langues-2014-cole-shi-miaofeng-0015.jpg` — Forom des langues 2014 - École Shi Miaofeng - 0015.jpg by PierreSelim · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
   - Original: https://upload.wikimedia.org/wikipedia/commons/c/cf/Forom_des_langues_2014_-_%C3%89cole_Shi_Miaofeng_-_0015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Shaolin Kung-fun demonstration by École Shi Miaofeng during Forom des langues 2014
@@ -58,21 +25,6 @@ Photographs in `client/public/images/photos/` are freely licensed Wikimedia Comm
 - `forom-des-langues-2014-cole-shi-miaofeng-9888.jpg` — Forom des langues 2014 - École Shi Miaofeng - 9888.jpg by PierreSelim · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
   - Original: https://upload.wikimedia.org/wikipedia/commons/b/bc/Forom_des_langues_2014_-_%C3%89cole_Shi_Miaofeng_-_9888.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Shaolin Kung-fun demonstration by École Shi Miaofeng during Forom des langues 2014
-- `forom-des-langues-2014-cole-shi-miaofeng-9911.jpg` — Forom des langues 2014 - École Shi Miaofeng - 9911.jpg by PierreSelim · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/1/1c/Forom_des_langues_2014_-_%C3%89cole_Shi_Miaofeng_-_9911.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Shaolin Kung-fun demonstration by École Shi Miaofeng during Forom des langues 2014
-- `forom-des-langues-2014-cole-shi-miaofeng-9927.jpg` — Forom des langues 2014 - École Shi Miaofeng - 9927.jpg by PierreSelim · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/2/26/Forom_des_langues_2014_-_%C3%89cole_Shi_Miaofeng_-_9927.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Shaolin Kung-fun demonstration by École Shi Miaofeng during Forom des langues 2014
-- `forom-des-langues-2014-cole-shi-miaofeng-9940.jpg` — Forom des langues 2014 - École Shi Miaofeng - 9940.jpg by PierreSelim · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/1/16/Forom_des_langues_2014_-_%C3%89cole_Shi_Miaofeng_-_9940.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Shaolin Kung-fun demonstration by École Shi Miaofeng during Forom des langues 2014
-- `forom-des-langues-2014-cole-shi-miaofeng-9988.jpg` — Forom des langues 2014 - École Shi Miaofeng - 9988.jpg by PierreSelim · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/4/43/Forom_des_langues_2014_-_%C3%89cole_Shi_Miaofeng_-_9988.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Shaolin Kung-fun demonstration by École Shi Miaofeng during Forom des langues 2014
-- `group-taiji.jpg` — Handan International Taijiquan Sports Conference (2024).jpg by ShorelineTaiji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/7/72/Handan_International_Taijiquan_Sports_Conference_%282024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Practicing Tai Chi form between competition rounds
 - `hero-taolu.jpg` — 10th all china games Dao 397.jpg by Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
   - Original: https://upload.wikimedia.org/wikipedia/commons/6/6e/10th_all_china_games_Dao_397.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Dao (sword) event at the 10th All China Games .
@@ -184,18 +136,6 @@ Photographs in `client/public/images/photos/` are freely licensed Wikimedia Comm
 - `sanda-bout.jpg` — Championnat national du 13 & 14 juin 2009.jpg by KungFu Lyon · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
   - Original: https://upload.wikimedia.org/wikipedia/commons/a/a4/Championnat_national_du_13_%26_14_juin_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Championnat national du 13 &amp; 14 juin 2009
-- `shaolin-school.jpg` — Shaolin wushu.jpg by KongFu Wang · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/d/de/Shaolin_wushu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Practicing wushu in a school near the Songshan Shaolin Temple
-- `shaolin-training.jpg` — Shaolin Kung Fu In Iran.jpg by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/4/46/Shaolin_Kung_Fu_In_Iran.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
-- `shaolin-wushu-iran.jpg` — ووشو شائولین.jpg by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/9/97/%D9%88%D9%88%D8%B4%D9%88_%D8%B4%D8%A7%D8%A6%D9%88%D9%84%DB%8C%D9%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
-- `snake-kungfu.jpg` — Snake KungFu.jpg by Emilie Morvant · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/c/ce/Snake_KungFu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Style du serpent en Kung Fu
 - `spear-form.jpg` — 10th all china games Qiang 928.jpg by Photo from Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
   - Original: https://upload.wikimedia.org/wikipedia/commons/e/e6/10th_all_china_games_Qiang_928.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Qiang (spear) event at the 10th All China Games .
@@ -207,12 +147,6 @@ Photographs in `client/public/images/photos/` are freely licensed Wikimedia Comm
 - `staff-form.jpg` — 10th all china games Gun 371.jpg by Photo from Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
   - Original: https://upload.wikimedia.org/wikipedia/commons/4/4a/10th_all_china_games_Gun_371.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Gun (staff) event at the 10th All China Games . See Talk:Wushu (sport) for license statement.
-- `street-wushu.jpg` — Wushu On The Street.jpg by Masmusdjeprat · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/7/7d/Wushu_On_The_Street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Wushu is one of the famous martial art style from China. It have both beauty and power, a perfect mixed for they who like to learn more about martial art and culture.
-- `styles-mansuria-kung-fu.jpg` — Styles Mansuria Kung Fu.jpg by Emilie Morvant · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/a/a9/Styles_Mansuria_Kung_Fu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Les styles à mains nues en Mansuria Kung Fu
 - `sunnylaiwushu.jpg` — Sunnylaiwushu.jpg by Lai Xiaoxiao · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
   - Original: https://upload.wikimedia.org/wikipedia/commons/0/03/Sunnylaiwushu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Sunny Lai performing her straightsword routine at the 14th All China Games
@@ -222,12 +156,6 @@ Photographs in `client/public/images/photos/` are freely licensed Wikimedia Comm
 - `sword-pair.jpg` — 10th all china games Jian pair 406.jpg by Photo from Wushu One Family, · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
   - Original: https://upload.wikimedia.org/wikipedia/commons/3/38/10th_all_china_games_Jian_pair_406.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Jian event at the 10th All China Games .
-- `taijiquan-budapest.jpg` — Taijiquan Budapest.jpg by Pasztilla aka Attila Terbócs · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/4/48/Taijiquan_Budapest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Men practicing monkey kungfu in Hungary, Budapest, Városliget
-- `tiger-kungfu.jpg` — Tiger KungFu.jpg by Emilie Morvant · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/b/b3/Tiger_KungFu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Style du Tigre en Kung Fu
 - `training-floor.jpg` — 10th all china games floor.jpg by Photo from Wushu One Family, · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
   - Original: https://upload.wikimedia.org/wikipedia/commons/c/c6/10th_all_china_games_floor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Event floor of the 10th All China Games .
@@ -252,18 +180,12 @@ Photographs in `client/public/images/photos/` are freely licensed Wikimedia Comm
 - `wushu-in-iran-qom-city-mustafa-meraji-10.jpg` — Wushu in Iran Qom City Mustafa Meraji 10.jpg by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
   - Original: https://upload.wikimedia.org/wikipedia/commons/9/91/Wushu_in_Iran_Qom_City_Mustafa_Meraji_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
-- `wushu-individual-movements.jpg` — حرکات انفرادی ووشو-فرم ها.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/a/a2/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%D9%88%D9%88%D8%B4%D9%88-%D9%81%D8%B1%D9%85_%D9%87%D8%A7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
 - `wushu-kungfu.jpg` — Wushu (sport).jpg by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
   - Original: https://upload.wikimedia.org/wikipedia/commons/6/61/Wushu_%28sport%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
 - `wushu-practice.jpg` — Wushu.jpg by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
   - Original: https://upload.wikimedia.org/wikipedia/commons/d/da/Wushu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
-- `wushu-training-iran-portrait.jpg` — ووشو.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Original: https://upload.wikimedia.org/wikipedia/commons/d/dd/%D9%88%D9%88%D8%B4%D9%88.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
-  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
 
 The association logo `client/public/images/logo-jdwa.svg` is JDWA artwork, not a Commons photograph.
 People pictured are not the seeded demo athletes, coaches or members; seeded records are marked sample content on the public site.
@@ -272,29 +194,6 @@ People pictured are not the seeded demo athletes, coaches or members; seeded rec
 
 Fallback photographs are used only when a CMS image field is empty. They are not assigned to any record.
 
-- `/images/photos/wushu-training-iran-portrait.jpg` → Aarav Sharma (athlete)
-- `/images/photos/wushu-individual-movements.jpg` → Riya Patel (athlete)
-- `/images/photos/20091004-kung-fu-corner-kowloon-park-1051-6945.jpg` → Aditya Das (athlete)
-- `/images/photos/20091004-kung-fu-corner-kowloon-park-1052-6946.jpg` → Sneha Mishra (athlete)
-- `/images/photos/20091004-kung-fu-corner-kowloon-park-1052-6950.jpg` → Rahul Verma (athlete)
-- `/images/photos/20091004-kung-fu-corner-kowloon-park-1052-6951.jpg` → Ananya Singh (athlete)
-- `/images/photos/bouddha-kungfu.jpg` → Karan Sahu (athlete)
-- `/images/photos/chicken-kungfu.jpg` → Priya Nayak (athlete)
-- `/images/photos/chinese-women-shows-kung-fu-in-heenvliet.jpg` → Arjun Gupta (athlete)
-- `/images/photos/eagle-boxing-sifu-gustavo-milazzo-inside-shaolin-tem.jpg` → Meera Das (athlete)
-- `/images/photos/eagle-kungfu.jpg` → Rohit Kumar (athlete)
-- `/images/photos/een-man-laat-kung-fu-zien-in-heenvliet.jpg` → Ishita Patnaik (athlete)
-- `/images/photos/forom-des-langues-2014-cole-shi-miaofeng-0007.jpg` → Rajesh Kumar Patel (member)
-- `/images/photos/forom-des-langues-2014-cole-shi-miaofeng-9911.jpg` → Sunita Pradhan (member)
-- `/images/photos/forom-des-langues-2014-cole-shi-miaofeng-9927.jpg` → Amit Kumar Sahu (member)
-- `/images/photos/forom-des-langues-2014-cole-shi-miaofeng-9940.jpg` → Rakesh Nayak (member)
-- `/images/photos/forom-des-langues-2014-cole-shi-miaofeng-9988.jpg` → Priyanka Mishra (member)
-- `/images/photos/shaolin-training.jpg` → Deepak Behera (member)
-- `/images/photos/snake-kungfu.jpg` → Anil Kisan (member)
-- `/images/photos/tiger-kungfu.jpg` → Coach Amit Kumar (coach)
-- `/images/photos/group-taiji.jpg` → Coach Rahul Singh (coach)
-- `/images/photos/taijiquan-budapest.jpg` → Coach Sunita Pradhan (coach)
-- `/images/photos/shaolin-wushu-iran.jpg` → Coach Deepak Behera (coach)
 - `/images/photos/euro-wushu-2023.jpg` → Odisha State Wushu Championship 2025 (championship)
 - `/images/photos/event-floor.jpg` → District Wushu Championship 2025 (championship)
 - `/images/photos/spear-form.jpg` → East Zone Wushu Championship 2025 (championship)
@@ -349,7 +248,4 @@ Fallback photographs are used only when a CMS image field is empty. They are not
 - `/images/photos/manilajf9831-06.jpg` → fallback: group practice
 - `/images/photos/manilajf9831-07.jpg` → fallback: podium/medal
 - `/images/photos/manilajf9831-08.jpg` → fallback: video thumbnail
-- `/images/photos/shaolin-school.jpg` → fallback: athlete avatar
-- `/images/photos/street-wushu.jpg` → fallback: coach avatar
-- `/images/photos/styles-mansuria-kung-fu.jpg` → fallback: member avatar
 - `/images/photos/sunnylaiwushu.jpg` → Hero strip: Taolu straight sword (home)

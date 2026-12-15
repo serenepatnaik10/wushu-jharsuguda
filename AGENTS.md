@@ -2,8 +2,8 @@
 
 Standing rules for AI agents and contributors working on this repository. Read this file
 before changing anything, and review pull requests against it. Product requirements live
-in `docs/Jharsuguda-Wushu-PRD.md` (converted from `Jharsuguda-Wushu-PRD.pdf`, which is
-retained at the repository root until the owner confirms the Markdown version is complete).
+in `docs/Jharsuguda-Wushu-PRD.md` (converted from `Jharsuguda-Wushu-PRD.pdf`; the
+Markdown copy is complete and the root-level PDF has been removed).
 
 ## 1. Project purpose (Rule 1)
 
@@ -107,10 +107,11 @@ grow, no new entries may be added, and entries are removed as files are split.
   content collections/singletons, `Association` and `User` in `server/src/models/`;
   visitor `EnquirySubmission` records are real data and excluded). The seed marks all
   seeded records with `markSeededRecordsAsDemo`.
-- **Rule 13:** While any demo content exists for an association, every public page must
-  display the banner **"This site is showing sample content."** (`PublicLayout.jsx`,
-  driven by `hasDemoContent` from `/api/public/site`), and demo cards show a small
-  "Sample" label (`client/src/shared/DemoLabel.jsx`).
+- **Rule 13:** The top sample-content banner ("This site is showing sample content.")
+  was removed at the owner's request and must not be restored (`PublicLayout.jsx`
+  renders no banner; `client/test/demoContent.test.jsx` asserts its absence).
+  Demo records still carry `isDemo: true` and demo cards show a small "Sample"
+  label (`client/src/shared/DemoLabel.jsx`).
 - **Rule 14:** Never claim anything is "Verified" or "Official" (recognition, affiliation,
   results, governing-body status, website address) without association confirmation.
   Unconfirmed items are listed in `docs/FACTS_TO_CONFIRM.md` and worded as sample/demo.
@@ -162,13 +163,17 @@ Private athlete fields — `dateOfBirth`, `medicalNotes`, `identityDocumentNote`
 changed-field markers) or in any list/response for users without `athletes.view`
 (achievements list strips `dateOfBirth` and returns only the computed category;
 public summaries in `server/src/shared/ageCategory.js` exclude all four fields).
-Publishing a minor's photograph or details requires recorded guardian consent (PRD §8).
+Publishing any athlete's photograph requires recorded `publishConsent` (enforced
+in the backend public summary, which only returns `athletePhoto` when consent is
+true, and in the public components, which fall back to the neutral placeholder
+without it) — including guardian consent for minors (PRD §8). Seed data sets
+`publishConsent: false` for every athlete.
 
 ## 12. Git and pull-request workflow (Rules 25–27)
 
 - **Rule 25:** One branch and one pull request per task, with small, meaningful commits
   (conventional messages, e.g. `fix: scope users and roles routes to association`).
-  Current review branch: `fix/repo-review-14-dec`. Never rewrite existing commit
+  Current review branch: `fix/repo-review-15-dec`. Never rewrite existing commit
   history: no force push, no amend/rebase of published commits.
 - **Rule 26:** Run `npm run ci` from the repository root before every pull request
   (lint client+server, `format:check`, `check:size`, server tests, client tests,
@@ -207,4 +212,22 @@ A fresh agent session reviewing a pull request against this file must check that
 - `npm run ci` results are recorded in the PR's "How I tested" section.
 - Nothing was pushed, merged, or force-pushed without the owner's explicit permission.
 - Rules 5–9 (scoping, permission ownership, Supertest coverage), 12–14 (demo marking,
-  banner, no unconfirmed claims), 22–24 (uploads, safe URLs, athlete privacy) hold in the diff.
+  Sample labelling with no restored banner, no unconfirmed claims), 22–24 (uploads,
+  safe URLs, athlete privacy) hold in the diff.
+
+## 16. Permanent rules from the December 2026 repository reviews
+
+- Never use a real person's photograph for a different named person.
+- Use neutral placeholders (`/images/placeholder-person.svg`,
+  `/images/placeholder-avatar.svg`) when an authorised photograph is unavailable.
+- Never set `publishConsent` to true in seed/demo data; it may only be enabled by
+  an administrator after written consent (including guardian consent for minors)
+  is recorded.
+- Alt text must accurately describe the actual image — never invent descriptions
+  or names.
+- Every externally sourced photograph must be included in `docs/IMAGE_CREDITS.md`
+  and on the public Photo Credits page (`/photo-credits`).
+- Upcoming, ongoing and completed event statuses are calculated from dates in
+  `Asia/Kolkata` (`loadFixedEvents`), never manually typed in seed data.
+- When replacing a component, remove the obsolete component and migrate its tests.
+- Every new feature must have its own branch and pull request.
