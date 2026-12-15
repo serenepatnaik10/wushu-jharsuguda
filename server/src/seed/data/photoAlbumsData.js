@@ -1,7 +1,7 @@
 export const PHOTO_ALBUMS = [
   {
     section: 'Achievements',
-    photograph: '/images/podium.svg',
+    photograph: '/images/photos/medal-ceremony.jpg',
     title: 'State Championship Podium',
     description: 'District athletes celebrating medal wins at Kalinga Indoor Stadium.',
     altText: 'State Championship podium celebration',
@@ -10,7 +10,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'Achievements',
-    photograph: '/images/sanda-sparring.svg',
+    photograph: '/images/photos/sanda-bout.jpg',
     title: 'Sanda Final Bouts',
     description: 'Full-contact Sanda bout highlights from district championships.',
     altText: 'Sanda final bout action',
@@ -19,7 +19,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'Achievements',
-    photograph: '/images/taolu-sword.svg',
+    photograph: '/images/photos/sword-form.jpg',
     title: 'Taolu Weapon Finals',
     description: 'Precision straight-sword routines in Junior Taolu divisions.',
     altText: 'Taolu straight sword routine',
@@ -28,7 +28,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'Recognition',
-    photograph: '/images/training-hall.svg',
+    photograph: '/images/photos/group-taiji.jpg',
     title: 'Community & Governance Ceremony',
     description: 'Bringing together coaches, officials, and community supporters.',
     altText: 'JDWA governance ceremony',
@@ -37,7 +37,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'Recognition',
-    photograph: '/images/group-practice.svg',
+    photograph: '/images/photos/dojo-interior.jpg',
     title: 'District Training Hall',
     description: 'Athletes training together under certified guidance.',
     altText: 'District training hall practice',
@@ -46,7 +46,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'Recognition',
-    photograph: '/images/trophy-shelf.svg',
+    photograph: '/images/photos/euro-wushu-2023.jpg',
     title: 'Association Trophies',
     description: 'Recognition and honours displayed at the association hall.',
     altText: 'JDWA trophy shelf',
@@ -55,7 +55,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'FAQs',
-    photograph: '/images/group-practice.svg',
+    photograph: '/images/photos/training-floor.jpg',
     title: 'Morning Wushu Practice',
     description: 'Structured warm-up and stance conditioning for beginners and seniors.',
     altText: 'Morning Wushu practice',
@@ -64,7 +64,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'FAQs',
-    photograph: '/images/dojo-sarbahal.svg',
+    photograph: '/images/photos/event-floor.jpg',
     title: 'Sarbahal Training Centre',
     description: 'Jharsuguda Martial Arts Academy training floor.',
     altText: 'Sarbahal training centre',
@@ -73,7 +73,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'FAQs',
-    photograph: '/images/dojo-brajrajnagar.svg',
+    photograph: '/images/photos/shaolin-training.jpg',
     title: 'Brajrajnagar Training Centre',
     description: 'Brajrajnagar Wushu Training Centre.',
     altText: 'Brajrajnagar training centre',

@@ -10,7 +10,7 @@ describe('client safeUrl()', () => {
   it.each([
     ['https://example.com/page?a=1', 'https://example.com/page?a=1'],
     ['http://example.com/page', 'http://example.com/page'],
-    ['/images/group-practice.svg', '/images/group-practice.svg'],
+    ['/images/photos/training-floor.jpg', '/images/photos/training-floor.jpg'],
     ['/uploads/general/photo.png', '/uploads/general/photo.png'],
     ['/dojos', '/dojos'],
     ['', ''],
@@ -92,6 +92,6 @@ describe('client safeUrl at render sinks', () => {
   it('Lightbox replaces unsafe image sources with the local fallback', () => {
     render(<Lightbox item={{ src: 'javascript:alert(1)', title: 'Unsafe photo', description: '' }} items={[]} onSelect={() => {}} onClose={() => {}} />);
     const img = screen.getByAltText('Unsafe photo');
-    expect(img.getAttribute('src')).toContain('/images/podium.svg');
+    expect(img.getAttribute('src')).toContain('/images/photos/medal-ceremony.jpg');
   });
 });

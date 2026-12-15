@@ -15,7 +15,7 @@ export function AthleteModal({ athlete, onClose, openLightbox }) {
                 decoding="async"
                 width={80}
                 height={80}
-                src={safeUrl(athlete.photo) || '/images/avatar-athlete.svg'}
+                src={safeUrl(athlete.photo) || '/images/photos/staff-action.jpg'}
                 alt={athlete.name}
                 className="w-20 h-20 rounded-full object-cover border-2 border-[var(--accent)]"
               />
@@ -74,7 +74,7 @@ export function AthleteModal({ athlete, onClose, openLightbox }) {
                       className="rounded-lg overflow-hidden border border-[var(--border-subtle)] group text-left"
                     >
                       <img
-                        src={safeUrl(src) || '/images/podium.svg'}
+                        src={safeUrl(src) || '/images/photos/medal-ceremony.jpg'}
                         alt={`${athlete.name} — achievement photograph ${i + 1}`}
                         loading="lazy"
                         decoding="async"

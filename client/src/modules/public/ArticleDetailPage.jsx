@@ -63,7 +63,7 @@ export function ArticleDetailPage() {
           <p className="font-editorial text-lg text-[var(--text-muted)]">{article.shortSummary}</p>
         </div>
         <img
-          src={safeUrl(article.coverPhoto) || '/images/group-practice.svg'}
+          src={safeUrl(article.coverPhoto) || '/images/photos/training-floor.jpg'}
           alt={article.coverPhotoAlt || article.title}
           loading="eager"
           width={1200}
@@ -97,7 +97,7 @@ export function ArticleDetailPage() {
                   className="rounded-xl overflow-hidden border border-[var(--border-subtle)] group text-left"
                 >
                   <img
-                    src={safeUrl(src) || '/images/group-practice.svg'}
+                    src={safeUrl(src) || '/images/photos/training-floor.jpg'}
                     alt={`${article.title} — photo ${idx + 1}`}
                     loading="lazy"
                     decoding="async"

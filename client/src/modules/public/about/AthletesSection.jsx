@@ -68,7 +68,7 @@ export function AthletesSection({ athletes, ageReferenceYear, athleteCategories 
             {filteredAthletes.map((a) => (
               <div key={a.id} className="jdwa-surface rounded-xl p-4 flex items-center gap-3.5">
                 <img
-                  src={safeUrl(a.athletePhoto) || '/images/avatar-athlete.svg'}
+                  src={safeUrl(a.athletePhoto) || '/images/photos/staff-action.jpg'}
                   alt={a.athletePhotoAlt || a.fullName}
                   loading="lazy"
                   decoding="async"

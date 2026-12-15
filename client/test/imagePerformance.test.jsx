@@ -36,9 +36,9 @@ describe('image performance (lazy loading, dimensions, placeholder space)', () =
 
   it('does not lazy-load the above-the-fold hero image, but lazy-loads hero strip photos', () => {
     const hero = {
-      heroShowcasePhoto: '/images/hero-kick.svg',
+      heroShowcasePhoto: '/images/photos/hero-taolu.jpg',
       heroPhotoAlt: 'Hero alt',
-      stripPhotographs: [{ url: '/images/taolu-sword.svg', title: 'Sword', description: 'd', alt: 'Sword alt' }],
+      stripPhotographs: [{ url: '/images/photos/sword-form.jpg', title: 'Sword', description: 'd', alt: 'Sword alt' }],
     };
     const { container } = render(
       <MemoryRouter>

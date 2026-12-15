@@ -71,7 +71,7 @@ export function TrainingHub({ hub, summary, sessions, onSelectSession }) {
                 className="jdwa-surface rounded-xl p-4 text-left flex flex-col sm:flex-row gap-4 items-center hover:border-[var(--border-strong)] transition-colors"
               >
                 <img
-                  src={safeUrl(s.sessionPhoto) || '/images/group-practice.svg'}
+                  src={safeUrl(s.sessionPhoto) || '/images/photos/training-floor.jpg'}
                   alt={s.sessionPhotoAlt || s.title}
                   loading="lazy"
                   decoding="async"

@@ -23,7 +23,7 @@ export function GalleryPage() {
   const lightboxList = useMemo(
     () =>
       filteredPhotos.map((p) => ({
-        src: p.photograph || '/images/podium.svg',
+        src: p.photograph || '/images/photos/medal-ceremony.jpg',
         title: `${p.albumCategory} — ${p.title}`,
         description: p.lightboxDescription,
         alt: p.altText,
@@ -70,7 +70,7 @@ export function GalleryPage() {
               <button key={p._id} type="button" onClick={() => openLightbox(lightboxList[idx], lightboxList)} className="jdwa-surface rounded-xl overflow-hidden text-left group flex flex-col">
                 <div className="w-full h-52 overflow-hidden border-b border-[var(--border-subtle)]">
                   <img
-                    src={safeUrl(p.photograph) || '/images/podium.svg'}
+                    src={safeUrl(p.photograph) || '/images/photos/medal-ceremony.jpg'}
                     alt={p.altText}
                     loading="lazy"
                     decoding="async"
@@ -107,7 +107,7 @@ export function GalleryPage() {
               <button key={v._id} type="button" onClick={() => setSelectedVideo(v)} className="jdwa-surface rounded-xl overflow-hidden text-left group flex flex-col">
                 <div className="relative aspect-video overflow-hidden border-b border-[var(--border-subtle)]">
                   <img
-                    src={safeUrl(v.thumbnail) || '/images/taolu-sword.svg'}
+                    src={safeUrl(v.thumbnail) || '/images/photos/sword-form.jpg'}
                     alt={v.title}
                     loading="lazy"
                     decoding="async"
@@ -145,7 +145,7 @@ export function GalleryPage() {
                   loading="eager"
                   width={1280}
                   height={720}
-                  src={safeUrl(selectedVideo.thumbnail) || '/images/taolu-sword.svg'}
+                  src={safeUrl(selectedVideo.thumbnail) || '/images/photos/sword-form.jpg'}
                   alt={selectedVideo.title}
                   className="w-full aspect-video object-cover"
                 />

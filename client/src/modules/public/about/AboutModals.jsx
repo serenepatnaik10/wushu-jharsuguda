@@ -9,7 +9,7 @@ export function AboutModals({ selectedMember, selectedCoach, onCloseMember, onCl
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
               <img
-                src={safeUrl(selectedMember.profilePhoto) || '/images/avatar-member.svg'}
+                src={safeUrl(selectedMember.profilePhoto) || '/images/photos/group-taiji.jpg'}
                 alt={selectedMember.fullName}
                 loading="lazy"
                 decoding="async"
@@ -35,7 +35,7 @@ export function AboutModals({ selectedMember, selectedCoach, onCloseMember, onCl
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
               <img
-                src={safeUrl(selectedCoach.coachPhoto) || '/images/avatar-coach.svg'}
+                src={safeUrl(selectedCoach.coachPhoto) || '/images/photos/shaolin-school.jpg'}
                 alt={selectedCoach.coachName}
                 loading="lazy"
                 decoding="async"

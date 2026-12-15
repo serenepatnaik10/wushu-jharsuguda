@@ -6,45 +6,68 @@ import { describe, expect, it, vi } from 'vitest';
 import { AboutStory } from '../src/modules/public/about/AboutStory.jsx';
 import { HeroSection } from '../src/modules/public/home/HeroSection.jsx';
 
-// Browsers refuse to render malformed SVG documents used via <img>, even when
-// the HTTP response is 200. A raw "&" in SVG <text> is not well-formed XML.
-describe('public SVG assets are well-formed XML', () => {
+// Public photographic slots must reference real JPEG files shipped in
+// public/images/photos (never deleted SVG placeholders), and every
+// referenced /images/... path must exist on disk.
+describe('public photo assets exist and are real JPEGs', () => {
   const dir = join(process.cwd(), 'public/images');
-  const files = readdirSync(dir).filter((f) => f.endsWith('.svg'));
+  const photoDir = join(dir, 'photos');
+  const photos = readdirSync(photoDir).filter((f) => f.endsWith('.jpg'));
 
-  it('ships at least the known placeholder set', () => {
-    expect(files).toContain('hero-kick.svg');
-    expect(files).toContain('group-practice.svg');
-    expect(files).toContain('podium.svg');
-    expect(files).toContain('trophy-shelf.svg');
+  it('ships the core Wushu photograph set', () => {
+    expect(photos).toContain('hero-taolu.jpg');
+    expect(photos).toContain('training-floor.jpg');
+    expect(photos).toContain('sanda-bout.jpg');
+    expect(photos).toContain('sword-form.jpg');
+    expect(photos).toContain('medal-ceremony.jpg');
+    expect(photos).toContain('dojo-interior.jpg');
   });
 
-  it('no SVG contains a raw unescaped ampersand', () => {
-    for (const file of files) {
-      const text = readFileSync(join(dir, file), 'utf8');
-      expect(text, file).toMatch(/<svg[\s>]/);
-      expect(text, file).not.toMatch(/&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9A-Fa-f]+);)/);
+  it('every shipped photo starts with JPEG magic bytes', () => {
+    for (const file of photos) {
+      const bytes = readFileSync(join(photoDir, file));
+      expect(bytes[0], file).toBe(0xff);
+      expect(bytes[1], file).toBe(0xd8);
+      expect(bytes[2], file).toBe(0xff);
+      expect(bytes.length, file).toBeGreaterThan(10000);
     }
   });
 
-  it('every SVG parses without a parser error', () => {
-    for (const file of files) {
-      const text = readFileSync(join(dir, file), 'utf8');
-      const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
-      expect(doc.querySelector('parsererror'), file).toBeNull();
-      expect(doc.querySelector('svg'), file).toBeTruthy();
+  it('only the JDWA logo remains an SVG; no scene placeholders ship', () => {
+    const svgs = readdirSync(dir).filter((f) => f.endsWith('.svg'));
+    expect(svgs).toEqual(['logo-jdwa.svg']);
+  });
+
+  it('every /images/ path referenced from src or seed data exists on disk', () => {
+    const roots = [join(process.cwd(), 'src'), join(process.cwd(), '../server/src/seed')];
+    const referenced = new Set();
+    const walk = (d) => {
+      for (const entry of readdirSync(d, { withFileTypes: true })) {
+        const full = join(d, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.(jsx|js)$/.test(entry.name)) {
+          const text = readFileSync(full, 'utf8');
+          for (const m of text.matchAll(/\/images\/[A-Za-z0-9._/-]+/g)) {
+            if (m[0] !== '/images/...') referenced.add(m[0]);
+          }
+        }
+      }
+    };
+    roots.forEach(walk);
+    for (const ref of referenced) {
+      expect(() => readFileSync(join(process.cwd(), 'public', ref)), ref).not.toThrow();
     }
   });
 });
 
 describe('graceful fallback for missing/empty image sources', () => {
-  it('About showcase falls back to a placeholder when the CMS url is empty', () => {
+  it('About showcase falls back to a photograph when the CMS url is empty', () => {
     const about = { showcasePhotographs: [{ url: '', title: 'Empty', description: '', alt: 'Empty alt' }] };
     const { container } = render(<AboutStory about={about} openLightbox={vi.fn()} />);
-    expect(container.querySelector('img')?.getAttribute('src')).toContain('/images/group-practice.svg');
+    expect(container.querySelector('img')?.getAttribute('src')).toContain('/images/photos/training-floor.jpg');
   });
 
-  it('Hero strip falls back to a placeholder when the CMS url is empty', () => {
+  it('Hero strip falls back to a photograph when the CMS url is empty', () => {
     const hero = { stripPhotographs: [{ url: '', title: 'Empty', description: '', alt: 'Empty alt' }] };
     const { container } = render(
       <MemoryRouter>
@@ -52,6 +75,6 @@ describe('graceful fallback for missing/empty image sources', () => {
       </MemoryRouter>,
     );
     const srcs = [...container.querySelectorAll('img')].map((img) => img.getAttribute('src'));
-    expect(srcs).toContain('/images/training-hall.svg');
+    expect(srcs).toContain('/images/photos/dojo-interior.jpg');
   });
 });

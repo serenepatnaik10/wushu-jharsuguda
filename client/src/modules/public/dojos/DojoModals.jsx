@@ -51,7 +51,7 @@ export function DojoModals({ mapDojo, contactDojo, selectedSession, onCloseMap, 
               loading="eager"
               width={1200}
               height={356}
-              src={safeUrl(selectedSession.sessionPhoto) || '/images/group-practice.svg'}
+              src={safeUrl(selectedSession.sessionPhoto) || '/images/photos/training-floor.jpg'}
               alt={selectedSession.title}
               className="w-full h-52 object-cover rounded-lg"
             />

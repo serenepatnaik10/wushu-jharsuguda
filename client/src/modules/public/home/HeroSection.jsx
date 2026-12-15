@@ -5,7 +5,7 @@ import { safeUrl } from '../../../shared/safeUrl.js';
 export function HeroSection({ hero, openLightbox }) {
   const heroLightboxItems = [
     {
-      src: safeUrl(hero.heroShowcasePhoto) || '/images/hero-kick.svg',
+      src: safeUrl(hero.heroShowcasePhoto) || '/images/photos/hero-taolu.jpg',
       title: hero.heroPhotoTitle || '',
       description: hero.heroPhotoDescription || '',
       alt: hero.heroPhotoAlt || hero.heroPhotoTitle || '',
@@ -59,7 +59,7 @@ export function HeroSection({ hero, openLightbox }) {
             <div className="lg:col-span-6">
               <button type="button" onClick={() => openLightbox(heroLightboxItems[0], heroLightboxItems)} className="group w-full jdwa-surface rounded-xl p-2 text-left overflow-hidden">
                 <img
-                  src={safeUrl(hero.heroShowcasePhoto) || '/images/hero-kick.svg'}
+                  src={safeUrl(hero.heroShowcasePhoto) || '/images/photos/hero-taolu.jpg'}
                   alt={hero.heroPhotoAlt || hero.heroPhotoTitle || ''}
                   loading="eager"
                   fetchPriority="high"
@@ -99,7 +99,7 @@ export function HeroSection({ hero, openLightbox }) {
                     className="group jdwa-surface rounded-lg overflow-hidden text-left"
                   >
                     <img
-                      src={safeUrl(photo.url) || '/images/training-hall.svg'}
+                      src={safeUrl(photo.url) || '/images/photos/dojo-interior.jpg'}
                       alt={photo.alt || photo.title}
                       loading="lazy"
                       decoding="async"

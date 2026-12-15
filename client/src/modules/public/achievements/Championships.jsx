@@ -21,7 +21,7 @@ export function Championships({ championships, hubOpen, onCloseHub }) {
                 decoding="async"
                 width={800}
                 height={400}
-                src={safeUrl(c.championshipPhoto) || '/images/podium.svg'}
+                src={safeUrl(c.championshipPhoto) || '/images/photos/medal-ceremony.jpg'}
                 alt={c.name}
                 className="w-full sm:w-28 h-20 object-cover rounded-lg shrink-0"
               />
@@ -49,7 +49,7 @@ export function Championships({ championships, hubOpen, onCloseHub }) {
               loading="eager"
               width={1200}
               height={356}
-              src={safeUrl(selectedChamp.championshipPhoto) || '/images/podium.svg'}
+              src={safeUrl(selectedChamp.championshipPhoto) || '/images/photos/medal-ceremony.jpg'}
               alt={selectedChamp.name}
               className="w-full h-52 object-cover rounded-lg"
             />

@@ -39,7 +39,7 @@ export function Lightbox({ item, items = [], onSelect, onClose }) {
       </div>
       <div className="overflow-auto rounded-lg border border-[var(--border-subtle)] bg-black/20">
         <img
-          src={safeUrl(item.src) || '/images/podium.svg'}
+          src={safeUrl(item.src) || '/images/photos/medal-ceremony.jpg'}
           alt={item.alt || item.title}
           loading="eager"
           width={1200}

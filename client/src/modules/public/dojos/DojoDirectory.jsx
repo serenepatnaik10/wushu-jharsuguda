@@ -58,7 +58,7 @@ export function DojoDirectory({ dojos, openLightbox, onViewMap, onContact }) {
             {filteredDojos.map((d) => (
               <article key={d._id} className="jdwa-surface rounded-xl overflow-hidden flex flex-col">
                 <img
-                  src={safeUrl(d.centrePhoto) || '/images/dojo-sarbahal.svg'}
+                  src={safeUrl(d.centrePhoto) || '/images/photos/dojo-interior.jpg'}
                   alt={d.centrePhotoAlt || d.name}
                   loading="lazy"
                   decoding="async"
@@ -115,7 +115,7 @@ export function DojoDirectory({ dojos, openLightbox, onViewMap, onContact }) {
                           className="rounded-lg overflow-hidden border border-[var(--border-subtle)] group"
                         >
                           <img
-                            src={safeUrl(src) || '/images/dojo-sarbahal.svg'}
+                            src={safeUrl(src) || '/images/photos/dojo-interior.jpg'}
                             alt={`${d.name} facility photo ${idx + 1}`}
                             loading="lazy"
                             decoding="async"

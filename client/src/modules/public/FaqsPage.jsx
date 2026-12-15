@@ -104,7 +104,7 @@ export function FaqsPage() {
                   className="jdwa-surface rounded-xl overflow-hidden text-left group"
                 >
                   <img
-                    src={safeUrl(alb.photograph) || '/images/podium.svg'}
+                    src={safeUrl(alb.photograph) || '/images/photos/medal-ceremony.jpg'}
                     alt={alb.altText}
                     loading="lazy"
                     decoding="async"

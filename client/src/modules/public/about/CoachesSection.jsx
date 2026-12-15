@@ -20,7 +20,7 @@ export function CoachesSection({ coaches, onSelectCoach }) {
                 className="jdwa-surface rounded-xl p-5 text-left flex items-center gap-4 hover:border-[var(--border-strong)] transition-colors"
               >
                 <img
-                  src={safeUrl(c.coachPhoto) || '/images/avatar-coach.svg'}
+                  src={safeUrl(c.coachPhoto) || '/images/photos/shaolin-school.jpg'}
                   alt={c.coachPhotoAlt || c.coachName}
                   loading="lazy"
                   decoding="async"

@@ -223,7 +223,7 @@ describe('public pages load/error/retry/success states', () => {
           {
             _id: 'p1',
             title: 'Test Photo Title',
-            photograph: '/images/podium.svg',
+            photograph: '/images/photos/medal-ceremony.jpg',
             altText: 'Test photo',
             albumCategory: 'Training',
             isDemo: true,

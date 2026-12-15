@@ -13,7 +13,7 @@ export function NewsList({ articles }) {
           {articles.map((art) => (
             <article key={art._id} className="jdwa-surface rounded-xl overflow-hidden flex flex-col">
               <img
-                src={safeUrl(art.coverPhoto) || '/images/group-practice.svg'}
+                src={safeUrl(art.coverPhoto) || '/images/photos/training-floor.jpg'}
                 alt={art.coverPhotoAlt || art.title}
                 loading="lazy"
                 decoding="async"
