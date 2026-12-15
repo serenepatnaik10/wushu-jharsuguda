@@ -17,7 +17,7 @@ export function AthleteModal({ athlete, onClose, openLightbox }) {
                 height={80}
                 src={safeUrl(athlete.photo) || '/images/photos/shaolin-school.jpg'}
                 alt={athlete.name}
-                className="w-20 h-20 rounded-full object-contain bg-[var(--bg-band)] border-2 border-[var(--accent)]"
+                className="w-20 h-auto rounded-lg border-2 border-[var(--accent)]"
               />
               <div>
                 <p className="text-xs font-bold uppercase text-[var(--accent)]">
@@ -80,7 +80,7 @@ export function AthleteModal({ athlete, onClose, openLightbox }) {
                         decoding="async"
                         width={800}
                         height={300}
-                        className="w-full h-28 object-contain bg-[var(--bg-band)] transition-transform"
+                        className="w-full h-auto transition-transform"
                       />
                     </button>
                   ))}
@@ -109,7 +109,7 @@ export function AthleteModal({ athlete, onClose, openLightbox }) {
                     decoding="async"
                     width={1200}
                     height={675}
-                    className="w-full max-h-64 object-contain bg-[var(--bg-band)] transition-transform"
+                    className="w-full h-auto transition-transform"
                   />
                 </button>
               </div>

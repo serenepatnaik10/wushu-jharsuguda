@@ -28,7 +28,7 @@ export function MembersSection({ members, onSelectMember }) {
                   decoding="async"
                   width={64}
                   height={64}
-                  className="w-16 h-16 rounded-full object-contain bg-[var(--bg-band)] border-2 border-[var(--accent)]"
+                  className="w-16 h-auto rounded-lg border-2 border-[var(--accent)]"
                 />
                 <span className="text-xs font-bold uppercase text-[var(--accent)]">{m.designation}</span>
                 {m.isDemo && <DemoLabel />}

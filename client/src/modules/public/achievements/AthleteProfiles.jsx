@@ -131,7 +131,7 @@ export function AthleteProfiles({ profiles, cfg, onSelectAthlete }) {
                     decoding="async"
                     width={48}
                     height={48}
-                    className="w-12 h-12 rounded-full object-contain bg-[var(--bg-band)] border-2 border-[var(--accent)] shrink-0"
+                    className="w-12 h-auto rounded-lg border-2 border-[var(--accent)] shrink-0"
                   />
                   <div className="min-w-0">
                     <h3 className="text-base font-bold text-[var(--text-primary)] truncate">{p.name}</h3>

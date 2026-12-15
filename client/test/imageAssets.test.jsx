@@ -71,7 +71,7 @@ describe('public photo assets exist and are real JPEGs', () => {
     expect(new Set(refs).size).toBe(refs.length);
   });
 
-  it('ships no orphan photographs and no object-cover on client images', () => {
+  it('ships no orphan photographs, no object-cover, and no blank-space backing on client images', () => {
     const srcDir = join(process.cwd(), 'src');
     const referenced = new Set();
     const walk = (d) => {
@@ -81,6 +81,7 @@ describe('public photo assets exist and are real JPEGs', () => {
         else if (/\.(jsx|js)$/.test(entry.name)) {
           const text = readFileSync(full, 'utf8');
           expect(text, full).not.toContain('object-cover');
+          expect(text, full).not.toContain('object-contain bg-[');
           for (const m of text.matchAll(/\/images\/photos\/([A-Za-z0-9._-]+)/g)) referenced.add(m[1]);
         }
       }

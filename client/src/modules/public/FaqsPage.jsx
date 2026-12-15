@@ -110,7 +110,7 @@ export function FaqsPage() {
                     decoding="async"
                     width={800}
                     height={320}
-                    className="w-full h-40 object-contain bg-[var(--bg-band)] transition-transform"
+                    className="w-full h-auto transition-transform"
                   />
                 </button>
               ))}

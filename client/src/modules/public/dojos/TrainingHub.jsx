@@ -77,7 +77,7 @@ export function TrainingHub({ hub, summary, sessions, onSelectSession }) {
                   decoding="async"
                   width={800}
                   height={400}
-                  className="w-full sm:w-32 h-24 object-contain bg-[var(--bg-band)] rounded-lg shrink-0"
+                  className="w-full sm:w-32 h-auto rounded-lg shrink-0"
                 />
                 <div className="flex flex-col gap-1 flex-1">
                   <span className="text-xs font-bold uppercase text-[var(--accent)]">

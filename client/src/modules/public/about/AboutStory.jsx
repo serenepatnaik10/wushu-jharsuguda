@@ -48,7 +48,7 @@ export function AboutStory({ about, openLightbox }) {
                     decoding="async"
                     width={800}
                     height={352}
-                    className="w-full h-44 object-contain bg-[var(--bg-band)] transition-transform"
+                    className="w-full h-auto transition-transform"
                   />
                 </button>
               ))}

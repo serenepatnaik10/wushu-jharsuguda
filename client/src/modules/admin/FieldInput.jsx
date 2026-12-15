@@ -63,15 +63,7 @@ function PhotoItemsInput({ field, value, onChange, disabled }) {
             <input type="text" disabled={disabled} value={item.description || ''} onChange={(e) => patch(idx, 'description', e.target.value)} placeholder="Description" className={baseCls} />
           </span>
           {item.url && (
-            <img
-              loading="lazy"
-              decoding="async"
-              width={96}
-              height={64}
-              src={item.url}
-              alt={item.alt || item.title || 'Preview'}
-              className="h-16 w-24 object-contain bg-[var(--bg-band)] rounded border border-[var(--border-subtle)]"
-            />
+            <img loading="lazy" decoding="async" width={96} height={64} src={item.url} alt={item.alt || item.title || 'Preview'} className="w-24 h-auto rounded border border-[var(--border-subtle)]" />
           )}
         </span>
       ))}
@@ -196,17 +188,7 @@ export function FieldInput({ field, value, onChange, disabled = false, lookups =
             )}
           </div>
           {uploadErr && <span className="text-xs text-rose-500">{uploadErr}</span>}
-          {value && (
-            <img
-              loading="lazy"
-              decoding="async"
-              width={128}
-              height={80}
-              src={value}
-              alt="Preview"
-              className="h-20 w-32 object-contain bg-[var(--bg-band)] rounded border border-[var(--border-subtle)]"
-            />
-          )}
+          {value && <img loading="lazy" decoding="async" width={128} height={80} src={value} alt="Preview" className="w-32 h-auto rounded border border-[var(--border-subtle)]" />}
         </div>
       )}
 

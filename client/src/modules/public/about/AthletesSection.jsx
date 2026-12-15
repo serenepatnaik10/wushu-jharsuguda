@@ -74,7 +74,7 @@ export function AthletesSection({ athletes, ageReferenceYear, athleteCategories 
                   decoding="async"
                   width={56}
                   height={56}
-                  className="w-14 h-14 rounded-full object-contain bg-[var(--bg-band)] border border-[var(--accent)] shrink-0"
+                  className="w-14 h-auto rounded-lg border border-[var(--accent)] shrink-0"
                 />
                 <div className="min-w-0">
                   <span className="text-xs font-bold uppercase text-[var(--accent)]">{a.computedCategory}</span>

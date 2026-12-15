@@ -68,7 +68,7 @@ export function GalleryPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredPhotos.map((p, idx) => (
               <button key={p._id} type="button" onClick={() => openLightbox(lightboxList[idx], lightboxList)} className="jdwa-surface rounded-xl overflow-hidden text-left group flex flex-col">
-                <div className="w-full h-52 overflow-hidden border-b border-[var(--border-subtle)]">
+                <div className="w-full overflow-hidden border-b border-[var(--border-subtle)]">
                   <img
                     src={safeUrl(p.photograph) || '/images/photos/manilajf9831-07.jpg'}
                     alt={p.altText}
@@ -76,7 +76,7 @@ export function GalleryPage() {
                     decoding="async"
                     width={1200}
                     height={675}
-                    className="w-full h-full object-contain bg-[var(--bg-band)] transition-transform duration-200"
+                    className="w-full h-auto transition-transform duration-200"
                   />
                 </div>
                 <div className="p-4 flex flex-col gap-1">
@@ -105,7 +105,7 @@ export function GalleryPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {videos.map((v) => (
               <button key={v._id} type="button" onClick={() => setSelectedVideo(v)} className="jdwa-surface rounded-xl overflow-hidden text-left group flex flex-col">
-                <div className="relative aspect-video overflow-hidden border-b border-[var(--border-subtle)]">
+                <div className="relative overflow-hidden border-b border-[var(--border-subtle)]">
                   <img
                     src={safeUrl(v.thumbnail) || '/images/photos/manilajf9831-08.jpg'}
                     alt={v.title}
@@ -113,7 +113,7 @@ export function GalleryPage() {
                     decoding="async"
                     width={800}
                     height={450}
-                    className="w-full h-full object-contain bg-[var(--bg-band)] transition-transform duration-200"
+                    className="w-full h-auto transition-transform duration-200"
                   />
                   <div className="absolute inset-0 bg-black/35 flex items-center justify-center">
                     <PlayCircle className="w-12 h-12 text-[#E7C7A5]" />
@@ -141,14 +141,7 @@ export function GalleryPage() {
               </video>
             ) : (
               <div className="relative rounded-lg overflow-hidden border border-[var(--border-subtle)]">
-                <img
-                  loading="eager"
-                  width={1280}
-                  height={720}
-                  src={safeUrl(selectedVideo.thumbnail) || '/images/photos/manilajf9831-08.jpg'}
-                  alt={selectedVideo.title}
-                  className="w-full aspect-video object-contain bg-[var(--bg-band)]"
-                />
+                <img loading="eager" width={1280} height={720} src={safeUrl(selectedVideo.thumbnail) || '/images/photos/manilajf9831-08.jpg'} alt={selectedVideo.title} className="w-full h-auto" />
                 <div className="p-3 bg-[var(--bg-band)] text-xs text-[var(--text-muted)]">Video preview placeholder.</div>
               </div>
             )}

@@ -64,7 +64,7 @@ export function DojoDirectory({ dojos, openLightbox, onViewMap, onContact }) {
                   decoding="async"
                   width={1200}
                   height={400}
-                  className="w-full h-48 object-contain bg-[var(--bg-band)] border-b border-[var(--border-subtle)]"
+                  className="w-full h-auto border-b border-[var(--border-subtle)]"
                 />
                 <div className="p-6 flex flex-col gap-3 flex-1">
                   <div className="flex items-center justify-between gap-2">
@@ -121,7 +121,7 @@ export function DojoDirectory({ dojos, openLightbox, onViewMap, onContact }) {
                             decoding="async"
                             width={80}
                             height={56}
-                            className="w-20 h-14 object-contain bg-[var(--bg-band)] transition-transform"
+                            className="w-20 h-auto transition-transform"
                           />
                         </button>
                       ))}

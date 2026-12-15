@@ -65,7 +65,7 @@ export function HeroSection({ hero, openLightbox }) {
                   fetchPriority="high"
                   width={1200}
                   height={900}
-                  className="w-full aspect-[4/3] object-contain bg-[var(--bg-band)] rounded-lg transition-transform duration-200"
+                  className="w-full h-auto rounded-lg transition-transform duration-200"
                 />
               </button>
             </div>
@@ -105,7 +105,7 @@ export function HeroSection({ hero, openLightbox }) {
                       decoding="async"
                       width={800}
                       height={450}
-                      className="w-full aspect-video object-contain bg-[var(--bg-band)] transition-transform duration-200"
+                      className="w-full h-auto transition-transform duration-200"
                     />
                   </button>
                 ))}

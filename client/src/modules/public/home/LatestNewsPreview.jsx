@@ -31,7 +31,7 @@ export function LatestNewsPreview({ latestNews, homeRules = {} }) {
                   decoding="async"
                   width={800}
                   height={352}
-                  className="w-full h-44 object-contain bg-[var(--bg-band)] border-b border-[var(--border-subtle)]"
+                  className="w-full h-auto border-b border-[var(--border-subtle)]"
                 />
                 <div className="p-5 flex flex-col gap-2 flex-1">
                   <span className="text-xs font-bold uppercase text-[var(--accent)]">

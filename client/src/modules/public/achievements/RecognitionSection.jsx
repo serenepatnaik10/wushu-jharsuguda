@@ -62,7 +62,7 @@ export function RecognitionSection({ certificates, affiliations, sportsBodies, p
                     decoding="async"
                     width={800}
                     height={320}
-                    className="w-full h-40 object-contain bg-[var(--bg-band)] transition-transform"
+                    className="w-full h-auto transition-transform"
                   />
                   <div className="p-3">
                     <span className="text-xs font-bold uppercase text-[var(--accent)]">{alb.section}</span>

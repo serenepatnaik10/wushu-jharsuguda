@@ -15,7 +15,7 @@ export function AboutModals({ selectedMember, selectedCoach, onCloseMember, onCl
                 decoding="async"
                 width={80}
                 height={80}
-                className="w-20 h-20 rounded-full object-contain bg-[var(--bg-band)] border-2 border-[var(--accent)]"
+                className="w-20 h-auto rounded-lg border-2 border-[var(--accent)]"
               />
               <div>
                 <p className="text-sm font-semibold text-[var(--accent)]">{selectedMember.designation}</p>
@@ -41,7 +41,7 @@ export function AboutModals({ selectedMember, selectedCoach, onCloseMember, onCl
                 decoding="async"
                 width={80}
                 height={80}
-                className="w-20 h-20 rounded-full object-contain bg-[var(--bg-band)] border-2 border-[var(--accent)]"
+                className="w-20 h-auto rounded-lg border-2 border-[var(--accent)]"
               />
               <div>
                 <p className="text-sm font-semibold text-[var(--accent)]">{selectedCoach.coachingExperience}</p>

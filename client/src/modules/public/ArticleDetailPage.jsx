@@ -68,7 +68,7 @@ export function ArticleDetailPage() {
           loading="eager"
           width={1200}
           height={560}
-          className="w-full max-h-[420px] object-contain bg-[var(--bg-band)] rounded-xl border border-[var(--border-subtle)]"
+          className="w-full h-auto rounded-xl border border-[var(--border-subtle)]"
         />
         <div className="flex flex-col gap-4 text-base text-[var(--text-primary)] leading-relaxed">
           {paragraphs.map((p, idx) => (
@@ -103,7 +103,7 @@ export function ArticleDetailPage() {
                     decoding="async"
                     width={800}
                     height={470}
-                    className="w-full h-56 object-contain bg-[var(--bg-band)] transition-transform"
+                    className="w-full h-auto transition-transform"
                   />
                 </button>
               ))}
