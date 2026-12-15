@@ -99,7 +99,7 @@ export function HeroSection({ hero, openLightbox }) {
                     className="group jdwa-surface rounded-lg overflow-hidden text-left"
                   >
                     <img
-                      src={safeUrl(photo.url)}
+                      src={safeUrl(photo.url) || '/images/training-hall.svg'}
                       alt={photo.alt || photo.title}
                       loading="lazy"
                       decoding="async"

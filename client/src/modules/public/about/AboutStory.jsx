@@ -42,7 +42,7 @@ export function AboutStory({ about, openLightbox }) {
                   className="jdwa-surface rounded-xl overflow-hidden text-left group"
                 >
                   <img
-                    src={safeUrl(p.url)}
+                    src={safeUrl(p.url) || '/images/group-practice.svg'}
                     alt={p.alt || p.title}
                     loading="lazy"
                     decoding="async"
