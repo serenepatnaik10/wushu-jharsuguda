@@ -8,7 +8,7 @@ export const CHAMPIONSHIPS = [
     overviewDescription: 'State-level championship bringing together top district squads across Odisha in Taolu and Sanda.',
     eventHighlights: 'Jharsuguda squad secured 2 Gold, 2 Silver, and 2 Bronze medals across Junior and Senior divisions.',
     championshipPhoto: '/images/photos/euro-wushu-2023.jpg',
-    championshipPhotoAlt: 'Odisha State Wushu Championship 2025',
+    championshipPhotoAlt: 'European Wushu Championships 2023',
     isVisible: true,
   },
   {
@@ -20,7 +20,7 @@ export const CHAMPIONSHIPS = [
     overviewDescription: 'Annual flagship district championship conducted by JDWA to select talent for state representation.',
     eventHighlights: 'Over 85 athletes from Sarbahal and Brajrajnagar competed across Sub-Junior, Junior, and Senior brackets.',
     championshipPhoto: '/images/photos/event-floor.jpg',
-    championshipPhotoAlt: 'District Wushu Championship 2025',
+    championshipPhotoAlt: 'Event floor at the 10th All China Games',
     isVisible: true,
   },
   {
@@ -32,7 +32,7 @@ export const CHAMPIONSHIPS = [
     overviewDescription: 'Regional zonal championship featuring medalists from eastern Indian states.',
     eventHighlights: 'Strong podium showing in Junior Taolu and Senior Daoshu categories.',
     championshipPhoto: '/images/photos/spear-form.jpg',
-    championshipPhotoAlt: 'East Zone Wushu Championship 2025',
+    championshipPhotoAlt: 'Qiang (spear) event at the 10th All China Games',
     isVisible: true,
   },
   {
@@ -44,7 +44,7 @@ export const CHAMPIONSHIPS = [
     overviewDescription: 'National championship showcasing state-selected athletes in Taolu forms and Sanda bouts.',
     eventHighlights: 'Two Jharsuguda athletes reached podium bronze positions in national brackets.',
     championshipPhoto: '/images/photos/staff-drill.jpg',
-    championshipPhotoAlt: 'National Wushu Championship 2024',
+    championshipPhotoAlt: 'Gun (staff) event at the 10th All China Games',
     isVisible: true,
   },
   {
@@ -56,7 +56,7 @@ export const CHAMPIONSHIPS = [
     overviewDescription: 'Multi-sport district festival where JDWA conducted official Wushu demonstration and medal events.',
     eventHighlights: 'Introduced 120+ school students to Wushu fundamentals and awarded 4 medalists.',
     championshipPhoto: '/images/photos/training-floor.jpg',
-    championshipPhotoAlt: 'Jharsuguda District Sports Festival 2024',
+    championshipPhotoAlt: 'Event floor at the 10th All China Games',
     isVisible: true,
   },
 ];

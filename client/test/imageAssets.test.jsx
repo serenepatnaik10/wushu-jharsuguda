@@ -5,6 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { AboutStory } from '../src/modules/public/about/AboutStory.jsx';
 import { HeroSection } from '../src/modules/public/home/HeroSection.jsx';
+import photoCredits from '../src/modules/public/photoCreditsData.json';
 
 // Public photographic slots must reference real JPEG files shipped in
 // public/images/photos (never deleted SVG placeholders), and every
@@ -33,9 +34,11 @@ describe('public photo assets exist and are real JPEGs', () => {
     }
   });
 
-  it('only the JDWA logo remains an SVG; no scene placeholders ship', () => {
-    const svgs = readdirSync(dir).filter((f) => f.endsWith('.svg'));
-    expect(svgs).toEqual(['logo-jdwa.svg']);
+  it('only the JDWA logo and neutral person placeholders remain as SVGs; no scene placeholders ship', () => {
+    const svgs = readdirSync(dir)
+      .filter((f) => f.endsWith('.svg'))
+      .sort();
+    expect(svgs).toEqual(['logo-jdwa.svg', 'placeholder-avatar.svg', 'placeholder-person.svg']);
   });
 
   it('every /images/ path referenced from src or seed data exists on disk', () => {
@@ -67,7 +70,7 @@ describe('public photo assets exist and are real JPEGs', () => {
       const text = readFileSync(join(seedDir, entry), 'utf8');
       refs.push(...[...text.matchAll(/\/images\/photos\/[A-Za-z0-9._-]+/g)].map((m) => m[0]));
     }
-    expect(refs.length).toBe(73);
+    expect(refs.length).toBe(50);
     expect(new Set(refs).size).toBe(refs.length);
   });
 
@@ -95,6 +98,13 @@ describe('public photo assets exist and are real JPEGs', () => {
     }
     for (const file of photos) {
       expect(referenced.has(file), file).toBe(true);
+    }
+    const credited = new Set(photoCredits.map((c) => c.file));
+    for (const file of referenced) {
+      expect(credited.has(file), `missing photo credit for ${file}`).toBe(true);
+    }
+    for (const file of credited) {
+      expect(photos, `credit for missing photo ${file}`).toContain(file);
     }
   });
 });

@@ -15,6 +15,7 @@ const DojosPage = lazy(() => import('./modules/public/DojosPage.jsx').then((m) =
 const FaqsPage = lazy(() => import('./modules/public/FaqsPage.jsx').then((m) => ({ default: m.FaqsPage })));
 const GalleryPage = lazy(() => import('./modules/public/GalleryPage.jsx').then((m) => ({ default: m.GalleryPage })));
 const NewsPage = lazy(() => import('./modules/public/NewsPage.jsx').then((m) => ({ default: m.NewsPage })));
+const PhotoCreditsPage = lazy(() => import('./modules/public/PhotoCreditsPage.jsx').then((m) => ({ default: m.PhotoCreditsPage })));
 
 const AdminLayout = lazy(() => import('./modules/admin/AdminLayout.jsx').then((m) => ({ default: m.AdminLayout })));
 const AdminLoginPage = lazy(() => import('./modules/admin/AdminLoginPage.jsx').then((m) => ({ default: m.AdminLoginPage })));
@@ -54,6 +55,7 @@ export function App() {
               <Route path="/faqs" element={lazyRoute(<FaqsPage />)} />
               <Route path="/community" element={lazyRoute(<CommunityPage />)} />
               <Route path="/contact" element={lazyRoute(<ContactPage />)} />
+              <Route path="/photo-credits" element={lazyRoute(<PhotoCreditsPage />)} />
             </Route>
 
             <Route path="/admin/login" element={lazyRoute(<AdminLoginPage />)} />

@@ -112,6 +112,11 @@ export function Footer({ sponsors = [], association }) {
                 </Link>
               </li>
               <li>
+                <Link to="/photo-credits" className="hover:text-[var(--accent)]">
+                  Photo Credits
+                </Link>
+              </li>
+              <li>
                 <Link to="/contact" className="hover:text-[var(--accent)]">
                   Contact us
                 </Link>

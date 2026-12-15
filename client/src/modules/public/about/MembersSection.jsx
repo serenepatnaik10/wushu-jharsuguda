@@ -22,7 +22,7 @@ export function MembersSection({ members, onSelectMember }) {
                 className="jdwa-surface rounded-xl p-5 flex flex-col items-center text-center gap-2 hover:border-[var(--border-strong)] transition-colors"
               >
                 <img
-                  src={safeUrl(m.profilePhoto) || '/images/photos/styles-mansuria-kung-fu.jpg'}
+                  src={safeUrl(m.profilePhoto) || '/images/placeholder-avatar.svg'}
                   alt={m.profilePhotoAlt || m.fullName}
                   loading="lazy"
                   decoding="async"

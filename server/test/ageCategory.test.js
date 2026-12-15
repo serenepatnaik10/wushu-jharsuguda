@@ -65,8 +65,11 @@ describe('computeAthletePublicSummary privacy', () => {
     expect(computeAthletePublicSummary(consented, DEFAULT_AGE_RULES).athletePhoto).toBe(base.athletePhoto);
   });
 
-  it('shows adult photos regardless of consent flag', () => {
+  it('hides photos of any athlete without publish consent, shows adult photos with consent', () => {
     const adult = { ...base, dateOfBirth: '2000-01-01', publishConsent: false };
-    expect(computeAthletePublicSummary(adult, DEFAULT_AGE_RULES).athletePhoto).toBe(base.athletePhoto);
+    expect(computeAthletePublicSummary(adult, DEFAULT_AGE_RULES).athletePhoto).toBe('');
+
+    const consentedAdult = { ...base, dateOfBirth: '2000-01-01', publishConsent: true };
+    expect(computeAthletePublicSummary(consentedAdult, DEFAULT_AGE_RULES).athletePhoto).toBe(base.athletePhoto);
   });
 });

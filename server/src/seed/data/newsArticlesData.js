@@ -7,7 +7,7 @@ export const NEWS_ARTICLES = [
     fullArticleBody:
       'Every morning at Jharsuguda Martial Arts Academy and Brajrajnagar Wushu Training Centre begins with structured mobility drills, dynamic stretching, and foundational horse-stance conditioning.\n\nCoaches guide junior and senior athletes through Taolu forms—including Changquan, Nanquan, and Jianshu—before transitioning to Sanda pad work, defensive footwork, and controlled ring sparring.',
     coverPhoto: '/images/photos/forom-des-langues-2014-cole-shi-miaofeng-0015.jpg',
-    coverPhotoAlt: 'Inside a Wushu training session',
+    coverPhotoAlt: 'Shaolin kung fu demonstration by École Shi Miaofeng at Forum des langues 2014',
     publicationDate: new Date('2026-12-10'),
     authorSourceLabel: 'JDWA Editorial Team',
     publicationStatus: 'Published',
@@ -21,7 +21,7 @@ export const NEWS_ARTICLES = [
     fullArticleBody:
       'The Jharsuguda District Wushu Association brings together students, parents, coaches, and local sports supporters to create an inclusive pathway from grassroots practice to state-level competition.\n\nThrough regular district workshops, school outreach demonstrations, and transparent officiating standards, JDWA continues to expand safe, accessible martial arts training across the district.',
     coverPhoto: '/images/photos/forom-des-langues-2014-cole-shi-miaofeng-9873.jpg',
-    coverPhotoAlt: 'Building our Wushu community',
+    coverPhotoAlt: 'Shaolin kung fu demonstration by École Shi Miaofeng at Forum des langues 2014',
     publicationDate: new Date('2026-11-18'),
     authorSourceLabel: 'JDWA Editorial Team',
     publicationStatus: 'Published',
@@ -35,7 +35,7 @@ export const NEWS_ARTICLES = [
     fullArticleBody:
       'Behind every district and state medal lies months of disciplined preparation, early-morning conditioning, and constructive feedback from dedicated coaches.\n\nWe honour all demonstration medalists—including Aarav Sharma, Riya Patel, Aditya Das, Sneha Mishra, and our entire district squad—for representing Jharsuguda with integrity and sportsmanship.',
     coverPhoto: '/images/photos/forom-des-langues-2014-cole-shi-miaofeng-9888.jpg',
-    coverPhotoAlt: 'Celebrating the journey to the podium',
+    coverPhotoAlt: 'Shaolin kung fu demonstration by École Shi Miaofeng at Forum des langues 2014',
     publicationDate: new Date('2026-10-22'),
     authorSourceLabel: 'JDWA Editorial Team',
     publicationStatus: 'Published',
@@ -49,7 +49,7 @@ export const NEWS_ARTICLES = [
     fullArticleBody:
       'Ahead of major state and zonal championships, JDWA coaches run structured simulation bouts and Taolu scoring reviews so athletes gain confidence under official tournament timing.',
     coverPhoto: '/images/photos/iranski-wushu-trener.jpg',
-    coverPhotoAlt: 'Preparing for selection trials',
+    coverPhotoAlt: 'An Iranian Wushu coach (Iranski Wushu trener)',
     publicationDate: new Date('2026-09-14'),
     authorSourceLabel: 'JDWA Technical Panel',
     publicationStatus: 'Published',
@@ -62,7 +62,7 @@ export const NEWS_ARTICLES = [
     shortSummary: 'Introducing young learners to balance, respect, and safe martial arts movement.',
     fullArticleBody: 'Our Sub-Junior and Junior training blocks emphasize posture, coordination, flexibility, and mutual respect before introducing advanced weaponry or contact drills.',
     coverPhoto: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-01.jpg',
-    coverPhotoAlt: 'Youth pathways training',
+    coverPhotoAlt: 'Kung fu practice in Qom, Iran (Mohammad Akbari 01)',
     publicationDate: new Date('2026-08-12'),
     authorSourceLabel: 'JDWA Coaching Staff',
     publicationStatus: 'Published',
@@ -75,7 +75,7 @@ export const NEWS_ARTICLES = [
     shortSummary: 'Coaches and technical officials review protective equipment protocols and scoring criteria.',
     fullArticleBody: 'Safety and fair play sit at the heart of every JDWA session. Certified coaches regularly review headgear, chest-guard, and mat-inspection checklists prior to sparring.',
     coverPhoto: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-02.jpg',
-    coverPhotoAlt: 'Officiating and safety workshop',
+    coverPhotoAlt: 'Kung fu practice in Qom, Iran (Mohammad Akbari 02)',
     publicationDate: new Date('2026-07-08'),
     authorSourceLabel: 'JDWA Safety Committee',
     publicationStatus: 'Published',

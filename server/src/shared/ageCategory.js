@@ -45,8 +45,7 @@ export function isMinorByAge(age, rules = DEFAULT_AGE_RULES) {
 export function computeAthletePublicSummary(athlete, rules = DEFAULT_AGE_RULES) {
   const age = calcAgeAsOfJan1(athlete.dateOfBirth, rules.refYear);
   const computedCategory = classifyAgeCategory(age, rules);
-  const minor = isMinorByAge(age, rules);
-  const canShowPhoto = Boolean(athlete.athletePhoto) && (!minor || Boolean(athlete.publishConsent));
+  const canShowPhoto = Boolean(athlete.athletePhoto) && Boolean(athlete.publishConsent);
 
   return {
     id: String(athlete._id || athlete.id),

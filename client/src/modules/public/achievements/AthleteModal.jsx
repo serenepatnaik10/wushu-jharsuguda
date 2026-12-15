@@ -15,7 +15,7 @@ export function AthleteModal({ athlete, onClose, openLightbox }) {
                 decoding="async"
                 width={80}
                 height={80}
-                src={safeUrl(athlete.photo) || '/images/photos/shaolin-school.jpg'}
+                src={safeUrl(athlete.publishConsent ? athlete.photo : '') || '/images/placeholder-avatar.svg'}
                 alt={athlete.name}
                 className="w-20 h-auto rounded-lg border-2 border-[var(--accent)]"
               />

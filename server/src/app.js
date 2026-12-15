@@ -57,7 +57,7 @@ export function createApp() {
   // Dynamic sitemap: static pages + published news articles (SEO, PRD Section 6.11).
   app.get('/sitemap.xml', async (req, res) => {
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    const urls = ['/', '/about', '/dojos', '/achievements', '/news', '/gallery', '/faqs', '/community', '/contact'];
+    const urls = ['/', '/about', '/dojos', '/achievements', '/news', '/gallery', '/faqs', '/community', '/contact', '/photo-credits'];
     try {
       const assoc = await Association.findOne({ slug: env.defaultAssociationSlug, isActive: true }).select('_id').lean();
       if (assoc) {

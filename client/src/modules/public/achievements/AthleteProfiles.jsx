@@ -125,7 +125,7 @@ export function AthleteProfiles({ profiles, cfg, onSelectAthlete }) {
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3 min-w-0">
                   <img
-                    src={safeUrl(p.photo) || '/images/photos/shaolin-school.jpg'}
+                    src={safeUrl(p.publishConsent ? p.photo : '') || '/images/placeholder-avatar.svg'}
                     alt={p.photoAlt || p.name}
                     loading="lazy"
                     decoding="async"

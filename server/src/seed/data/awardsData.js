@@ -7,7 +7,7 @@ export const AWARDS = [
     associatedEvent: 'Odisha State Wushu Championship 2025',
     awardDescription: 'Awarded for securing multiple gold medals across state and district Taolu events with exemplary discipline.',
     awardPhoto: '/images/photos/medal-ceremony.jpg',
-    awardPhotoAlt: 'Best Wushu Athlete Award',
+    awardPhotoAlt: 'Women\u2019s medal ceremony for the 500m short-track speed skating at the 2026 Olympic Games',
     isVisible: true,
   },
   {
@@ -18,7 +18,7 @@ export const AWARDS = [
     associatedEvent: 'Odisha State Wushu Championship 2025',
     awardDescription: 'Recognised for highest technical score in Senior Women Nanquan forms.',
     awardPhoto: '/images/photos/world-tai-chi-day.jpg',
-    awardPhotoAlt: 'Outstanding Performance Award',
+    awardPhotoAlt: 'World Tai Chi Day in Shoreline, Washington, USA',
     isVisible: true,
   },
   {
@@ -29,7 +29,7 @@ export const AWARDS = [
     associatedEvent: 'District Wushu Championship 2025',
     awardDescription: 'Honoured for coaching 12 district and state medalists and standardizing grassroots conditioning.',
     awardPhoto: '/images/photos/world-wushu-2022.jpg',
-    awardPhotoAlt: 'Best Coach Award',
+    awardPhotoAlt: 'World Wushu Championships 2022',
     isVisible: true,
   },
   {
@@ -40,7 +40,7 @@ export const AWARDS = [
     associatedEvent: 'District Wushu Championship 2025',
     awardDescription: 'Presented for undefeated Sanda bouts across two consecutive district tournaments.',
     awardPhoto: '/images/photos/kungfu-iran-practice-02.jpg',
-    awardPhotoAlt: 'District Sports Excellence Award',
+    awardPhotoAlt: 'Wushu practice in Iran',
     isVisible: true,
   },
   {
@@ -51,7 +51,7 @@ export const AWARDS = [
     associatedEvent: 'East Zone Wushu Championship 2025',
     awardDescription: 'Celebrating standout debut podium finishes at zonal and state championships.',
     awardPhoto: '/images/photos/kungfu-iran-practice-03.jpg',
-    awardPhotoAlt: 'Rising Star Award',
+    awardPhotoAlt: 'Wushu practice in Iran',
     isVisible: true,
   },
   {
@@ -62,7 +62,7 @@ export const AWARDS = [
     associatedEvent: 'Odisha State Wushu Championship 2025',
     awardDescription: 'Awarded to the Jharsuguda contingent for overall sportsmanship and medal tally.',
     awardPhoto: '/images/photos/kungfu-iran-mohammad-akbari-master.jpg',
-    awardPhotoAlt: 'Best Team Performance Award',
+    awardPhotoAlt: 'Kung fu master Mohammad Akbari practicing in Iran',
     isVisible: true,
   },
   {
@@ -73,7 +73,7 @@ export const AWARDS = [
     associatedEvent: 'Jharsuguda District Sports Festival 2024',
     awardDescription: 'Recognising sustained community outreach and youth sports promotion in Jharsuguda.',
     awardPhoto: '/images/photos/drunken-boxing-shaolin-wushu-kwan-gustavo-milazzo-in.jpg',
-    awardPhotoAlt: 'Outstanding Contribution Award',
+    awardPhotoAlt: 'Drunken boxing by Shaolin Wushu Kwan sifu Gustavo Milazzo at the Great Wall, China',
     isVisible: true,
   },
 ];

@@ -199,7 +199,7 @@ beforeAll(async () => {
     dateOfBirth: SECRET_DOB,
     centreName: 'Integration Dojo',
     primaryDiscipline: 'Taolu',
-    publishConsent: true,
+    publishConsent: false,
     medicalNotes: SECRET_MEDICAL,
     identityDocumentNote: SECRET_IDENTITY,
     guardianContact: SECRET_GUARDIAN,

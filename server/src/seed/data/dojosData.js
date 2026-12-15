@@ -8,7 +8,7 @@ export const DOJOS = [
     contactPhone: '+91 98610 00001 (demo)',
     trainingHours: 'Mon – Sat • 06:00 AM – 08:30 AM & 05:00 PM – 07:30 PM',
     centrePhoto: '/images/photos/dojo-interior.jpg',
-    centrePhotoAlt: 'Jharsuguda Martial Arts Academy training hall in Sarbahal',
+    centrePhotoAlt: 'Indoor dojo training hall (Dojo SSC Karlsruhe)',
     mapLocation: '83.99,21.84,84.03,21.87',
     contactEmail: 'sarbahal@jharsugudawushu.org',
     overview: 'Primary Taolu and foundational Wushu conditioning centre serving Sarbahal and central Jharsuguda.',
@@ -27,7 +27,7 @@ export const DOJOS = [
     contactPhone: '+91 98610 00002 (demo)',
     trainingHours: 'Mon – Sat • 06:00 AM – 08:00 AM & 05:30 PM – 07:30 PM',
     centrePhoto: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-15.jpg',
-    centrePhotoAlt: 'Brajrajnagar Wushu Training Centre',
+    centrePhotoAlt: 'Kung fu practice in Qom, Iran (Mohammad Akbari 15)',
     mapLocation: '83.90,21.81,83.94,21.84',
     contactEmail: 'brajrajnagar@jharsugudawushu.org',
     overview: 'Dedicated Sanda sparring and youth Taolu development centre in Brajrajnagar.',
@@ -54,7 +54,7 @@ export function buildSessions({ associationId, dojos }) {
       status: 'Upcoming',
       description: 'Foundational horse-stance endurance, jumping kicks, and Changquan routine synchronisation.',
       sessionPhoto: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-18.jpg',
-      sessionPhotoAlt: 'Morning Taolu practice',
+      sessionPhotoAlt: 'Kung fu practice in Qom, Iran (Mohammad Akbari 18)',
       isVisible: true,
     },
     {
@@ -70,7 +70,7 @@ export function buildSessions({ associationId, dojos }) {
       status: 'Upcoming',
       description: 'Pad drills, takedown defense, and controlled 2-minute sparring rounds for championship readiness.',
       sessionPhoto: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-19.jpg',
-      sessionPhotoAlt: 'Sanda sparring session',
+      sessionPhotoAlt: 'Kung fu practice in Qom, Iran (Mohammad Akbari 19)',
       isVisible: true,
     },
     {
@@ -86,7 +86,7 @@ export function buildSessions({ associationId, dojos }) {
       status: 'Upcoming',
       description: 'Staff control, straight sword wrist mechanics, and competition form pacing.',
       sessionPhoto: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-20.jpg',
-      sessionPhotoAlt: 'Weapons mastery clinic',
+      sessionPhotoAlt: 'Kung fu practice in Qom, Iran (Mohammad Akbari 20)',
       isVisible: true,
     },
     {
@@ -102,7 +102,7 @@ export function buildSessions({ associationId, dojos }) {
       status: 'Completed',
       description: 'Completed district-wide mobility, injury-prevention, and scoring standards workshop.',
       sessionPhoto: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-22.jpg',
-      sessionPhotoAlt: 'Mobility workshop',
+      sessionPhotoAlt: 'Kung fu practice in Qom, Iran (Mohammad Akbari 22)',
       isVisible: true,
     },
     {
@@ -118,7 +118,7 @@ export function buildSessions({ associationId, dojos }) {
       status: 'Completed',
       description: 'Completed introductory Wushu camp for new school-age trainees across Brajrajnagar.',
       sessionPhoto: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-23.jpg',
-      sessionPhotoAlt: 'Grassroots cadet camp',
+      sessionPhotoAlt: 'Kung fu practice in Qom, Iran (Mohammad Akbari 23)',
       isVisible: true,
     },
   ].map((record) => ({ associationId, ...record }));
