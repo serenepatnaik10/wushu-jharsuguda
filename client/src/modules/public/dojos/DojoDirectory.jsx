@@ -1,4 +1,4 @@
-import { Clock, MapPin, Phone, Users } from 'lucide-react';
+import { Clock, MapPin, Phone, Users, Eye } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { DemoLabel } from '../../../shared/DemoLabel.jsx';
 import { safeUrl } from '../../../shared/safeUrl.js';
@@ -54,92 +54,105 @@ export function DojoDirectory({ dojos, openLightbox, onViewMap, onContact }) {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {filteredDojos.map((d) => (
-              <article key={d._id} className="jdwa-surface rounded-xl overflow-hidden flex flex-col">
-                <img
-                  src={safeUrl(d.centrePhoto) || '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-05.jpg'}
-                  alt={d.centrePhotoAlt || d.name}
-                  loading="lazy"
-                  decoding="async"
-                  width={1200}
-                  height={400}
-                  className="w-full h-auto border-b border-[var(--border-subtle)]"
-                />
-                <div className="p-6 flex flex-col gap-3 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold uppercase text-[var(--accent)]">{d.centreTag}</span>
-                    <span className="px-2.5 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-semibold text-[var(--accent)]">{d.disciplinesOffered}</span>
-                  </div>
-                  <h2 className="text-xl font-bold text-[var(--text-primary)]">{d.name}</h2>
-                  {d.isDemo && <DemoLabel />}
-                  <p className="text-sm text-[var(--text-muted)]">{d.overview}</p>
-                  <div className="flex flex-col gap-1 text-sm text-[var(--text-muted)]">
-                    <span className="inline-flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-[var(--accent)]" /> {d.fullAddress}
-                    </span>
-                    <span className="inline-flex items-center gap-2">
-                      <Users className="w-4 h-4 text-[var(--accent)]" /> {d.headCoachName}
-                    </span>
-                    <span className="inline-flex items-center gap-2">
-                      <Phone className="w-4 h-4 text-[var(--accent)]" /> {d.contactPhone}
-                    </span>
-                    {d.trainingHours && (
-                      <span className="inline-flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-[var(--accent)]" /> {d.trainingHours}
-                      </span>
-                    )}
-                  </div>
-                  {d.facilities && (
-                    <p className="text-xs text-[var(--text-muted)]">
-                      <strong>Facilities:</strong> {d.facilities}
-                    </p>
-                  )}
-                  {d.facilityPhotos?.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {d.facilityPhotos.map((src, idx) => (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() =>
-                            openLightbox?.(
-                              { src, title: d.name, description: d.overview, alt: `${d.name} facility photo ${idx + 1}` },
-                              d.facilityPhotos.map((s, i) => ({
-                                src: s,
-                                title: d.name,
-                                description: d.overview,
-                                alt: `${d.name} facility photo ${i + 1}`,
-                              })),
-                            )
-                          }
-                          className="rounded-lg overflow-hidden border border-[var(--border-subtle)] group"
-                        >
-                          <img
-                            src={safeUrl(src) || '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-05.jpg'}
-                            alt={`${d.name} facility photo ${idx + 1}`}
-                            loading="lazy"
-                            decoding="async"
-                            width={80}
-                            height={56}
-                            className="w-20 h-auto transition-transform"
-                          />
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse" role="table">
+              <thead>
+                <tr className="bg-[var(--bg-band)] border-b border-[var(--border-subtle)]">
+                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[var(--accent)]">S. No.</th>
+                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Training Centre / Dojo Name</th>
+                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Location / Address</th>
+                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Coach / Instructor</th>
+                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Contact Information</th>
+                  <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredDojos.map((d, idx) => (
+                  <tr key={d._id} className="border-b border-[var(--border-subtle)] hover:bg-[var(--bg-band)] transition-colors">
+                    <td className="px-4 py-4 text-sm text-[var(--text-primary)] font-medium">{idx + 1}</td>
+                    <td className="px-4 py-4">
+                      <div className="flex items-start gap-3">
+                        <img
+                          src={safeUrl(d.centrePhoto) || '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-05.jpg'}
+                          alt={d.centrePhotoAlt || d.name}
+                          loading="lazy"
+                          decoding="async"
+                          width={120}
+                          height={80}
+                          className="w-24 h-16 rounded-lg bg-[var(--bg-band)] object-contain shrink-0 border border-[var(--border-subtle)]"
+                        />
+                        <div className="flex flex-col gap-1 min-w-0">
+                          <span className="font-semibold text-[var(--text-primary)] truncate">{d.name}</span>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="text-xs font-semibold uppercase text-[var(--accent)]">{d.centreTag}</span>
+                            <span className="px-2 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-semibold text-[var(--accent)]">{d.disciplinesOffered}</span>
+                            {d.isDemo && <DemoLabel />}
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-4 py-4 text-sm text-[var(--text-muted)]">
+                      <div className="flex flex-col gap-1">
+                        <span className="inline-flex items-center gap-2">
+                          <MapPin className="w-4 h-4 text-[var(--accent)]" />
+                          {d.fullAddress}
+                        </span>
+                        {d.facilities && (
+                          <span className="text-xs">
+                            <strong>Facilities:</strong> {d.facilities}
+                          </span>
+                        )}
+                      </div>
+                    </td>
+                    <td className="px-4 py-4 text-sm text-[var(--text-primary)]">
+                      <div className="inline-flex items-center gap-2">
+                        <Users className="w-4 h-4 text-[var(--accent)]" />
+                        {d.headCoachName}
+                      </div>
+                    </td>
+                    <td className="px-4 py-4 text-sm text-[var(--text-muted)]">
+                      <div className="flex flex-col gap-1">
+                        <span className="inline-flex items-center gap-2">
+                          <Phone className="w-4 h-4 text-[var(--accent)]" />
+                          {d.contactPhone}
+                        </span>
+                        {d.contactEmail && (
+                          <span className="inline-flex items-center gap-2">
+                            <span className="w-4 h-4 text-[var(--accent)]">@</span>
+                            {d.contactEmail}
+                          </span>
+                        )}
+                        {d.trainingHours && (
+                          <span className="inline-flex items-center gap-2">
+                            <Clock className="w-4 h-4 text-[var(--accent)]" />
+                            {d.trainingHours}
+                          </span>
+                        )}
+                      </div>
+                    </td>
+                    <td className="px-4 py-4">
+                      <div className="flex flex-wrap gap-2">
+                        <button type="button" onClick={() => onViewMap(d)} className="jdwa-btn-outline inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs">
+                          <Eye className="w-3.5 h-3.5" /> View Details
                         </button>
-                      ))}
-                    </div>
-                  )}
-                  <div className="flex flex-wrap gap-2 pt-2 mt-auto">
-                    <button type="button" onClick={() => onViewMap(d)} className="jdwa-btn-outline inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs">
-                      <MapPin className="w-3.5 h-3.5" /> View location
-                    </button>
-                    {d.contactButtonLabel && (
-                      <button type="button" onClick={() => onContact(d)} className="jdwa-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs">
-                        {d.contactButtonLabel}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
+                        {d.contactButtonLabel && (
+                          <button type="button" onClick={() => onContact(d)} className="jdwa-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs">
+                            {d.contactButtonLabel}
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+                {filteredDojos.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="px-4 py-8 text-center text-[var(--text-muted)]">
+                      No training centres found matching your search.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
