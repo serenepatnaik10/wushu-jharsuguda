@@ -56,11 +56,6 @@ export function PublicLayout() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      {siteData?.hasDemoContent && (
-        <div role="status" className="bg-[var(--accent)] px-4 py-1.5 text-center text-xs font-semibold text-[var(--accent-contrast)] sm:text-sm">
-          This site is showing sample content.
-        </div>
-      )}
       <Navbar brandName={siteData?.settings?.siteBrandName || 'JDWA'} onCopyShare={handleCopyShare} />
       <NewsTicker items={siteData?.ticker || []} onOpenEvent={openEventById} />
 

@@ -41,12 +41,12 @@ describe('DemoLabel', () => {
   });
 });
 
-describe('sample content banner (PublicLayout)', () => {
-  it('shows the banner on public pages while demo records exist', async () => {
+describe('top sample-content banner (PublicLayout)', () => {
+  it('does not render a top banner even while demo records exist', async () => {
     mockSiteData(true);
     renderLayout();
-    expect(await screen.findByText(BANNER_TEXT)).toBeTruthy();
-    expect(screen.getByText('Public page body')).toBeTruthy();
+    expect(await screen.findByText('Public page body')).toBeTruthy();
+    expect(screen.queryByText(BANNER_TEXT)).toBeNull();
   });
 
   it('hides the banner when no demo records exist', async () => {
