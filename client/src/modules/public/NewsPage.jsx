@@ -19,10 +19,8 @@ export function NewsPage() {
     <div>
       <SEOHead title={seo.newsTitle || ''} description={seo.newsDescription || ''} />
 
-      {/* News Section */}
-      <NewsSection articles={data?.articles || []} />
-
-      <EventsCalendar fixedEvents={data?.fixedEvents || []} showCalendar={data?.showEventsCalendarPublic !== false} />
+      {/* News Section with integrated Calendar */}
+      <NewsSection articles={data?.articles || []} fixedEvents={data?.fixedEvents || []} showCalendar={data?.showEventsCalendarPublic !== false} />
     </div>
   );
 }
