@@ -1,6 +1,7 @@
 // Sample fixed calendar events, seeded into the database (isDemo: true).
 // They used to be hardcoded in the public API routes; they belong here as
 // demo seed data until the association confirms real events.
+// Event status is computed automatically from the date in Asia/Kolkata timezone.
 export const FIXED_EVENTS = [
   {
     eventKey: 'evt-jan-05',
@@ -11,7 +12,6 @@ export const FIXED_EVENTS = [
     venue: 'Sarbahal Indoor Sports Hall, Jharsuguda',
     coach: 'Coach Amit Kumar',
     category: 'TRAINING CAMP',
-    status: 'upcoming',
     important: false,
     desc: 'Intensive district-wide winter conditioning, stance alignment, and Taolu/Sanda fundamentals camp.',
     details: ['Open to Sub-Junior, Junior, and Senior athletes', 'Stance endurance & flexibility clinic', 'Sanda ring footwork & pad work'],
@@ -26,7 +26,6 @@ export const FIXED_EVENTS = [
     venue: 'Brajrajnagar Wushu Training Centre',
     coach: 'Coach Rahul Singh',
     category: 'WEEKLY SESSION',
-    status: 'upcoming',
     important: false,
     desc: 'Structured weekly squad session covering Changquan routines and controlled sparring drills.',
     details: ['Morning mobility & warm-up', 'Taolu weapon form checkpoints', 'Controlled Sanda sparring rounds'],
@@ -41,7 +40,6 @@ export const FIXED_EVENTS = [
     venue: 'Jharsuguda Martial Arts Academy, Sarbahal',
     coach: 'JDWA Technical Panel',
     category: 'COMPETITION',
-    status: 'upcoming',
     important: true,
     desc: 'Friendly inter-academy ranking bouts between Sarbahal and Brajrajnagar training centres.',
     details: ['Taolu bare-hand & staff divisions', 'Sanda weight-category exhibition bouts', 'Scoring practice for junior athletes'],
@@ -56,7 +54,6 @@ export const FIXED_EVENTS = [
     venue: 'District Stadium Complex, Jharsuguda, Odisha',
     coach: 'JDWA Championship Committee',
     category: 'CHAMPIONSHIP',
-    status: 'upcoming',
     important: true,
     desc: 'Flagship annual District Wushu Championship featuring Sub-Junior, Junior, and Senior categories.',
     details: ['08:00 AM — Weigh-in & athlete verification', '10:00 AM — Opening ceremony & Taolu events', '02:00 PM — Sanda finals & medal presentation'],
@@ -71,7 +68,6 @@ export const FIXED_EVENTS = [
     venue: 'Jharsuguda District Sports Hall',
     coach: 'Coach Amit Kumar & Coach Rahul Singh',
     category: 'SELECTION TRIAL',
-    status: 'upcoming',
     important: true,
     desc: 'District squad assessment and fitness trials for upcoming state-level representation.',
     details: ['Physical conditioning & agility benchmarks', 'Taolu routine scoring evaluation', 'Sanda tactical sparring assessment'],
@@ -86,7 +82,6 @@ export const FIXED_EVENTS = [
     venue: 'Jharsuguda, Odisha',
     coach: 'Coach Amit Kumar',
     category: 'TECHNICAL CLINIC',
-    status: 'completed',
     important: false,
     desc: 'Completed district-level technical workshop focused on stance alignment, Sanda ring tactics, and Taolu scoring standards.',
     details: ['42 athletes participated across 2 centres', 'Standardized pre-championship warm-up and safety protocols'],

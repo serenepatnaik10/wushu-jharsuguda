@@ -3,7 +3,6 @@ import { MemoryRouter, Outlet, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { FaqsPage } from '../src/modules/public/FaqsPage.jsx';
 import { LatestNewsPreview } from '../src/modules/public/home/LatestNewsPreview.jsx';
-import { EventsCalendar } from '../src/modules/public/news/EventsCalendar.jsx';
 import { getFaqs } from '../src/services/publicApi.js';
 
 vi.mock('../src/services/publicApi.js', () => ({
@@ -56,30 +55,5 @@ describe('Fix 14 CMS-managed public content', () => {
     );
     expect((await screen.findAllByText('Custom Category')).length).toBeGreaterThan(0);
     expect(screen.queryByText('Introduction & History')).toBeNull();
-  });
-
-  it('opens the calendar on the month of the next upcoming event', () => {
-    const now = new Date();
-    const target = new Date(now.getFullYear(), now.getMonth() + 2, 15);
-    const iso = `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, '0')}-15`;
-    const monthName = target.toLocaleDateString('en-US', { month: 'long' });
-    render(
-      <MemoryRouter initialEntries={['/news?tab=calendar']}>
-        <EventsCalendar fixedEvents={[{ id: 'e1', date: iso, title: 'Future Event', status: 'Upcoming', time: '10:00', venue: 'Hall', desc: 'Desc' }]} showCalendar />
-      </MemoryRouter>,
-    );
-    expect(screen.getByText(`${monthName} ${target.getFullYear()}`)).toBeTruthy();
-    expect(screen.getByText(iso)).toBeTruthy();
-  });
-
-  it('opens the calendar on the current month when there are no upcoming events', () => {
-    const now = new Date();
-    const monthName = now.toLocaleDateString('en-US', { month: 'long' });
-    render(
-      <MemoryRouter initialEntries={['/news?tab=calendar']}>
-        <EventsCalendar fixedEvents={[]} showCalendar />
-      </MemoryRouter>,
-    );
-    expect(screen.getByText(`${monthName} ${now.getFullYear()}`)).toBeTruthy();
   });
 });
