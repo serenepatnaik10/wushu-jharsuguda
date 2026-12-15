@@ -31,7 +31,7 @@ export function UserModal({ open, editingUserId, userForm, setUserForm, roles, o
             <input
               type="password"
               required={!editingUserId}
-              minLength={8}
+              minLength={10}
               value={userForm.password}
               onChange={(e) => setUserForm({ ...userForm, password: e.target.value })}
               className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm"

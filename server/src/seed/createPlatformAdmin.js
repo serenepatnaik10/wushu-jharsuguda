@@ -5,12 +5,13 @@ import { env } from '../config/env.js';
 import { DEFAULT_ROLES } from '../config/permissions.js';
 import Role from '../models/Role.js';
 import User from '../models/User.js';
+import { MIN_PASSWORD_LENGTH } from '../shared/validators/authSchemas.js';
 
 // Creates the real initial Platform Admin. Email and password are asked at
 // runtime (password input is hidden in interactive terminals) and are never
-// written to source code or logs; only the bcrypt hash is stored.
-
-const MIN_PASSWORD_LENGTH = 12;
+// written to source code or logs; only the bcrypt hash is stored. The
+// minimum length is the shared general policy (10); the separate 12-character
+// rule applies only to the demo seed password.
 
 let readerStarted = false;
 let currentLine = '';

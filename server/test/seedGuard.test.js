@@ -98,11 +98,11 @@ describe('createPlatformAdmin script input validation (before any database acces
     expect(output).not.toMatch(/Database connected/);
   });
 
-  it('rejects a password shorter than 12 characters', () => {
+  it('rejects a password shorter than the general 10-character minimum', () => {
     const result = runScript('src/seed/createPlatformAdmin.js', {}, 'admin@test.local\nShort@123\n');
     const output = `${result.stdout}\n${result.stderr}`;
     expect(result.status).not.toBe(0);
-    expect(output).toMatch(/at least 12 characters/);
+    expect(output).toMatch(/at least 10 characters/);
     expect(output).not.toMatch(/Database connected/);
   });
 

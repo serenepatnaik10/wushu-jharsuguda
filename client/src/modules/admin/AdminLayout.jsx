@@ -179,7 +179,7 @@ export function AdminLayout() {
             <input
               type="password"
               required
-              minLength={8}
+              minLength={10}
               value={pwForm.newPassword}
               onChange={(e) => setPwForm({ ...pwForm, newPassword: e.target.value })}
               className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm"

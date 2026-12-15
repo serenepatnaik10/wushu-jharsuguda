@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { MIN_PASSWORD_LENGTH } from './authSchemas.js';
 
 export const roleSchema = z.object({
   name: z.string().trim().min(2, 'Role name is required.').max(80),
@@ -10,7 +11,7 @@ export const roleSchema = z.object({
 export const createUserSchema = z.object({
   name: z.string().trim().min(2, 'Name is required.').max(120),
   email: z.string().trim().email('Valid email is required.').max(160),
-  password: z.string().min(8, 'Password must be at least 8 characters.'),
+  password: z.string().min(MIN_PASSWORD_LENGTH, `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`),
   roleId: z.string().trim().min(1, 'Role is required.'),
   isActive: z.boolean().optional().default(true),
 });
@@ -18,7 +19,7 @@ export const createUserSchema = z.object({
 export const updateUserSchema = z.object({
   name: z.string().trim().min(2).max(120).optional(),
   email: z.string().trim().email().max(160).optional(),
-  password: z.string().min(8).optional(),
+  password: z.string().min(MIN_PASSWORD_LENGTH, `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`).optional(),
   roleId: z.string().trim().min(1).optional(),
   isActive: z.boolean().optional(),
 });

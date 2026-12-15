@@ -1,13 +1,18 @@
 import { z } from 'zod';
 
+// One general password policy for sign-in, account creation, password
+// updates and the initial Platform Admin script. The demo seed password is
+// deliberately stricter (12) — see MIN_DEMO_SEED_PASSWORD_LENGTH in seedData.js.
+export const MIN_PASSWORD_LENGTH = 10;
+
 export const loginSchema = z.object({
   email: z.string().trim().email('Valid email address is required.'),
-  password: z.string().min(6, 'Password must be at least 6 characters.'),
+  password: z.string().min(MIN_PASSWORD_LENGTH, `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`),
 });
 
 export const changePasswordSchema = z.object({
   currentPassword: z.string().min(1, 'Current password is required.'),
-  newPassword: z.string().min(8, 'New password must be at least 8 characters.'),
+  newPassword: z.string().min(MIN_PASSWORD_LENGTH, `New password must be at least ${MIN_PASSWORD_LENGTH} characters.`),
 });
 
 // Base shape only: which fields are required depends on EnquiryFormConfig

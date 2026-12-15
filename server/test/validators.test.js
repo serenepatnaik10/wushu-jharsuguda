@@ -1,13 +1,33 @@
 import { describe, expect, it } from 'vitest';
-import { cmsSchemas, enquirySubmissionSchema, loginSchema } from '../src/shared/validators.js';
+import { MIN_PASSWORD_LENGTH, changePasswordSchema, cmsSchemas, createUserSchema, enquirySubmissionSchema, loginSchema, updateUserSchema } from '../src/shared/validators.js';
 
 describe('loginSchema', () => {
   it('accepts valid credentials shape', () => {
-    expect(loginSchema.safeParse({ email: 'a@b.org', password: 'secret1' }).success).toBe(true);
+    expect(loginSchema.safeParse({ email: 'a@b.org', password: 'secret12345' }).success).toBe(true);
   });
   it('rejects invalid email and short password', () => {
-    expect(loginSchema.safeParse({ email: 'nope', password: 'secret1' }).success).toBe(false);
+    expect(loginSchema.safeParse({ email: 'nope', password: 'secret12345' }).success).toBe(false);
     expect(loginSchema.safeParse({ email: 'a@b.org', password: '12345' }).success).toBe(false);
+  });
+});
+
+describe('shared password policy (minimum 10, separate from the 12-character seed rule)', () => {
+  const nineChars = '123456789';
+  const tenChars = '1234567890';
+
+  it('exports one consistent minimum length', () => {
+    expect(MIN_PASSWORD_LENGTH).toBe(10);
+  });
+
+  it('applies the same minimum to sign-in, creation, update and change-password', () => {
+    expect(loginSchema.safeParse({ email: 'a@b.org', password: nineChars }).success).toBe(false);
+    expect(loginSchema.safeParse({ email: 'a@b.org', password: tenChars }).success).toBe(true);
+    expect(createUserSchema.safeParse({ name: 'New Person', email: 'n@b.org', password: nineChars, roleId: 'r1' }).success).toBe(false);
+    expect(createUserSchema.safeParse({ name: 'New Person', email: 'n@b.org', password: tenChars, roleId: 'r1' }).success).toBe(true);
+    expect(updateUserSchema.safeParse({ password: nineChars }).success).toBe(false);
+    expect(updateUserSchema.safeParse({ password: tenChars }).success).toBe(true);
+    expect(changePasswordSchema.safeParse({ currentPassword: 'old', newPassword: nineChars }).success).toBe(false);
+    expect(changePasswordSchema.safeParse({ currentPassword: 'old', newPassword: tenChars }).success).toBe(true);
   });
 });
 

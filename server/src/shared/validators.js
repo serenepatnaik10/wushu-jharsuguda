@@ -5,7 +5,7 @@ import { CMS_NEWS_GALLERY_SCHEMAS } from './validators/cmsNewsGallery.js';
 import { CMS_RECOGNITION_SCHEMAS } from './validators/cmsRecognition.js';
 import { CMS_SEO_FAQ_SCHEMAS } from './validators/cmsSeoFaq.js';
 
-export { changePasswordSchema, enquirySubmissionSchema, loginSchema } from './validators/authSchemas.js';
+export { MIN_PASSWORD_LENGTH, changePasswordSchema, enquirySubmissionSchema, loginSchema } from './validators/authSchemas.js';
 export { createUserSchema, roleSchema, settingsSchema, updateUserSchema } from './validators/platformSchemas.js';
 export { isSafeInternalLink, isSafeUrl, safeInternalLink, safeUrl } from './validators/urlSafety.js';
 
