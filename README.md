@@ -96,6 +96,20 @@ Tests need no running server or real database: the Supertest integration suite
 `mongodb-memory-server` (in-memory MongoDB), and the client tests mock the API
 service layer. Run `npm run ci` from the repository root before every pull request.
 
+## Git workflow (branches and protecting `main`)
+
+- One branch and one pull request per task (for example `fix/repo-review-15-dec`);
+  never commit directly to `main`. Work is merged only by pull request, with
+  `npm run ci` passing and its result recorded in the PR's "How I tested" section.
+- To protect `main` on GitHub (repository owner action — Settings → Branches →
+  Add classic branch protection rule, or Settings → Rules → Rulesets), apply a rule
+  for the `main` branch with: **Require a pull request before merging**, **Require
+  status checks to pass before merging** (select the CI check from
+  `.github/workflows/ci.yml` once it has run), and **Do not allow bypassing the
+  above settings**. Optionally also enable **Require branches to be up to date
+  before merging**. After this is set, direct pushes to `main` are rejected and
+  changes can only land through an approved pull request with green checks.
+
 ## Putting it online (deploy)
 
 1. Build the website: `npm run build` — output is in `client/dist`.
@@ -173,8 +187,9 @@ code changes.
   must supply the approved logo and real, consented photographs (PRD Section 9, item 8).
 - **Demo facts** — phone numbers, certificates, affiliations, results, sports-body
   listings, people, centres and events currently shown are sample content: seeded
-  records carry `isDemo: true`, cards show a "Sample" label, and a banner says
-  "This site is showing sample content." while any demo record exists. Verify or
+  records carry `isDemo: true` and cards show a "Sample" label. (The former top
+  banner "This site is showing sample content." has been removed at the owner's
+  request and is not displayed.) Verify or
   replace every record and web link before publishing — see
   `docs/FACTS_TO_CONFIRM.md` (Section 9, item 4).
 - **Age bands** — categories use Sub-Junior 6–11, Junior 12–17, Senior 18–40+ as of

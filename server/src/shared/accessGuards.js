@@ -90,8 +90,9 @@ export function assertSelfAccountUpdateAllowed(req, targetUserId, updates, curre
 }
 
 /**
- * True while any demo/sample record exists for the association, so the
- * public site can show its sample-content banner.
+ * True while any demo/sample record exists for the association. Exposed via
+ * `hasDemoContent` on the public site payload (the top sample-content banner
+ * itself has been removed at the owner's request; demo labelling remains).
  */
 export async function associationHasDemoContent(models, associationId) {
   for (const model of models) {

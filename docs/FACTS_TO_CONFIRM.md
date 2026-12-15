@@ -2,9 +2,10 @@
 
 Everything currently shown on the website is **sample content** unless the
 association has confirmed it separately. Seeded records are marked
-`isDemo: true`: public cards show a "Sample" label, and a banner —
-"This site is showing sample content." — appears on every public page while any
-demo record exists.
+`isDemo: true` and public cards show a "Sample" label. (A top banner —
+"This site is showing sample content." — was previously displayed, but it has
+been removed at the owner's request and must not be restored; the "Sample"
+labels remain.)
 
 This document lists what the association must confirm (and, where it differs,
 replace in the Admin Panel) before launch. No real association information has
