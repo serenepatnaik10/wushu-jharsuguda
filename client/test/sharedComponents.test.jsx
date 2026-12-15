@@ -10,7 +10,7 @@ describe('NotFoundPage', () => {
     render(
       <MemoryRouter>
         <NotFoundPage />
-      </MemoryRouter>
+      </MemoryRouter>,
     );
     expect(screen.getByRole('heading', { name: /page not found/i })).toBeTruthy();
     expect(screen.getByRole('link', { name: /go to home/i }).getAttribute('href')).toBe('/');
@@ -23,7 +23,7 @@ describe('Modal accessibility', () => {
     render(
       <Modal open={false} onClose={() => {}} title="Hidden">
         <p>Secret body</p>
-      </Modal>
+      </Modal>,
     );
     expect(screen.queryByText('Secret body')).toBeNull();
   });
@@ -33,7 +33,7 @@ describe('Modal accessibility', () => {
     render(
       <Modal open onClose={onClose} title="Athlete profile">
         <p>Profile body</p>
-      </Modal>
+      </Modal>,
     );
     expect(screen.getByText('Profile body')).toBeTruthy();
     fireEvent.keyDown(window, { key: 'Escape' });
@@ -49,7 +49,7 @@ describe('SEOHead', () => {
       ['property', 'og:description'],
       ['name', 'twitter:title'],
       ['name', 'twitter:description'],
-      ['name', 'description']
+      ['name', 'description'],
     ]) {
       const el = document.createElement('meta');
       el.setAttribute(attr, key);

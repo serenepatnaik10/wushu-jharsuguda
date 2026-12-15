@@ -22,11 +22,7 @@ export function DashboardPage() {
               <ShieldCheck className="w-3 h-3" /> {p}
             </span>
           ))}
-          {(user?.permissions?.length || 0) > 12 && (
-            <span className="text-xs text-[var(--text-muted)] self-center">
-              +{user.permissions.length - 12} more permissions
-            </span>
-          )}
+          {(user?.permissions?.length || 0) > 12 && <span className="text-xs text-[var(--text-muted)] self-center">+{user.permissions.length - 12} more permissions</span>}
         </div>
       </div>
 

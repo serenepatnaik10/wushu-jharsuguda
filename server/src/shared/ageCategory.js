@@ -7,7 +7,7 @@ export const DEFAULT_AGE_RULES = {
   refYear: 2026,
   subJunior: { min: 6, max: 11 },
   junior: { min: 12, max: 17 },
-  senior: { min: 18, max: 40 }
+  senior: { min: 18, max: 40 },
 };
 
 export function calcAgeAsOfJan1(dobInput, refYear = DEFAULT_AGE_RULES.refYear) {
@@ -17,12 +17,7 @@ export function calcAgeAsOfJan1(dobInput, refYear = DEFAULT_AGE_RULES.refYear) {
 
   const [y, m, d] = dobStr.split('-').map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d));
-  if (
-    Number.isNaN(dt.getTime()) ||
-    dt.getUTCFullYear() !== y ||
-    dt.getUTCMonth() !== m - 1 ||
-    dt.getUTCDate() !== d
-  ) {
+  if (Number.isNaN(dt.getTime()) || dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) {
     return null;
   }
 
@@ -60,8 +55,9 @@ export function computeAthletePublicSummary(athlete, rules = DEFAULT_AGE_RULES) 
     primaryDiscipline: athlete.primaryDiscipline,
     computedCategory,
     publishConsent: Boolean(athlete.publishConsent),
+    isDemo: Boolean(athlete.isDemo),
     // Never leak DOB, medical notes, identity docs, or contact details publicly.
     athletePhoto: canShowPhoto ? athlete.athletePhoto : '',
-    athletePhotoAlt: canShowPhoto ? (athlete.athletePhotoAlt || athlete.fullName) : ''
+    athletePhotoAlt: canShowPhoto ? athlete.athletePhotoAlt || athlete.fullName : '',
   };
 }

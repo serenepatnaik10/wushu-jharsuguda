@@ -8,9 +8,9 @@ const sessionSchema = new mongoose.Schema(
     ipAddress: { type: String, default: '' },
     userAgent: { type: String, default: '' },
     lastActivityAt: { type: Date, default: Date.now },
-    expiresAt: { type: Date, required: true, index: { expires: 0 } }
+    expiresAt: { type: Date, required: true, index: { expires: 0 } },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 export default mongoose.model('Session', sessionSchema);

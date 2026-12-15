@@ -22,10 +22,7 @@ router.post(
     }
 
     const { email, password } = parsed.data;
-    const user = await User.findOne({ email: email.toLowerCase() })
-      .select('+passwordHash')
-      .populate('roleId')
-      .populate('associationId');
+    const user = await User.findOne({ email: email.toLowerCase() }).select('+passwordHash').populate('roleId').populate('associationId');
 
     if (!user || !user.isActive || !user.roleId) {
       await recordAudit({
@@ -33,7 +30,7 @@ router.post(
         resourceType: 'session',
         req,
         result: 'failure',
-        note: `Unknown or inactive account: ${email}`
+        note: `Unknown or inactive account: ${email}`,
       });
       throw new AppError(401, 'Invalid email or password.');
     }
@@ -48,7 +45,7 @@ router.post(
         resourceId: String(user._id),
         req,
         result: 'failure',
-        note: 'Incorrect password'
+        note: 'Incorrect password',
       });
       throw new AppError(401, 'Invalid email or password.');
     }
@@ -64,7 +61,7 @@ router.post(
       ipAddress: req.ip || '',
       userAgent: req.headers['user-agent'] || '',
       lastActivityAt: new Date(),
-      expiresAt
+      expiresAt,
     });
 
     user.lastLoginAt = new Date();
@@ -79,7 +76,7 @@ router.post(
       resourceType: 'session',
       resourceId: String(user._id),
       req,
-      result: 'success'
+      result: 'success',
     });
 
     res.json({
@@ -93,10 +90,10 @@ router.post(
         permissions: user.roleId.permissions || [],
         associationId: user.associationId ? String(user.associationId._id) : null,
         associationSlug: user.associationId?.slug || null,
-        associationName: user.associationId?.name || null
-      }
+        associationName: user.associationId?.name || null,
+      },
     });
-  })
+  }),
 );
 
 router.post(
@@ -113,11 +110,11 @@ router.post(
       resourceType: 'session',
       resourceId: req.user.id,
       req,
-      result: 'success'
+      result: 'success',
     });
 
     res.json({ ok: true });
-  })
+  }),
 );
 
 router.get(
@@ -125,7 +122,7 @@ router.get(
   requireAuth,
   asyncHandler(async (req, res) => {
     res.json({ user: req.user });
-  })
+  }),
 );
 
 router.post(
@@ -161,11 +158,11 @@ router.post(
       resourceType: 'user',
       resourceId: req.user.id,
       req,
-      result: 'success'
+      result: 'success',
     });
 
     res.json({ ok: true, message: 'Password updated. All sessions have been signed out.' });
-  })
+  }),
 );
 
 export default router;

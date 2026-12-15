@@ -7,14 +7,21 @@
     "dev": "concurrently -k -n server,client \"npm run dev:server\" \"npm run dev:client\"",
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev:vite",
-    "lint": "npm --prefix client run lint",
+    "lint": "npm --prefix client run lint && npm --prefix server run lint",
+    "lint:client": "npm --prefix client run lint",
+    "lint:server": "npm --prefix server run lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:size": "node scripts/check-file-size.mjs",
     "test:server": "npm --prefix server test",
     "test:client": "npm --prefix client test",
     "build": "npm --prefix client run build",
     "seed": "npm --prefix server run seed",
-    "ci": "npm run lint && npm run test:server && npm run test:client && npm run build"
+    "create-admin": "npm --prefix server run create-admin",
+    "ci": "npm run lint && npm run format:check && npm run check:size && npm run test:server && npm run test:client && npm run build"
   },
   "devDependencies": {
-    "concurrently": "^10.1.0"
+    "concurrently": "^10.1.0",
+    "prettier": "^3.10.3"
   }
 }

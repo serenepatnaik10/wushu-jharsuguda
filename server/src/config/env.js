@@ -17,10 +17,11 @@ export const env = {
   uploadDir: process.env.UPLOAD_DIR || path.resolve(__dirname, '../../uploads'),
   maxUploadBytes: Number(process.env.MAX_UPLOAD_BYTES || 5 * 1024 * 1024),
   cloudinaryCloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
-  cloudinaryUploadPreset: process.env.CLOUDINARY_UPLOAD_PRESET || '',
+  cloudinaryApiKey: process.env.CLOUDINARY_API_KEY || '',
+  cloudinaryApiSecret: process.env.CLOUDINARY_API_SECRET || '',
   emailProvider: process.env.EMAIL_PROVIDER || 'console',
   resendApiKey: process.env.RESEND_API_KEY || '',
-  emailFrom: process.env.EMAIL_FROM || 'JDWA <no-reply@jharsugudawushu.org>',
+  emailFrom: process.env.EMAIL_FROM || '',
   defaultAssociationSlug: process.env.DEFAULT_ASSOCIATION_SLUG || 'jharsuguda',
-  siteUrl: (process.env.SITE_URL || 'https://jharsugudawushu.org').replace(/\/$/, '')
+  siteUrl: (process.env.SITE_URL || '').replace(/\/$/, ''),
 };

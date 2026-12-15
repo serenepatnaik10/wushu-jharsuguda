@@ -14,9 +14,9 @@ const auditLogSchema = new mongoose.Schema(
     result: { type: String, enum: ['success', 'failure'], default: 'success' },
     before: { type: mongoose.Schema.Types.Mixed, default: undefined },
     after: { type: mongoose.Schema.Types.Mixed, default: undefined },
-    note: { type: String, default: '' }
+    note: { type: String, default: '' },
   },
-  { timestamps: { createdAt: true, updatedAt: false } }
+  { timestamps: { createdAt: true, updatedAt: false } },
 );
 
 auditLogSchema.index({ createdAt: -1 });

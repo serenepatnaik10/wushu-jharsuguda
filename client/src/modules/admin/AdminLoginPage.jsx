@@ -38,15 +38,13 @@ export function AdminLoginPage() {
           <Link to="/" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline">
             <ArrowLeft className="w-4 h-4" /> Back to public site
           </Link>
-          <img src="/images/logo-jdwa.svg" alt="JDWA Logo" className="w-9 h-9 rounded-lg" />
+          <img src="/images/logo-jdwa.svg" alt="JDWA Logo" loading="eager" width={36} height={36} className="w-9 h-9 rounded-lg" />
         </div>
 
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">ASSOCIATION &amp; PLATFORM ADMIN</span>
           <h1 className="font-display text-3xl text-[var(--text-primary)] mt-1">Sign in</h1>
-          <p className="text-sm text-[var(--text-muted)] mt-1">
-            Named account authentication. Access is enforced on the server by permission.
-          </p>
+          <p className="text-sm text-[var(--text-muted)] mt-1">Named account authentication. Access is enforced on the server by permission.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -58,7 +56,7 @@ export function AdminLoginPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@jharsugudawushu.org"
+              placeholder="name@example.com"
               className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2 text-sm text-[var(--text-primary)]"
             />
           </label>
@@ -82,11 +80,7 @@ export function AdminLoginPage() {
             </p>
           )}
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="jdwa-btn-primary inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm disabled:opacity-50"
-          >
+          <button type="submit" disabled={submitting} className="jdwa-btn-primary inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm disabled:opacity-50">
             <Lock className="w-4 h-4" />
             <span>{submitting ? 'Signing in…' : 'Sign in to Admin Panel'}</span>
           </button>

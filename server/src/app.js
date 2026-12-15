@@ -20,21 +20,32 @@ export function createApp() {
   app.set('trust proxy', 1);
   app.use(
     helmet({
-      crossOriginResourcePolicy: { policy: 'cross-origin' }
-    })
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+    }),
   );
   app.use(compression());
   app.use(
     cors({
       origin: env.clientUrl.split(',').map((s) => s.trim()),
-      credentials: true
-    })
+      credentials: true,
+    }),
   );
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
 
   // Serve locally uploaded media files when using the local storage adapter.
-  app.use('/uploads', express.static(env.uploadDir, { maxAge: '7d' }));
+  // PDFs are forced to download as attachments rather than render inline.
+  app.use(
+    '/uploads',
+    express.static(env.uploadDir, {
+      maxAge: '7d',
+      setHeaders(res, filePath) {
+        if (filePath.toLowerCase().endsWith('.pdf')) {
+          res.setHeader('Content-Disposition', 'attachment');
+        }
+      },
+    }),
+  );
 
   app.use('/api/health', healthRouter);
   app.use('/api/auth', authRoutes);
@@ -44,26 +55,16 @@ export function createApp() {
   app.use('/api/platform', platformRoutes);
 
   // Dynamic sitemap: static pages + published news articles (SEO, PRD Section 6.11).
-  app.get('/sitemap.xml', async (_req, res) => {
+  app.get('/sitemap.xml', async (req, res) => {
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    const urls = [
-      '/',
-      '/about',
-      '/dojos',
-      '/achievements',
-      '/news',
-      '/gallery',
-      '/faqs',
-      '/community',
-      '/contact'
-    ];
+    const urls = ['/', '/about', '/dojos', '/achievements', '/news', '/gallery', '/faqs', '/community', '/contact'];
     try {
       const assoc = await Association.findOne({ slug: env.defaultAssociationSlug, isActive: true }).select('_id').lean();
       if (assoc) {
         const articles = await NewsArticle.find({
           associationId: assoc._id,
           isVisible: true,
-          publicationStatus: 'Published'
+          publicationStatus: 'Published',
         })
           .select('_id updatedAt')
           .lean();
@@ -72,8 +73,9 @@ export function createApp() {
     } catch {
       // Database unavailable: still serve the static pages so crawlers never get a 500.
     }
+    const baseUrl = env.siteUrl || `${req.protocol}://${req.get('host')}`;
     const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-      .map((u) => `  <url><loc>${esc(env.siteUrl + u)}</loc></url>`)
+      .map((u) => `  <url><loc>${esc(baseUrl + u)}</loc></url>`)
       .join('\n')}\n</urlset>\n`;
     res.type('application/xml').send(body);
   });

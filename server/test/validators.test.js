@@ -1,13 +1,33 @@
 import { describe, expect, it } from 'vitest';
-import { cmsSchemas, enquirySubmissionSchema, loginSchema } from '../src/shared/validators.js';
+import { MIN_PASSWORD_LENGTH, changePasswordSchema, cmsSchemas, createUserSchema, enquirySubmissionSchema, loginSchema, updateUserSchema } from '../src/shared/validators.js';
 
 describe('loginSchema', () => {
   it('accepts valid credentials shape', () => {
-    expect(loginSchema.safeParse({ email: 'a@b.org', password: 'secret1' }).success).toBe(true);
+    expect(loginSchema.safeParse({ email: 'a@b.org', password: 'secret12345' }).success).toBe(true);
   });
   it('rejects invalid email and short password', () => {
-    expect(loginSchema.safeParse({ email: 'nope', password: 'secret1' }).success).toBe(false);
+    expect(loginSchema.safeParse({ email: 'nope', password: 'secret12345' }).success).toBe(false);
     expect(loginSchema.safeParse({ email: 'a@b.org', password: '12345' }).success).toBe(false);
+  });
+});
+
+describe('shared password policy (minimum 10, separate from the 12-character seed rule)', () => {
+  const nineChars = '123456789';
+  const tenChars = '1234567890';
+
+  it('exports one consistent minimum length', () => {
+    expect(MIN_PASSWORD_LENGTH).toBe(10);
+  });
+
+  it('applies the same minimum to sign-in, creation, update and change-password', () => {
+    expect(loginSchema.safeParse({ email: 'a@b.org', password: nineChars }).success).toBe(false);
+    expect(loginSchema.safeParse({ email: 'a@b.org', password: tenChars }).success).toBe(true);
+    expect(createUserSchema.safeParse({ name: 'New Person', email: 'n@b.org', password: nineChars, roleId: 'r1' }).success).toBe(false);
+    expect(createUserSchema.safeParse({ name: 'New Person', email: 'n@b.org', password: tenChars, roleId: 'r1' }).success).toBe(true);
+    expect(updateUserSchema.safeParse({ password: nineChars }).success).toBe(false);
+    expect(updateUserSchema.safeParse({ password: tenChars }).success).toBe(true);
+    expect(changePasswordSchema.safeParse({ currentPassword: 'old', newPassword: nineChars }).success).toBe(false);
+    expect(changePasswordSchema.safeParse({ currentPassword: 'old', newPassword: tenChars }).success).toBe(true);
   });
 });
 
@@ -36,7 +56,7 @@ describe('cmsSchemas round-trip shapes', () => {
       primaryButtonLabel: 'Go',
       primaryButtonLink: '/dojos',
       registrationButtonLabel: 'Register / Enquire',
-      stripPhotographs: [{ url: '/images/x.svg', title: 'T', description: 'D', alt: 'A' }]
+      stripPhotographs: [{ url: '/images/x.svg', title: 'T', description: 'D', alt: 'A' }],
     });
     expect(parsed.success).toBe(true);
     expect(parsed.data.stripPhotographs).toHaveLength(1);
@@ -48,7 +68,7 @@ describe('cmsSchemas round-trip shapes', () => {
       fullName: 'Test Athlete',
       centreName: 'Jharsuguda Martial Arts Academy',
       primaryDiscipline: 'Sanda',
-      publishConsent: false
+      publishConsent: false,
     };
     expect(cmsSchemas.athletes.safeParse({ ...base, dateOfBirth: '2010-05-14' }).success).toBe(true);
     expect(cmsSchemas.athletes.safeParse({ ...base, dateOfBirth: '14/05/2010' }).success).toBe(false);
@@ -61,17 +81,42 @@ describe('cmsSchemas round-trip shapes', () => {
       clickAction: 'Open page',
       linkedRecordId: '/news',
       startDate: '2026-12-01',
-      endDate: '2026-12-31'
+      endDate: '2026-12-31',
     });
     expect(parsed.success).toBe(true);
   });
 
   it('every CMS section has a schema (no missing registry entries)', () => {
     const expected = [
-      'hero', 'homerules', 'ticker', 'about', 'members', 'coaches', 'athletes', 'dojos', 'sessions',
-      'traininghub', 'achievements', 'medals', 'championships', 'awards', 'medalstats', 'certificates',
-      'affiliations', 'sportsbodies', 'partners', 'sponsors', 'news', 'photos', 'videos', 'albums',
-      'contact', 'map', 'enquiryform', 'faqs', 'quiz'
+      'hero',
+      'homerules',
+      'ticker',
+      'about',
+      'members',
+      'coaches',
+      'athletes',
+      'dojos',
+      'sessions',
+      'traininghub',
+      'achievements',
+      'medals',
+      'championships',
+      'awards',
+      'medalstats',
+      'certificates',
+      'affiliations',
+      'sportsbodies',
+      'partners',
+      'sponsors',
+      'news',
+      'photos',
+      'videos',
+      'albums',
+      'contact',
+      'map',
+      'enquiryform',
+      'faqs',
+      'quiz',
     ];
     for (const key of expected) {
       expect(cmsSchemas[key], `missing schema: ${key}`).toBeDefined();

@@ -1,7 +1,7 @@
 import { Eye, EyeOff, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { apiRequest } from '../../shared/api.js';
+import { createCollectionItem, deleteCollectionItem, getCollection, setCollectionItemVisibility, updateCollectionItem } from '../../services/adminApi.js';
 import { useAuth } from '../../shared/AuthContext.jsx';
 import { Modal } from '../../shared/Modal.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
@@ -40,20 +40,18 @@ export function CollectionManager() {
     setLoading(true);
     setError('');
     try {
-      const res = await apiRequest(`/api/admin/collections/${resource}?limit=200`);
+      const res = await getCollection(resource);
       setItems(res.items || []);
 
       // Load any lookup collections needed by form fields
-      const lookupResources = Array.from(
-        new Set(schema.fields.filter((f) => f.type === 'lookup').map((f) => f.lookupResource))
-      );
+      const lookupResources = Array.from(new Set(schema.fields.filter((f) => f.type === 'lookup').map((f) => f.lookupResource)));
       if (lookupResources.length) {
         const entries = await Promise.all(
           lookupResources.map(async (lr) => {
             if (!hasPermission(`${lr}.view`)) return [lr, []];
-            const lrRes = await apiRequest(`/api/admin/collections/${lr}?limit=200`);
+            const lrRes = await getCollection(lr);
             return [lr, lrRes.items || []];
-          })
+          }),
         );
         setLookups(Object.fromEntries(entries));
       }
@@ -81,14 +79,7 @@ export function CollectionManager() {
   const openCreate = () => {
     const initial = {};
     for (const f of schema.fields) {
-      initial[f.name] =
-        f.defaultValue !== undefined
-          ? f.defaultValue
-          : f.type === 'boolean'
-            ? false
-            : f.type === 'lines' || f.type === 'photoItems'
-              ? []
-              : '';
+      initial[f.name] = f.defaultValue !== undefined ? f.defaultValue : f.type === 'boolean' ? false : f.type === 'lines' || f.type === 'photoItems' ? [] : '';
     }
     setEditingId(null);
     setForm(initial);
@@ -101,8 +92,7 @@ export function CollectionManager() {
     for (const f of schema.fields) {
       const v = item[f.name];
       // Array fields must round-trip as arrays (server zod defaults would otherwise wipe them on save).
-      initial[f.name] =
-        f.type === 'lines' || f.type === 'photoItems' ? (Array.isArray(v) ? v : []) : (v ?? '');
+      initial[f.name] = f.type === 'lines' || f.type === 'photoItems' ? (Array.isArray(v) ? v : []) : (v ?? '');
     }
     setEditingId(item._id);
     setForm(initial);
@@ -125,9 +115,9 @@ export function CollectionManager() {
       }
 
       if (editingId) {
-        await apiRequest(`/api/admin/collections/${resource}/${editingId}`, { method: 'PUT', body: payload });
+        await updateCollectionItem(resource, editingId, payload);
       } else {
-        await apiRequest(`/api/admin/collections/${resource}`, { method: 'POST', body: payload });
+        await createCollectionItem(resource, payload);
       }
       setModalOpen(false);
       await fetchItems();
@@ -141,10 +131,7 @@ export function CollectionManager() {
   const toggleVisibility = async (item) => {
     const visField = schema.visibilityField || 'isVisible';
     try {
-      await apiRequest(`/api/admin/collections/${resource}/${item._id}/visibility`, {
-        method: 'PATCH',
-        body: { visible: !item[visField] }
-      });
+      await setCollectionItemVisibility(resource, item._id, !item[visField]);
       await fetchItems();
     } catch (err) {
       setError(err.message);
@@ -154,7 +141,7 @@ export function CollectionManager() {
   const handleDelete = async (item) => {
     if (!window.confirm('Delete this record permanently? This action will be recorded in the audit log.')) return;
     try {
-      await apiRequest(`/api/admin/collections/${resource}/${item._id}`, { method: 'DELETE' });
+      await deleteCollectionItem(resource, item._id);
       await fetchItems();
     } catch (err) {
       setError(err.message);
@@ -168,9 +155,7 @@ export function CollectionManager() {
       <SEOHead title={`Admin — ${schema.label}`} />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
-            {schema.readOnlyVisitor ? 'VISITOR SUBMISSIONS' : 'COLLECTION (MANY)'}
-          </span>
+          <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">{schema.readOnlyVisitor ? 'VISITOR SUBMISSIONS' : 'COLLECTION (MANY)'}</span>
           <h1 className="font-display text-3xl text-[var(--text-primary)]">
             {schema.label} ({items.length})
           </h1>
@@ -198,9 +183,7 @@ export function CollectionManager() {
       {loading ? (
         <p className="text-sm text-[var(--text-muted)]">Loading records…</p>
       ) : filteredItems.length === 0 ? (
-        <div className="jdwa-surface rounded-xl p-8 text-center text-sm text-[var(--text-muted)]">
-          No records found.
-        </div>
+        <div className="jdwa-surface rounded-xl p-8 text-center text-sm text-[var(--text-muted)]">No records found.</div>
       ) : (
         <div className="flex flex-col gap-3">
           {filteredItems.map((item) => {
@@ -208,24 +191,11 @@ export function CollectionManager() {
             const badgeVal = getNestedValue(item, schema.badgeField);
             const isShown = item[visField] !== false;
             return (
-              <div
-                key={item._id}
-                className={`jdwa-surface rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-                  !isShown ? 'opacity-65' : ''
-                }`}
-              >
+              <div key={item._id} className={`jdwa-surface rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${!isShown ? 'opacity-65' : ''}`}>
                 <div className="flex flex-col gap-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    {badgeVal !== undefined && badgeVal !== '' && (
-                      <span className="px-2 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold uppercase text-[var(--accent)]">
-                        {String(badgeVal)}
-                      </span>
-                    )}
-                    {!isShown && (
-                      <span className="px-2 py-0.5 rounded bg-amber-500/20 text-xs font-bold uppercase text-amber-400">
-                        Hidden
-                      </span>
-                    )}
+                    {badgeVal !== undefined && badgeVal !== '' && <span className="px-2 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold uppercase text-[var(--accent)]">{String(badgeVal)}</span>}
+                    {!isShown && <span className="px-2 py-0.5 rounded bg-amber-500/20 text-xs font-bold uppercase text-amber-400">Hidden</span>}
                     {resource === 'athletes' && (
                       <span className="text-xs text-[var(--text-muted)]">
                         Age (1 Jan): {item.calculatedAge ?? 'DOB missing'} • Consent: {item.publishConsent ? 'Yes' : 'No'}
@@ -242,29 +212,17 @@ export function CollectionManager() {
 
                 <div className="flex items-center gap-2 shrink-0">
                   {canEdit && (
-                    <button
-                      type="button"
-                      onClick={() => openEdit(item)}
-                      className="jdwa-btn-outline inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs"
-                    >
+                    <button type="button" onClick={() => openEdit(item)} className="jdwa-btn-outline inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs">
                       <Pencil className="w-3.5 h-3.5" /> Edit
                     </button>
                   )}
                   {schema.readOnlyVisitor && (
-                    <button
-                      type="button"
-                      onClick={() => openEdit(item)}
-                      className="jdwa-btn-outline inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs"
-                    >
+                    <button type="button" onClick={() => openEdit(item)} className="jdwa-btn-outline inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs">
                       <Eye className="w-3.5 h-3.5" /> Inspect
                     </button>
                   )}
                   {canHide && (
-                    <button
-                      type="button"
-                      onClick={() => toggleVisibility(item)}
-                      className="jdwa-btn-outline inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs"
-                    >
+                    <button type="button" onClick={() => toggleVisibility(item)} className="jdwa-btn-outline inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs">
                       {isShown ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                       {isShown ? 'Hide' : 'Show'}
                     </button>
@@ -285,12 +243,7 @@ export function CollectionManager() {
         </div>
       )}
 
-      <Modal
-        open={modalOpen}
-        onClose={() => setModalOpen(false)}
-        eyebrow={schema.label}
-        title={schema.readOnlyVisitor ? 'Enquiry Details' : editingId ? 'Edit Record' : 'Create Record'}
-      >
+      <Modal open={modalOpen} onClose={() => setModalOpen(false)} eyebrow={schema.label} title={schema.readOnlyVisitor ? 'Enquiry Details' : editingId ? 'Edit Record' : 'Create Record'}>
         <form onSubmit={handleSave} className="flex flex-col gap-3.5">
           {schema.fields.map((field) => (
             <FieldInput

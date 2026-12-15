@@ -7,7 +7,9 @@ import {
   PartnersSummary,
   ContactInfo,
   MapConfig,
-  EnquiryFormConfig
+  EnquiryFormConfig,
+  SeoConfig,
+  FaqConfig,
 } from '../../models/ContentSingletons.js';
 import {
   TickerItem,
@@ -30,7 +32,7 @@ import {
   PhotoAlbum,
   EnquirySubmission,
   Faq,
-  QuizQuestion
+  QuizQuestion,
 } from '../../models/ContentCollections.js';
 import { cmsSchemas } from '../../shared/validators.js';
 
@@ -43,7 +45,9 @@ export const SINGLETON_RESOURCES = {
   partners: { model: PartnersSummary, schema: cmsSchemas.partners, label: 'Partners Summary' },
   contact: { model: ContactInfo, schema: cmsSchemas.contact, label: 'Contact Details' },
   map: { model: MapConfig, schema: cmsSchemas.map, label: 'Map Configuration' },
-  enquiryform: { model: EnquiryFormConfig, schema: cmsSchemas.enquiryform, label: 'Enquiry Form Settings' }
+  enquiryform: { model: EnquiryFormConfig, schema: cmsSchemas.enquiryform, label: 'Enquiry Form Settings' },
+  seo: { model: SeoConfig, schema: cmsSchemas.seo, label: 'SEO Titles & Descriptions' },
+  faqconfig: { model: FaqConfig, schema: cmsSchemas.faqconfig, label: 'FAQ Categories' },
 };
 
 export const COLLECTION_RESOURCES = {
@@ -67,5 +71,5 @@ export const COLLECTION_RESOURCES = {
   albums: { model: PhotoAlbum, schema: cmsSchemas.albums, label: 'Photo Albums', sort: { section: 1, displayOrder: 1 } },
   messages: { model: EnquirySubmission, schema: null, readOnlyVisitor: true, label: 'Visitor Enquiry Messages', sort: { createdAt: -1 } },
   faqs: { model: Faq, schema: cmsSchemas.faqs, label: 'FAQs', sort: { displayOrder: 1, createdAt: 1 } },
-  quiz: { model: QuizQuestion, schema: cmsSchemas.quiz, label: 'Wushu Quiz', sort: { difficulty: 1, createdAt: 1 } }
+  quiz: { model: QuizQuestion, schema: cmsSchemas.quiz, label: 'Wushu Quiz', sort: { difficulty: 1, createdAt: 1 } },
 };

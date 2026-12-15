@@ -1,8 +1,7 @@
 import { X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 
-const FOCUSABLE =
-  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function Modal({ open, onClose, eyebrow, title, maxWidth = 'max-w-3xl', children }) {
   const panelRef = useRef(null);
@@ -24,9 +23,7 @@ export function Modal({ open, onClose, eyebrow, title, maxWidth = 'max-w-3xl', c
         return;
       }
       if (e.key === 'Tab' && panel) {
-        const items = Array.from(panel.querySelectorAll(FOCUSABLE)).filter(
-          (el) => el.offsetParent !== null || el === document.activeElement
-        );
+        const items = Array.from(panel.querySelectorAll(FOCUSABLE)).filter((el) => el.offsetParent !== null || el === document.activeElement);
         if (!items.length) return;
         const firstEl = items[0];
         const lastEl = items[items.length - 1];
@@ -59,30 +56,17 @@ export function Modal({ open, onClose, eyebrow, title, maxWidth = 'max-w-3xl', c
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div
-        ref={panelRef}
-        tabIndex={-1}
-        className={`jdwa-surface rounded-xl w-full ${maxWidth} max-h-[88vh] flex flex-col overflow-hidden outline-none`}
-      >
+      <div ref={panelRef} tabIndex={-1} className={`jdwa-surface rounded-xl w-full ${maxWidth} max-h-[88vh] flex flex-col overflow-hidden outline-none`}>
         <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[var(--border-subtle)]">
           <div>
-            {eyebrow && (
-              <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-                {eyebrow}
-              </span>
-            )}
+            {eyebrow && <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">{eyebrow}</span>}
             {title && (
               <h2 id="jdwa-modal-title" className="text-lg font-bold text-[var(--text-primary)]">
                 {title}
               </h2>
             )}
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close modal"
-            className="p-2 rounded-lg hover:bg-[var(--badge-bg)] text-[var(--accent)] transition-colors"
-          >
+          <button type="button" onClick={onClose} aria-label="Close modal" className="p-2 rounded-lg hover:bg-[var(--badge-bg)] text-[var(--accent)] transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>

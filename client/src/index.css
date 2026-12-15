@@ -1,31 +1,31 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
-  --font-display: "Saira Stencil One", sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-serif: "Lora", Georgia, serif;
+  --font-display: 'Saira Stencil One', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
 }
 
-/* Unified Copper, Charcoal & Warm Ivory Identity (WCAG AA compliant in both modes) */
+/* Unified Blush, Lavender & Charcoal Identity (WCAG AA compliant in both modes) */
 :root {
-  --bg-page: #faf6f1;
-  --bg-band: #f3ece3;
-  --bg-surface: #ffffff;
-  --bg-surface-elevated: #fdfaf6;
-  --bg-nav: rgba(250, 246, 241, 0.92);
-  --border-subtle: rgba(158, 83, 39, 0.22);
-  --border-strong: rgba(158, 83, 39, 0.55);
-  --text-primary: #151515;
-  --text-muted: #4a413b;
-  --accent: #9e5327;
-  --accent-strong: #87431b;
-  --accent-soft: #b8734a;
+  --bg-page: #f8f1f5;
+  --bg-band: #fdf9fc;
+  --bg-surface: #f5f0fa;
+  --bg-surface-elevated: #faf6fd;
+  --bg-nav: rgba(253, 249, 252, 0.92);
+  --border-subtle: #e4dceb;
+  --border-strong: #c8b8d8;
+  --text-primary: #211b2b;
+  --text-muted: #625b6d;
+  --accent: #6536a8;
+  --accent-strong: #8752c7;
+  --accent-soft: #a87fe8;
   --accent-contrast: #ffffff;
-  --badge-bg: #f1e3d3;
+  --badge-bg: #ede5f5;
   --medal-gold: #b88214;
   --medal-silver: #525b70;
   --medal-bronze: #8e4c1d;
-  --shadow-card: 0 10px 28px rgba(21, 21, 21, 0.08);
+  --shadow-card: 0 10px 28px rgba(99, 54, 168, 0.1);
 }
 
 html.dark {
@@ -59,6 +59,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Keyboard focus: a thick accent outline with offset so it stays visible on
+   page, surface, band and button backgrounds in both light and dark themes.
+   `var(--accent)` is copper in light mode and pale gold in dark mode, and the
+   page/surface backgrounds are the contrasting tones in each mode. */
+:focus-visible:not([tabindex='-1']) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .font-display {
   font-family: var(--font-display);
 }
@@ -84,11 +93,13 @@ body {
 }
 
 .jdwa-btn-primary {
-  background: linear-gradient(135deg, #b8734a 0%, #d68b55 55%, #e7c7a5 100%);
-  color: #151515;
+  background: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent) 55%, var(--accent-soft) 100%);
+  color: var(--accent-contrast);
   font-weight: 600;
-  border: 1px solid rgba(184, 115, 74, 0.55);
-  transition: transform 150ms ease, filter 150ms ease;
+  border: 1px solid var(--border-strong);
+  transition:
+    transform 150ms ease,
+    filter 150ms ease;
 }
 
 .jdwa-btn-primary:hover {
@@ -97,8 +108,9 @@ body {
 }
 
 html:not(.dark) .jdwa-btn-primary {
-  background: linear-gradient(135deg, #87431b 0%, #9e5327 65%, #b8734a 100%);
+  background: linear-gradient(135deg, #6536a8 0%, #8752c7 65%, #c471ed 100%);
   color: #ffffff;
+  border-color: rgba(101, 54, 168, 0.55);
 }
 
 .jdwa-btn-outline {
@@ -106,7 +118,9 @@ html:not(.dark) .jdwa-btn-primary {
   color: var(--accent);
   background-color: transparent;
   font-weight: 600;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
 
 .jdwa-btn-outline:hover {

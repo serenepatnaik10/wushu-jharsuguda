@@ -1,0 +1,8 @@
+node_modules
+client/dist
+dist
+coverage
+package-lock.json
+server/uploads
+*.pdf
+*.zip

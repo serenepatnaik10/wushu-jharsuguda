@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Sitemap: https://jharsugudawushu.org/sitemap.xml

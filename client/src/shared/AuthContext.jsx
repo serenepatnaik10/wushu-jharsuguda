@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { apiRequest } from './api.js';
+import { getCurrentUser, login as loginRequest, logout as logoutRequest } from '../services/adminApi.js';
 
 const AuthContext = createContext({
   user: null,
@@ -8,7 +8,7 @@ const AuthContext = createContext({
   hasAnyPermission: () => false,
   login: async () => {},
   logout: async () => {},
-  refreshUser: async () => {}
+  refreshUser: async () => {},
 });
 
 export function AuthProvider({ children }) {
@@ -17,7 +17,7 @@ export function AuthProvider({ children }) {
 
   const refreshUser = useCallback(async () => {
     try {
-      const data = await apiRequest('/api/auth/me');
+      const data = await getCurrentUser();
       setUser(data.user || null);
     } catch {
       setUser(null);
@@ -31,37 +31,24 @@ export function AuthProvider({ children }) {
   }, [refreshUser]);
 
   const login = async (email, password) => {
-    const data = await apiRequest('/api/auth/login', {
-      method: 'POST',
-      body: { email, password }
-    });
+    const data = await loginRequest({ email, password });
     setUser(data.user);
     return data.user;
   };
 
   const logout = async () => {
     try {
-      await apiRequest('/api/auth/logout', { method: 'POST' });
+      await logoutRequest();
     } finally {
       setUser(null);
     }
   };
 
-  const hasPermission = useCallback(
-    (perm) => Boolean(user?.permissions?.includes(perm)),
-    [user]
-  );
+  const hasPermission = useCallback((perm) => Boolean(user?.permissions?.includes(perm)), [user]);
 
-  const hasAnyPermission = useCallback(
-    (perms) => perms.some((p) => Boolean(user?.permissions?.includes(p))),
-    [user]
-  );
+  const hasAnyPermission = useCallback((perms) => perms.some((p) => Boolean(user?.permissions?.includes(p))), [user]);
 
-  return (
-    <AuthContext.Provider value={{ user, loading, hasPermission, hasAnyPermission, login, logout, refreshUser }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ user, loading, hasPermission, hasAnyPermission, login, logout, refreshUser }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

@@ -14,15 +14,15 @@ export async function sendEmail({ to, subject, text, html }) {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${env.resendApiKey}`,
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify({
         from: env.emailFrom,
         to: Array.isArray(to) ? to : [to],
         subject,
         text,
-        html
-      })
+        html,
+      }),
     });
 
     if (!resp.ok) {

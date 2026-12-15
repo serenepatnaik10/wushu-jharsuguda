@@ -1,5 +1,5 @@
-import { Menu, Moon, Share2, Shield, Sun, X } from 'lucide-react';
-import { useState } from 'react';
+import { Menu, Moon, Share2, Sun, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useTheme } from './ThemeContext.jsx';
 
@@ -12,29 +12,37 @@ const NAV_LINKS = [
   { to: '/gallery', label: 'Gallery' },
   { to: '/faqs', label: 'FAQs' },
   { to: '/community', label: 'Community' },
-  { to: '/contact', label: 'Contact' }
+  { to: '/contact', label: 'Contact' },
 ];
 
 export function Navbar({ brandName = 'JDWA', onCopyShare }) {
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef(null);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus?.();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
 
   const linkClass = ({ isActive }) =>
     `px-2.5 py-1.5 rounded-md text-sm font-semibold transition-colors whitespace-nowrap ${
-      isActive
-        ? 'text-[var(--accent)] bg-[var(--badge-bg)]'
-        : 'text-[var(--text-primary)] hover:text-[var(--accent)]'
+      isActive ? 'text-[var(--accent)] bg-[var(--badge-bg)]' : 'text-[var(--text-primary)] hover:text-[var(--accent)]'
     }`;
 
   return (
-    <header
-      className="sticky top-0 z-40 border-b border-[var(--border-subtle)] backdrop-blur-md"
-      style={{ backgroundColor: 'var(--bg-nav)' }}
-    >
+    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] backdrop-blur-md" style={{ backgroundColor: 'var(--bg-nav)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-3">
           <Link to="/" className="flex items-center gap-2.5 shrink-0" onClick={() => setMobileOpen(false)}>
-            <img src="/images/logo-jdwa.svg" alt="JDWA Logo" className="w-9 h-9 rounded-lg" />
+            <img src="/images/logo-jdwa.svg" alt="JDWA Logo" loading="eager" width={36} height={36} className="w-9 h-9 rounded-lg" />
             <div className="leading-tight">
               <span className="font-display text-xl tracking-wide text-[var(--accent)] block">{brandName}</span>
               <span className="hidden sm:block text-xs text-[var(--text-muted)]">Jharsuguda Wushu</span>
@@ -60,25 +68,13 @@ export function Navbar({ brandName = 'JDWA', onCopyShare }) {
               <span className="hidden sm:inline">{theme === 'dark' ? 'Light' : 'Dark'}</span>
             </button>
 
-            <button
-              type="button"
-              onClick={onCopyShare}
-              aria-label="Share website link"
-              className="jdwa-btn-primary hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs"
-            >
+            <button type="button" onClick={onCopyShare} aria-label="Share website link" className="jdwa-btn-primary hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs">
               <Share2 className="w-4 h-4" />
               <span>Share</span>
             </button>
 
-            <Link
-              to="/admin"
-              className="jdwa-btn-outline hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold"
-            >
-              <Shield className="w-3.5 h-3.5" />
-              <span>Admin</span>
-            </Link>
-
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-expanded={mobileOpen}
@@ -92,19 +88,10 @@ export function Navbar({ brandName = 'JDWA', onCopyShare }) {
 
         {/* Mobile Drawer Navigation */}
         {mobileOpen && (
-          <nav
-            aria-label="Mobile navigation"
-            className="lg:hidden py-3 border-t border-[var(--border-subtle)] flex flex-col gap-1"
-          >
+          <nav aria-label="Mobile navigation" className="lg:hidden py-3 border-t border-[var(--border-subtle)] flex flex-col gap-1">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
               {NAV_LINKS.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={linkClass}
-                  onClick={() => setMobileOpen(false)}
-                >
+                <NavLink key={item.to} to={item.to} end={item.to === '/'} className={linkClass} onClick={() => setMobileOpen(false)}>
                   {item.label}
                 </NavLink>
               ))}
@@ -120,13 +107,6 @@ export function Navbar({ brandName = 'JDWA', onCopyShare }) {
               >
                 <Share2 className="w-4 h-4" /> Share Site
               </button>
-              <Link
-                to="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="jdwa-btn-outline flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-sm"
-              >
-                <Shield className="w-4 h-4" /> Admin Portal
-              </Link>
             </div>
           </nav>
         )}

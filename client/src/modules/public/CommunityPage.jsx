@@ -1,27 +1,24 @@
 import { Award, RotateCcw } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
-import { apiRequest } from '../../shared/api.js';
+import { useMemo, useState } from 'react';
+import { useOutletContext } from 'react-router-dom';
+import { getQuiz } from '../../services/publicApi.js';
+import { LoadState } from '../../shared/LoadState.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
+import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { useAsyncData } from '../../shared/useAsyncData.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 export function CommunityPage() {
-  const [questions, setQuestions] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { siteData } = useOutletContext() || {};
+  const seo = siteData?.seo || {};
+  const { data, loading, error, retry } = useAsyncData(async () => (await getQuiz()).questions || [], []);
+  const questions = data || [];
   const [difficulty, setDifficulty] = useState('Beginner');
   const [answers, setAnswers] = useState({});
   const [submitted, setSubmitted] = useState(false);
 
-  useEffect(() => {
-    apiRequest('/api/public/quiz')
-      .then((res) => setQuestions(res.questions || []))
-      .finally(() => setLoading(false));
-  }, []);
-
-  const currentQuestions = useMemo(
-    () => questions.filter((q) => q.difficulty === difficulty),
-    [questions, difficulty]
-  );
+  const currentQuestions = useMemo(() => questions.filter((q) => q.difficulty === difficulty), [questions, difficulty]);
 
   const score = useMemo(() => {
     if (!submitted) return 0;
@@ -34,21 +31,28 @@ export function CommunityPage() {
     setSubmitted(false);
   };
 
-  if (loading) {
-    return <div className="max-w-4xl mx-auto px-4 py-16 text-sm text-[var(--text-muted)]">Loading Wushu quiz…</div>;
+  if (loading || error) {
+    return (
+      <LoadState
+        loading={loading}
+        error={error}
+        retry={retry}
+        loadingMessage="Loading Wushu quiz…"
+        errorMessage="Unable to load the Wushu quiz. Please try again."
+        className="max-w-4xl mx-auto px-4 py-16 text-sm text-[var(--text-muted)]"
+      />
+    );
   }
 
   return (
     <section className="py-16">
-      <SEOHead title="Community — Wushu Quiz" description="Test your knowledge of Taolu, Sanda, Wushu rules, and terminology with the JDWA interactive Wushu quiz." />
+      <SEOHead title={seo.communityTitle || ''} description={seo.communityDescription || ''} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col gap-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">COMMUNITY ENGAGEMENT</span>
             <h1 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)] mt-1">Interactive Wushu Quiz</h1>
-            <p className="text-sm text-[var(--text-muted)] mt-1">
-              Select a difficulty level, choose A–D for each question, and submit to see your score and explanations.
-            </p>
+            <p className="text-sm text-[var(--text-muted)] mt-1">Select a difficulty level, choose A–D for each question, and submit to see your score and explanations.</p>
           </div>
           <div className="flex gap-2">
             {['Beginner', 'Intermediate', 'Advanced'].map((d) => (
@@ -57,9 +61,7 @@ export function CommunityPage() {
                 type="button"
                 onClick={() => changeDifficulty(d)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border ${
-                  difficulty === d
-                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]'
-                    : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
+                  difficulty === d ? 'bg-[var(--accent)] text-[var(--accent-contrast)] border-[var(--accent)]' : 'border-[var(--border-subtle)] text-[var(--text-primary)]'
                 }`}
               >
                 {d}
@@ -70,15 +72,14 @@ export function CommunityPage() {
 
         <div className="flex flex-col gap-4">
           {currentQuestions.length === 0 && (
-            <p className="jdwa-surface rounded-xl p-6 text-sm text-[var(--text-muted)]">
-              No {difficulty.toLowerCase()} questions are published yet. Please try another difficulty level.
-            </p>
+            <p className="jdwa-surface rounded-xl p-6 text-sm text-[var(--text-muted)]">No {difficulty.toLowerCase()} questions are published yet. Please try another difficulty level.</p>
           )}
           {currentQuestions.map((q, idx) => {
             const opts = { A: q.optionA, B: q.optionB, C: q.optionC, D: q.optionD };
             const chosen = answers[q._id];
             return (
               <div key={q._id} className="jdwa-surface rounded-xl p-5 flex flex-col gap-3">
+                {q.isDemo && <DemoLabel />}
                 <p className="text-base font-bold text-[var(--text-primary)]">
                   {idx + 1}. {q.question}
                 </p>

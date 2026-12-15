@@ -7,9 +7,9 @@ const roleSchema = new mongoose.Schema(
     associationId: { type: mongoose.Schema.Types.ObjectId, ref: 'Association', default: null, index: true },
     isPlatformScope: { type: Boolean, default: false },
     isSystem: { type: Boolean, default: false },
-    permissions: [{ type: String, required: true, trim: true }]
+    permissions: [{ type: String, required: true, trim: true }],
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 roleSchema.index({ name: 1, associationId: 1 }, { unique: true });

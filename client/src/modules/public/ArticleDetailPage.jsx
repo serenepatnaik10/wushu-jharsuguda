@@ -1,31 +1,43 @@
 import { ArrowLeft } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import { Link, useOutletContext, useParams } from 'react-router-dom';
-import { apiRequest } from '../../shared/api.js';
+import { getArticle } from '../../services/publicApi.js';
+import { LoadState } from '../../shared/LoadState.jsx';
 import { SEOHead } from '../../shared/SEOHead.jsx';
+import { DemoLabel } from '../../shared/DemoLabel.jsx';
+import { safeUrl } from '../../shared/safeUrl.js';
+import { useAsyncData } from '../../shared/useAsyncData.js';
 
 export function ArticleDetailPage() {
   const { id } = useParams();
   const { openLightbox } = useOutletContext() || {};
-  const [article, setArticle] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const { data: article, loading, error, retry } = useAsyncData(async () => (await getArticle(id)).article, [id]);
 
-  useEffect(() => {
-    apiRequest(`/api/public/news/${id}`)
-      .then((res) => setArticle(res.article))
-      .catch((err) => setError(err.message || 'Article not found.'))
-      .finally(() => setLoading(false));
-  }, [id]);
-
-  if (loading) {
-    return <div className="max-w-4xl mx-auto px-4 py-16 text-sm text-[var(--text-muted)]">Loading article…</div>;
+  if (loading || error) {
+    return (
+      <div>
+        <LoadState
+          loading={loading}
+          error={error}
+          retry={retry}
+          loadingMessage="Loading article…"
+          errorMessage="Unable to load this article. Please try again."
+          className="max-w-4xl mx-auto px-4 pt-16 pb-4 text-sm text-[var(--text-muted)]"
+        />
+        {!loading && (
+          <div className="max-w-4xl mx-auto px-4 pb-16">
+            <Link to="/news" className="jdwa-btn-outline w-fit px-4 py-2 rounded-lg text-sm inline-block">
+              ← Back to News
+            </Link>
+          </div>
+        )}
+      </div>
+    );
   }
 
-  if (error || !article) {
+  if (!article) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-16 flex flex-col gap-4">
-        <p className="text-base font-semibold">{error || 'Article not found.'}</p>
+        <p className="text-base font-semibold">Article not found.</p>
         <Link to="/news" className="jdwa-btn-outline w-fit px-4 py-2 rounded-lg text-sm">
           ← Back to News
         </Link>
@@ -46,13 +58,17 @@ export function ArticleDetailPage() {
           <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
             {article.category} • {article.displayMonthYear} • {article.authorSourceLabel}
           </span>
+          {article.isDemo && <DemoLabel />}
           <h1 className="font-display text-3xl sm:text-4xl text-[var(--text-primary)]">{article.title}</h1>
           <p className="font-editorial text-lg text-[var(--text-muted)]">{article.shortSummary}</p>
         </div>
         <img
-          src={article.coverPhoto || '/images/group-practice.svg'}
+          src={safeUrl(article.coverPhoto) || '/images/photos/manilajf9831-06.jpg'}
           alt={article.coverPhotoAlt || article.title}
-          className="w-full max-h-[420px] object-cover rounded-xl border border-[var(--border-subtle)]"
+          loading="eager"
+          width={1200}
+          height={560}
+          className="w-full h-auto rounded-xl border border-[var(--border-subtle)]"
         />
         <div className="flex flex-col gap-4 text-base text-[var(--text-primary)] leading-relaxed">
           {paragraphs.map((p, idx) => (
@@ -74,13 +90,21 @@ export function ArticleDetailPage() {
                         src: s,
                         title: article.title,
                         description: article.shortSummary,
-                        alt: `${article.title} — photo ${i + 1}`
-                      }))
+                        alt: `${article.title} — photo ${i + 1}`,
+                      })),
                     )
                   }
                   className="rounded-xl overflow-hidden border border-[var(--border-subtle)] group text-left"
                 >
-                  <img src={src} alt={`${article.title} — photo ${idx + 1}`} loading="lazy" className="w-full h-56 object-cover group-hover:scale-[1.03] transition-transform" />
+                  <img
+                    src={safeUrl(src) || '/images/photos/manilajf9831-06.jpg'}
+                    alt={`${article.title} — photo ${idx + 1}`}
+                    loading="lazy"
+                    decoding="async"
+                    width={800}
+                    height={470}
+                    className="w-full h-auto transition-transform"
+                  />
                 </button>
               ))}
             </div>

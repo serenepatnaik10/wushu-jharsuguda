@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { apiRequest } from '../../shared/api.js';
+import { getAuditLogs } from '../../services/adminApi.js';
 import { SEOHead } from '../../shared/SEOHead.jsx';
 
 export function AuditLogPage() {
@@ -10,12 +10,12 @@ export function AuditLogPage() {
   const loadLogs = useCallback(async () => {
     setLoading(true);
     try {
-      const qs = new URLSearchParams();
-      if (filters.user) qs.set('user', filters.user);
-      if (filters.action) qs.set('action', filters.action);
-      if (filters.from) qs.set('from', filters.from);
-      if (filters.to) qs.set('to', filters.to);
-      const res = await apiRequest(`/api/platform/audit-logs?${qs.toString()}`);
+      const res = await getAuditLogs({
+        user: filters.user || undefined,
+        action: filters.action || undefined,
+        from: filters.from || undefined,
+        to: filters.to || undefined,
+      });
       setLogs(res.items || []);
     } finally {
       setLoading(false);
@@ -32,9 +32,7 @@ export function AuditLogPage() {
       <div>
         <span className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">APPEND-ONLY ACCOUNTABILITY</span>
         <h1 className="font-display text-3xl text-[var(--text-primary)]">Audit Log</h1>
-        <p className="text-sm text-[var(--text-muted)]">
-          Permanent, append-only record of logins, content changes, visibility toggles, deletions, and settings updates.
-        </p>
+        <p className="text-sm text-[var(--text-muted)]">Permanent, append-only record of logins, content changes, visibility toggles, deletions, and settings updates.</p>
       </div>
 
       <div className="jdwa-surface rounded-xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -78,14 +76,10 @@ export function AuditLogPage() {
             <details key={entry._id} className="jdwa-surface rounded-xl p-4">
               <summary className="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 text-sm">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold text-[var(--accent)]">
-                    {entry.action}
-                  </span>
+                  <span className="px-2 py-0.5 rounded bg-[var(--badge-bg)] text-xs font-bold text-[var(--accent)]">{entry.action}</span>
                   <span className="font-semibold text-[var(--text-primary)]">{entry.userName}</span>
                   <span className="text-xs text-[var(--text-muted)]">({entry.roleName})</span>
-                  <span className={`text-xs font-bold ${entry.result === 'failure' ? 'text-rose-500' : 'text-emerald-500'}`}>
-                    {entry.result}
-                  </span>
+                  <span className={`text-xs font-bold ${entry.result === 'failure' ? 'text-rose-500' : 'text-emerald-500'}`}>{entry.result}</span>
                 </div>
                 <span className="text-xs text-[var(--text-muted)]">
                   {new Date(entry.createdAt).toLocaleString('en-IN')} • {entry.ipAddress}
@@ -93,17 +87,13 @@ export function AuditLogPage() {
               </summary>
               {(entry.before || entry.after || entry.note) && (
                 <div className="mt-3 pt-3 border-t border-[var(--border-subtle)] text-xs flex flex-col gap-2 overflow-x-auto">
-                  {entry.note && <p><strong>Note:</strong> {entry.note}</p>}
-                  {entry.before && (
-                    <pre className="p-2 rounded bg-[var(--bg-band)] overflow-x-auto">
-                      Before: {JSON.stringify(entry.before, null, 2)}
-                    </pre>
+                  {entry.note && (
+                    <p>
+                      <strong>Note:</strong> {entry.note}
+                    </p>
                   )}
-                  {entry.after && (
-                    <pre className="p-2 rounded bg-[var(--bg-band)] overflow-x-auto">
-                      After: {JSON.stringify(entry.after, null, 2)}
-                    </pre>
-                  )}
+                  {entry.before && <pre className="p-2 rounded bg-[var(--bg-band)] overflow-x-auto">Before: {JSON.stringify(entry.before, null, 2)}</pre>}
+                  {entry.after && <pre className="p-2 rounded bg-[var(--bg-band)] overflow-x-auto">After: {JSON.stringify(entry.after, null, 2)}</pre>}
                 </div>
               )}
             </details>

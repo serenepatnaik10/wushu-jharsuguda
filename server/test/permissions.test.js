@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  ALL_PERMISSIONS,
-  ASSOCIATION_ADMIN_PERMISSIONS,
-  DEFAULT_ROLES,
-  SECTION_SPECS
-} from '../src/config/permissions.js';
+import { ALL_PERMISSIONS, ASSOCIATION_ADMIN_PERMISSIONS, DEFAULT_ROLES, SECTION_SPECS } from '../src/config/permissions.js';
 
 describe('permission catalog (PRD Section 7)', () => {
   it('defines every section with unique keys', () => {
@@ -47,13 +42,7 @@ describe('permission catalog (PRD Section 7)', () => {
 describe('default seeded roles', () => {
   it('seeds the five PRD roles by name', () => {
     const names = DEFAULT_ROLES.map((r) => r.name);
-    expect(names).toEqual([
-      'Platform Admin',
-      'Association Admin (Secretary)',
-      'Coach',
-      'Media Volunteer',
-      'Office Helper'
-    ]);
+    expect(names).toEqual(['Platform Admin', 'Association Admin (Secretary)', 'Coach', 'Media Volunteer', 'Office Helper']);
   });
 
   it('Platform Admin is platform-scoped with all permissions', () => {

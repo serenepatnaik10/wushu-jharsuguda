@@ -5,7 +5,7 @@ export const authRateLimiter = rateLimit({
   max: 25,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: 'Too many authentication attempts. Please try again later.' }
+  message: { error: 'Too many authentication attempts. Please try again later.' },
 });
 
 export const publicEnquiryRateLimiter = rateLimit({
@@ -13,7 +13,7 @@ export const publicEnquiryRateLimiter = rateLimit({
   max: 10,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: 'Too many enquiries submitted. Please wait a few minutes before trying again.' }
+  message: { error: 'Too many enquiries submitted. Please wait a few minutes before trying again.' },
 });
 
 export const uploadRateLimiter = rateLimit({
@@ -21,5 +21,5 @@ export const uploadRateLimiter = rateLimit({
   max: 40,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: 'Upload rate limit reached. Please try again shortly.' }
+  message: { error: 'Upload rate limit reached. Please try again shortly.' },
 });
