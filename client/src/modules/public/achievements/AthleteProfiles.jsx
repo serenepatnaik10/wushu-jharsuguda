@@ -125,13 +125,13 @@ export function AthleteProfiles({ profiles, cfg, onSelectAthlete }) {
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-3 min-w-0">
                   <img
-                    src={safeUrl(p.photo) || '/images/photos/staff-action.jpg'}
+                    src={safeUrl(p.photo) || '/images/photos/shaolin-school.jpg'}
                     alt={p.photoAlt || p.name}
                     loading="lazy"
                     decoding="async"
                     width={48}
                     height={48}
-                    className="w-12 h-12 rounded-full object-cover border-2 border-[var(--accent)] shrink-0"
+                    className="w-12 h-12 rounded-full object-contain bg-[var(--bg-band)] border-2 border-[var(--accent)] shrink-0"
                   />
                   <div className="min-w-0">
                     <h3 className="text-base font-bold text-[var(--text-primary)] truncate">{p.name}</h3>

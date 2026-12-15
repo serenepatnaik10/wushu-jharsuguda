@@ -92,6 +92,6 @@ describe('client safeUrl at render sinks', () => {
   it('Lightbox replaces unsafe image sources with the local fallback', () => {
     render(<Lightbox item={{ src: 'javascript:alert(1)', title: 'Unsafe photo', description: '' }} items={[]} onSelect={() => {}} onClose={() => {}} />);
     const img = screen.getByAltText('Unsafe photo');
-    expect(img.getAttribute('src')).toContain('/images/photos/medal-ceremony.jpg');
+    expect(img.getAttribute('src')).toContain('/images/photos/manilajf9831-07.jpg');
   });
 });

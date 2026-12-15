@@ -51,9 +51,9 @@ export function DojoModals({ mapDojo, contactDojo, selectedSession, onCloseMap, 
               loading="eager"
               width={1200}
               height={356}
-              src={safeUrl(selectedSession.sessionPhoto) || '/images/photos/training-floor.jpg'}
+              src={safeUrl(selectedSession.sessionPhoto) || '/images/photos/manilajf9831-06.jpg'}
               alt={selectedSession.title}
-              className="w-full h-52 object-cover rounded-lg"
+              className="w-full h-52 object-contain bg-[var(--bg-band)] rounded-lg"
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
               <p className="p-3 rounded-lg bg-[var(--bg-band)]">

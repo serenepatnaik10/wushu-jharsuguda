@@ -21,9 +21,9 @@ export function Championships({ championships, hubOpen, onCloseHub }) {
                 decoding="async"
                 width={800}
                 height={400}
-                src={safeUrl(c.championshipPhoto) || '/images/photos/medal-ceremony.jpg'}
+                src={safeUrl(c.championshipPhoto) || '/images/photos/manilajf9831-07.jpg'}
                 alt={c.name}
-                className="w-full sm:w-28 h-20 object-cover rounded-lg shrink-0"
+                className="w-full sm:w-28 h-20 object-contain bg-[var(--bg-band)] rounded-lg shrink-0"
               />
               <div className="flex-1">
                 <span className="text-xs font-bold uppercase text-[var(--accent)]">
@@ -49,9 +49,9 @@ export function Championships({ championships, hubOpen, onCloseHub }) {
               loading="eager"
               width={1200}
               height={356}
-              src={safeUrl(selectedChamp.championshipPhoto) || '/images/photos/medal-ceremony.jpg'}
+              src={safeUrl(selectedChamp.championshipPhoto) || '/images/photos/manilajf9831-07.jpg'}
               alt={selectedChamp.name}
-              className="w-full h-52 object-cover rounded-lg"
+              className="w-full h-52 object-contain bg-[var(--bg-band)] rounded-lg"
             />
             <p className="text-sm text-[var(--text-muted)]">{selectedChamp.overviewDescription}</p>
             <p className="text-sm font-semibold text-[var(--accent)]">{selectedChamp.eventHighlights}</p>

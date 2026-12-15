@@ -68,13 +68,13 @@ export function AthletesSection({ athletes, ageReferenceYear, athleteCategories 
             {filteredAthletes.map((a) => (
               <div key={a.id} className="jdwa-surface rounded-xl p-4 flex items-center gap-3.5">
                 <img
-                  src={safeUrl(a.athletePhoto) || '/images/photos/staff-action.jpg'}
+                  src={safeUrl(a.athletePhoto) || '/images/photos/shaolin-school.jpg'}
                   alt={a.athletePhotoAlt || a.fullName}
                   loading="lazy"
                   decoding="async"
                   width={56}
                   height={56}
-                  className="w-14 h-14 rounded-full object-cover border border-[var(--accent)] shrink-0"
+                  className="w-14 h-14 rounded-full object-contain bg-[var(--bg-band)] border border-[var(--accent)] shrink-0"
                 />
                 <div className="min-w-0">
                   <span className="text-xs font-bold uppercase text-[var(--accent)]">{a.computedCategory}</span>

@@ -23,7 +23,7 @@ export function GalleryPage() {
   const lightboxList = useMemo(
     () =>
       filteredPhotos.map((p) => ({
-        src: p.photograph || '/images/photos/medal-ceremony.jpg',
+        src: p.photograph || '/images/photos/manilajf9831-07.jpg',
         title: `${p.albumCategory} — ${p.title}`,
         description: p.lightboxDescription,
         alt: p.altText,
@@ -70,13 +70,13 @@ export function GalleryPage() {
               <button key={p._id} type="button" onClick={() => openLightbox(lightboxList[idx], lightboxList)} className="jdwa-surface rounded-xl overflow-hidden text-left group flex flex-col">
                 <div className="w-full h-52 overflow-hidden border-b border-[var(--border-subtle)]">
                   <img
-                    src={safeUrl(p.photograph) || '/images/photos/medal-ceremony.jpg'}
+                    src={safeUrl(p.photograph) || '/images/photos/manilajf9831-07.jpg'}
                     alt={p.altText}
                     loading="lazy"
                     decoding="async"
                     width={1200}
                     height={675}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                    className="w-full h-full object-contain bg-[var(--bg-band)] transition-transform duration-200"
                   />
                 </div>
                 <div className="p-4 flex flex-col gap-1">
@@ -107,13 +107,13 @@ export function GalleryPage() {
               <button key={v._id} type="button" onClick={() => setSelectedVideo(v)} className="jdwa-surface rounded-xl overflow-hidden text-left group flex flex-col">
                 <div className="relative aspect-video overflow-hidden border-b border-[var(--border-subtle)]">
                   <img
-                    src={safeUrl(v.thumbnail) || '/images/photos/sword-form.jpg'}
+                    src={safeUrl(v.thumbnail) || '/images/photos/manilajf9831-08.jpg'}
                     alt={v.title}
                     loading="lazy"
                     decoding="async"
                     width={800}
                     height={450}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                    className="w-full h-full object-contain bg-[var(--bg-band)] transition-transform duration-200"
                   />
                   <div className="absolute inset-0 bg-black/35 flex items-center justify-center">
                     <PlayCircle className="w-12 h-12 text-[#E7C7A5]" />
@@ -145,9 +145,9 @@ export function GalleryPage() {
                   loading="eager"
                   width={1280}
                   height={720}
-                  src={safeUrl(selectedVideo.thumbnail) || '/images/photos/sword-form.jpg'}
+                  src={safeUrl(selectedVideo.thumbnail) || '/images/photos/manilajf9831-08.jpg'}
                   alt={selectedVideo.title}
-                  className="w-full aspect-video object-cover"
+                  className="w-full aspect-video object-contain bg-[var(--bg-band)]"
                 />
                 <div className="p-3 bg-[var(--bg-band)] text-xs text-[var(--text-muted)]">Video preview placeholder.</div>
               </div>

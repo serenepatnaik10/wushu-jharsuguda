@@ -42,13 +42,13 @@ export function AboutStory({ about, openLightbox }) {
                   className="jdwa-surface rounded-xl overflow-hidden text-left group"
                 >
                   <img
-                    src={safeUrl(p.url) || '/images/photos/training-floor.jpg'}
+                    src={safeUrl(p.url) || '/images/photos/manilajf9831-06.jpg'}
                     alt={p.alt || p.title}
                     loading="lazy"
                     decoding="async"
                     width={800}
                     height={352}
-                    className="w-full h-44 object-cover group-hover:scale-[1.02] transition-transform"
+                    className="w-full h-44 object-contain bg-[var(--bg-band)] transition-transform"
                   />
                 </button>
               ))}

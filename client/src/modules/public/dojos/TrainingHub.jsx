@@ -71,13 +71,13 @@ export function TrainingHub({ hub, summary, sessions, onSelectSession }) {
                 className="jdwa-surface rounded-xl p-4 text-left flex flex-col sm:flex-row gap-4 items-center hover:border-[var(--border-strong)] transition-colors"
               >
                 <img
-                  src={safeUrl(s.sessionPhoto) || '/images/photos/training-floor.jpg'}
+                  src={safeUrl(s.sessionPhoto) || '/images/photos/manilajf9831-06.jpg'}
                   alt={s.sessionPhotoAlt || s.title}
                   loading="lazy"
                   decoding="async"
                   width={800}
                   height={400}
-                  className="w-full sm:w-32 h-24 object-cover rounded-lg shrink-0"
+                  className="w-full sm:w-32 h-24 object-contain bg-[var(--bg-band)] rounded-lg shrink-0"
                 />
                 <div className="flex flex-col gap-1 flex-1">
                   <span className="text-xs font-bold uppercase text-[var(--accent)]">

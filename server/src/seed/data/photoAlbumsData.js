@@ -1,7 +1,7 @@
 export const PHOTO_ALBUMS = [
   {
     section: 'Achievements',
-    photograph: '/images/photos/medal-ceremony.jpg',
+    photograph: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-06.jpg',
     title: 'State Championship Podium',
     description: 'District athletes celebrating medal wins at Kalinga Indoor Stadium.',
     altText: 'State Championship podium celebration',
@@ -10,7 +10,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'Achievements',
-    photograph: '/images/photos/sanda-bout.jpg',
+    photograph: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-07.jpg',
     title: 'Sanda Final Bouts',
     description: 'Full-contact Sanda bout highlights from district championships.',
     altText: 'Sanda final bout action',
@@ -19,7 +19,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'Achievements',
-    photograph: '/images/photos/sword-form.jpg',
+    photograph: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-08.jpg',
     title: 'Taolu Weapon Finals',
     description: 'Precision straight-sword routines in Junior Taolu divisions.',
     altText: 'Taolu straight sword routine',
@@ -28,7 +28,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'Recognition',
-    photograph: '/images/photos/group-taiji.jpg',
+    photograph: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-09.jpg',
     title: 'Community & Governance Ceremony',
     description: 'Bringing together coaches, officials, and community supporters.',
     altText: 'JDWA governance ceremony',
@@ -37,7 +37,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'Recognition',
-    photograph: '/images/photos/dojo-interior.jpg',
+    photograph: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-10.jpg',
     title: 'District Training Hall',
     description: 'Athletes training together under certified guidance.',
     altText: 'District training hall practice',
@@ -46,7 +46,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'Recognition',
-    photograph: '/images/photos/euro-wushu-2023.jpg',
+    photograph: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-11.jpg',
     title: 'Association Trophies',
     description: 'Recognition and honours displayed at the association hall.',
     altText: 'JDWA trophy shelf',
@@ -55,7 +55,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'FAQs',
-    photograph: '/images/photos/training-floor.jpg',
+    photograph: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-12.jpg',
     title: 'Morning Wushu Practice',
     description: 'Structured warm-up and stance conditioning for beginners and seniors.',
     altText: 'Morning Wushu practice',
@@ -64,7 +64,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'FAQs',
-    photograph: '/images/photos/event-floor.jpg',
+    photograph: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-13.jpg',
     title: 'Sarbahal Training Centre',
     description: 'Jharsuguda Martial Arts Academy training floor.',
     altText: 'Sarbahal training centre',
@@ -73,7 +73,7 @@ export const PHOTO_ALBUMS = [
   },
   {
     section: 'FAQs',
-    photograph: '/images/photos/shaolin-training.jpg',
+    photograph: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-14.jpg',
     title: 'Brajrajnagar Training Centre',
     description: 'Brajrajnagar Wushu Training Centre.',
     altText: 'Brajrajnagar training centre',

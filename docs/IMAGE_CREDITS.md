@@ -1,48 +1,355 @@
-# Image credits
+# Image credits and usage register
 
-Photographs in `client/public/images/photos/` are freely licensed Wikimedia Commons files, downloaded and resized locally (max 1200px, JPEG). Originals and full licence texts are at the links below.
+Photographs in `client/public/images/photos/` are freely licensed Wikimedia Commons files, downloaded and resized locally (max 1200px, JPEG q76-80). Each photograph is assigned to exactly one content record (see register below); the same file is intentionally reused only within that record's own displays (e.g. a news article's cover on the news list, home preview, and article page, or a person's photo in their section card and modal).
 
-- `hero-taolu.jpg` — [File:10th all china games Dao 397.jpg](https://upload.wikimedia.org/wikipedia/commons/6/6e/10th_all_china_games_Dao_397.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
-  - Commons description: Dao (sword) event at the 10th All China Games .
-- `sword-form.jpg` — [File:10th all china games Dao 400.jpg](https://upload.wikimedia.org/wikipedia/commons/1/1e/10th_all_china_games_Dao_400.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Photo from Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
-  - Commons description: Dao (sword) event at the 10th All China Games .
-- `staff-form.jpg` — [File:10th all china games Gun 371.jpg](https://upload.wikimedia.org/wikipedia/commons/4/4a/10th_all_china_games_Gun_371.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Photo from Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
-  - Commons description: Gun (staff) event at the 10th All China Games . See Talk:Wushu (sport) for license statement.
-- `staff-action.jpg` — [File:10th all china games Gun 931.jpg](https://upload.wikimedia.org/wikipedia/commons/2/25/10th_all_china_games_Gun_931.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Photo from Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
-  - Commons description: w:Gun (staff) event at the 10th All China Games.
-- `sword-pair.jpg` — [File:10th all china games Jian pair 406.jpg](https://upload.wikimedia.org/wikipedia/commons/3/38/10th_all_china_games_Jian_pair_406.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Photo from Wushu One Family, · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
-  - Commons description: Jian event at the 10th All China Games .
-- `nangun-form.jpg` — [File:10th all china games Nangun 1643.jpg](https://upload.wikimedia.org/wikipedia/commons/1/19/10th_all_china_games_Nangun_1643.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Photo from Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
-  - Commons description: Nangun event at the 10th All China Games .
-- `spear-form.jpg` — [File:10th all china games Qiang 928.jpg](https://upload.wikimedia.org/wikipedia/commons/e/e6/10th_all_china_games_Qiang_928.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Photo from Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
-  - Commons description: Qiang (spear) event at the 10th All China Games .
-- `training-floor.jpg` — [File:10th all china games floor.jpg](https://upload.wikimedia.org/wikipedia/commons/c/c6/10th_all_china_games_floor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Photo from Wushu One Family, · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
-  - Commons description: Event floor of the 10th All China Games .
-- `event-floor.jpg` — [File:10th all china games floor 1624.jpg](https://upload.wikimedia.org/wikipedia/commons/9/95/10th_all_china_games_floor_1624.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Photo from Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
-  - Commons description: Event floor of the 10th All China Games .
-- `world-wushu-2022.jpg` — [File:8. Svjetsko prvenstvo u Wushu 2022.jpg](https://upload.wikimedia.org/wikipedia/commons/c/c1/8._Svjetsko_prvenstvo_u_Wushu_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Bahmanh22 · Public domain ()
-  - Commons description: 8. Svjetsko prvenstvo u Wushu 2022
-- `euro-wushu-2023.jpg` — [File:Europsko prvenstvo u Wushu 2023.jpg](https://upload.wikimedia.org/wikipedia/commons/5/59/Europsko_prvenstvo_u_Wushu_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Bahmanh22 · Public domain ()
-  - Commons description: Europsko prvenstvo u Wushu 2023
-- `shaolin-training.jpg` — [File:Shaolin Kung Fu In Iran.jpg](https://upload.wikimedia.org/wikipedia/commons/4/46/Shaolin_Kung_Fu_In_Iran.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
-  - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
-- `wushu-practice.jpg` — [File:Wushu.jpg](https://upload.wikimedia.org/wikipedia/commons/d/da/Wushu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
-  - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
-- `wushu-kungfu.jpg` — [File:Wushu (sport).jpg](https://upload.wikimedia.org/wikipedia/commons/6/61/Wushu_%28sport%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
-  - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
-- `street-wushu.jpg` — [File:Wushu On The Street.jpg](https://upload.wikimedia.org/wikipedia/commons/7/7d/Wushu_On_The_Street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Masmusdjeprat · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Commons description: Wushu is one of the famous martial art style from China. It have both beauty and power, a perfect mixed for they who like to learn more about martial art and culture.
-- `shaolin-school.jpg` — [File:Shaolin wushu.jpg](https://upload.wikimedia.org/wikipedia/commons/d/de/Shaolin_wushu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by KongFu Wang · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
-  - Commons description: Practicing wushu in a school near the Songshan Shaolin Temple
-- `group-taiji.jpg` — [File:Handan International Taijiquan Sports Conference (2024).jpg](https://upload.wikimedia.org/wikipedia/commons/7/72/Handan_International_Taijiquan_Sports_Conference_%282024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by ShorelineTaiji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
-  - Commons description: Practicing Tai Chi form between competition rounds
-- `dojo-interior.jpg` — [File:Dojo SSC-Karlsruhe.jpg](https://upload.wikimedia.org/wikipedia/commons/5/5d/Dojo_SSC-Karlsruhe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Püppen · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+## Sources and licences
+
+- `20091004-kung-fu-corner-kowloon-park-1051-6945.jpg` — 20091004 Kung Fu Corner, Kowloon Park 1051 6945.jpg by Jakub Hałun · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/3/34/20091004_Kung_Fu_Corner%2C_Kowloon_Park_1051_6945.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung Fu show at at Kung Fu Corner, Kowloon Park, Hong Kong
+- `20091004-kung-fu-corner-kowloon-park-1052-6946.jpg` — 20091004 Kung Fu Corner, Kowloon Park 1052 6946.jpg by Jakub Hałun · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/f/fd/20091004_Kung_Fu_Corner%2C_Kowloon_Park_1052_6946.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung Fu show at at Kung Fu Corner, Kowloon Park, Hong Kong
+- `20091004-kung-fu-corner-kowloon-park-1052-6950.jpg` — 20091004 Kung Fu Corner, Kowloon Park 1052 6950.jpg by Jakub Hałun · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/7/7a/20091004_Kung_Fu_Corner%2C_Kowloon_Park_1052_6950.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung Fu show at at Kung Fu Corner, Kowloon Park, Hong Kong
+- `20091004-kung-fu-corner-kowloon-park-1052-6951.jpg` — 20091004 Kung Fu Corner, Kowloon Park 1052 6951.jpg by Jakub Hałun · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/0/05/20091004_Kung_Fu_Corner%2C_Kowloon_Park_1052_6951.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung Fu show at at Kung Fu Corner, Kowloon Park, Hong Kong
+- `bouddha-kungfu.jpg` — Bouddha KungFu.jpg by Emilie Morvant · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/2/27/Bouddha_KungFu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Style du Bouddha en Kung Fu
+- `chicken-kungfu.jpg` — Chicken KungFu.jpg by Emilie Morvant · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/d/db/Chicken_KungFu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Style du Coq en Kung Fu
+- `chinese-women-shows-kung-fu-in-heenvliet.jpg` — Chinese women shows kung fu in Heenvliet.jpg by Peter van der Sluijs · CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/0/0e/Chinese_women_shows_kung_fu_in_Heenvliet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Cinese vrouw demonstreert kung fu in Heenvliet
+- `dojo-interior.jpg` — Dojo SSC-Karlsruhe.jpg by Püppen · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/5/5d/Dojo_SSC-Karlsruhe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Dojo SSC Karlsruhe
-- `sanda-bout.jpg` — [File:Championnat national du 13 & 14 juin 2009.jpg](https://upload.wikimedia.org/wikipedia/commons/a/a4/Championnat_national_du_13_%26_14_juin_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by KungFu Lyon · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
-  - Commons description: Championnat national du 13 &amp; 14 juin 2009
-- `medal-ceremony.jpg` — [File:2026 Women's medal ceremony 21.jpg](https://upload.wikimedia.org/wikipedia/commons/d/d7/2026_Women%27s_medal_ceremony_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by Alex Sirac · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
+- `drunken-boxing-shaolin-wushu-kwan-gustavo-milazzo-in.jpg` — Drunken boxing shaolin wushu kwan gustavo milazzo in the big wall Mutyanyu China.jpg by Gustavo milazzo · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/2/21/Drunken_boxing_shaolin_wushu_kwan_gustavo_milazzo_in_the_big_wall_Mutyanyu_China.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Drunken boxing shaolin wushu kwan sifu gustavo milazzo in big wall.
+- `eagle-boxing-sifu-gustavo-milazzo-inside-shaolin-tem.jpg` — Eagle boxing sifu gustavo milazzo inside shaolin temple 2017.jpg by Gustavo milazzo · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/b/b4/Eagle_boxing_sifu_gustavo_milazzo_inside_shaolin_temple_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Shaolin temple sifu gustavo milazzo 2017
+- `eagle-kungfu.jpg` — Eagle KungFu.jpg by Emilie Morvant · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/f/f0/Eagle_KungFu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Style de l'aigle en Kung Fu
+- `een-man-laat-kung-fu-zien-in-heenvliet.jpg` — Een man laat kung fu zien in Heenvliet.jpg by Peter van der Sluijs · CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/b/b7/Een_man_laat_kung_fu_zien_in_Heenvliet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: A man shows kung fu in Heenvliet
+- `euro-wushu-2023.jpg` — Europsko prvenstvo u Wushu 2023.jpg by Bahmanh22 · Public domain ()
+  - Original: https://upload.wikimedia.org/wikipedia/commons/5/59/Europsko_prvenstvo_u_Wushu_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Europsko prvenstvo u Wushu 2023
+- `event-floor.jpg` — 10th all china games floor 1624.jpg by Photo from Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/9/95/10th_all_china_games_floor_1624.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Event floor of the 10th All China Games .
+- `forom-des-langues-2014-cole-shi-miaofeng-0007.jpg` — Forom des langues 2014 - École Shi Miaofeng - 0007.jpg by PierreSelim · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/b/b5/Forom_des_langues_2014_-_%C3%89cole_Shi_Miaofeng_-_0007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Shaolin Kung-fun demonstration by École Shi Miaofeng during Forom des langues 2014
+- `forom-des-langues-2014-cole-shi-miaofeng-0015.jpg` — Forom des langues 2014 - École Shi Miaofeng - 0015.jpg by PierreSelim · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/c/cf/Forom_des_langues_2014_-_%C3%89cole_Shi_Miaofeng_-_0015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Shaolin Kung-fun demonstration by École Shi Miaofeng during Forom des langues 2014
+- `forom-des-langues-2014-cole-shi-miaofeng-9873.jpg` — Forom des langues 2014 - École Shi Miaofeng - 9873.jpg by PierreSelim · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/8/87/Forom_des_langues_2014_-_%C3%89cole_Shi_Miaofeng_-_9873.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Shaolin Kung-fun demonstration by École Shi Miaofeng during Forom des langues 2014
+- `forom-des-langues-2014-cole-shi-miaofeng-9888.jpg` — Forom des langues 2014 - École Shi Miaofeng - 9888.jpg by PierreSelim · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/b/bc/Forom_des_langues_2014_-_%C3%89cole_Shi_Miaofeng_-_9888.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Shaolin Kung-fun demonstration by École Shi Miaofeng during Forom des langues 2014
+- `forom-des-langues-2014-cole-shi-miaofeng-9911.jpg` — Forom des langues 2014 - École Shi Miaofeng - 9911.jpg by PierreSelim · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/1/1c/Forom_des_langues_2014_-_%C3%89cole_Shi_Miaofeng_-_9911.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Shaolin Kung-fun demonstration by École Shi Miaofeng during Forom des langues 2014
+- `forom-des-langues-2014-cole-shi-miaofeng-9927.jpg` — Forom des langues 2014 - École Shi Miaofeng - 9927.jpg by PierreSelim · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/2/26/Forom_des_langues_2014_-_%C3%89cole_Shi_Miaofeng_-_9927.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Shaolin Kung-fun demonstration by École Shi Miaofeng during Forom des langues 2014
+- `forom-des-langues-2014-cole-shi-miaofeng-9940.jpg` — Forom des langues 2014 - École Shi Miaofeng - 9940.jpg by PierreSelim · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/1/16/Forom_des_langues_2014_-_%C3%89cole_Shi_Miaofeng_-_9940.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Shaolin Kung-fun demonstration by École Shi Miaofeng during Forom des langues 2014
+- `forom-des-langues-2014-cole-shi-miaofeng-9988.jpg` — Forom des langues 2014 - École Shi Miaofeng - 9988.jpg by PierreSelim · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/4/43/Forom_des_langues_2014_-_%C3%89cole_Shi_Miaofeng_-_9988.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Shaolin Kung-fun demonstration by École Shi Miaofeng during Forom des langues 2014
+- `group-taiji.jpg` — Handan International Taijiquan Sports Conference (2024).jpg by ShorelineTaiji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/7/72/Handan_International_Taijiquan_Sports_Conference_%282024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Practicing Tai Chi form between competition rounds
+- `hero-taolu.jpg` — 10th all china games Dao 397.jpg by Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/6/6e/10th_all_china_games_Dao_397.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Dao (sword) event at the 10th All China Games .
+- `iranski-wushu-trener.jpg` — Iranski Wushu trener.jpg by Bahmanh22 · Public domain ()
+  - Original: https://upload.wikimedia.org/wikipedia/commons/a/ac/Iranski_Wushu_trener.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Iranski Wushu trener
+- `kung-fu-in-iran-qom-mohammad-akbari-01.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 01.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/9/94/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-02.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 02.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/7/7a/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-03.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 03.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/9/9b/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-04.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 04.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/6/6b/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-05.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 05.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/6/6f/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-06.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 06.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/0/03/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-07.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 07.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/3/35/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-08.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 08.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/6/67/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-09.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 09.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/4/41/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-10.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 10.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/d/d6/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-11.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 11.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/4/4d/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-12.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 12.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/5/59/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-13.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 13.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/4/4b/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-14.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 14.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/0/0e/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-15.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 15.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/9/9a/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-18.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 18.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/f/f8/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-19.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 19.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/1/13/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-20.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 20.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/7/7f/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-22.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 22.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/2/21/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-23.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 23.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/c/cb/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-24.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 24.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/e/e8/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-25.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 25.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/c/cb/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-26.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 26.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/9/97/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-27.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 27.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/8/84/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kung-fu-in-iran-qom-mohammad-akbari-28.jpg` — حرکات انفرادی کنگ فو، محمد اکبری Kung fu in iran (Qom) Mohammad Akbari 28.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/3/36/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF_%D9%81%D9%88%D8%8C_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C_Kung_fu_in_iran_%28Qom%29_Mohammad_Akbari_28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kungfu-iran-mohammad-akbari-master.jpg` — انجام حرکات انفرادی کنگفو، استاد محمد اکبری.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/4/44/%D8%A7%D9%86%D8%AC%D8%A7%D9%85_%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%DA%A9%D9%86%DA%AF%D9%81%D9%88%D8%8C_%D8%A7%D8%B3%D8%AA%D8%A7%D8%AF_%D9%85%D8%AD%D9%85%D8%AF_%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `kungfu-iran-practice-02.jpg` — کنگفو.jpg by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/8/8a/%DA%A9%D9%86%DA%AF%D9%81%D9%88.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
+- `kungfu-iran-practice-03.jpg` — کنگفوو.jpg by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/9/94/%DA%A9%D9%86%DA%AF%D9%81%D9%88%D9%88.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
+- `manilajf9831-05.jpg` — Manilajf9831 05.JPG by Ramon FVelasquez · CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/0/04/Manilajf9831_05.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Wushu Federation Philippines [1] [2] Wushu (sport)
+- `manilajf9831-06.jpg` — Manilajf9831 06.JPG by Ramon FVelasquez · CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/8/84/Manilajf9831_06.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Wushu Federation Philippines [1] [2] Wushu (sport)
+- `manilajf9831-07.jpg` — Manilajf9831 07.JPG by Ramon FVelasquez · CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/6/6e/Manilajf9831_07.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Wushu Federation Philippines [1] [2] Wushu (sport)
+- `manilajf9831-08.jpg` — Manilajf9831 08.JPG by Ramon FVelasquez · CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/f/fe/Manilajf9831_08.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Wushu Federation Philippines [1] [2] Wushu (sport)
+- `medal-ceremony.jpg` — 2026 Women's medal ceremony 21.jpg by Alex Sirac · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/d/d7/2026_Women%27s_medal_ceremony_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Commons description: Women's medal ceremony for the 500m short-track speed skating at the 2026 Olympic Games.
-- `staff-drill.jpg` — [File:Gun2 10 all china games.jpg](https://upload.wikimedia.org/wikipedia/commons/3/33/Gun2_10_all_china_games.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original) by unknown · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- `nangun-form.jpg` — 10th all china games Nangun 1643.jpg by Photo from Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/1/19/10th_all_china_games_Nangun_1643.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Nangun event at the 10th All China Games .
+- `sanda-bout.jpg` — Championnat national du 13 & 14 juin 2009.jpg by KungFu Lyon · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/a/a4/Championnat_national_du_13_%26_14_juin_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Championnat national du 13 &amp; 14 juin 2009
+- `shaolin-school.jpg` — Shaolin wushu.jpg by KongFu Wang · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/d/de/Shaolin_wushu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Practicing wushu in a school near the Songshan Shaolin Temple
+- `shaolin-training.jpg` — Shaolin Kung Fu In Iran.jpg by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/4/46/Shaolin_Kung_Fu_In_Iran.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
+- `shaolin-wushu-iran.jpg` — ووشو شائولین.jpg by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/9/97/%D9%88%D9%88%D8%B4%D9%88_%D8%B4%D8%A7%D8%A6%D9%88%D9%84%DB%8C%D9%86.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
+- `snake-kungfu.jpg` — Snake KungFu.jpg by Emilie Morvant · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/c/ce/Snake_KungFu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Style du serpent en Kung Fu
+- `spear-form.jpg` — 10th all china games Qiang 928.jpg by Photo from Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/e/e6/10th_all_china_games_Qiang_928.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Qiang (spear) event at the 10th All China Games .
+- `staff-action.jpg` — 10th all china games Gun 931.jpg by Photo from Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/2/25/10th_all_china_games_Gun_931.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: w:Gun (staff) event at the 10th All China Games.
+- `staff-drill.jpg` — Gun2 10 all china games.jpg by unknown · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/3/33/Gun2_10_all_china_games.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+- `staff-form.jpg` — 10th all china games Gun 371.jpg by Photo from Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/4/4a/10th_all_china_games_Gun_371.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Gun (staff) event at the 10th All China Games . See Talk:Wushu (sport) for license statement.
+- `street-wushu.jpg` — Wushu On The Street.jpg by Masmusdjeprat · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/7/7d/Wushu_On_The_Street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Wushu is one of the famous martial art style from China. It have both beauty and power, a perfect mixed for they who like to learn more about martial art and culture.
+- `styles-mansuria-kung-fu.jpg` — Styles Mansuria Kung Fu.jpg by Emilie Morvant · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/a/a9/Styles_Mansuria_Kung_Fu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Les styles à mains nues en Mansuria Kung Fu
+- `sunnylaiwushu.jpg` — Sunnylaiwushu.jpg by Lai Xiaoxiao · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/0/03/Sunnylaiwushu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Sunny Lai performing her straightsword routine at the 14th All China Games
+- `sword-form.jpg` — 10th all china games Dao 400.jpg by Photo from Wushu One Family · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/1/1e/10th_all_china_games_Dao_400.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Dao (sword) event at the 10th All China Games .
+- `sword-pair.jpg` — 10th all china games Jian pair 406.jpg by Photo from Wushu One Family, · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/3/38/10th_all_china_games_Jian_pair_406.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Jian event at the 10th All China Games .
+- `taijiquan-budapest.jpg` — Taijiquan Budapest.jpg by Pasztilla aka Attila Terbócs · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/4/48/Taijiquan_Budapest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Men practicing monkey kungfu in Hungary, Budapest, Városliget
+- `tiger-kungfu.jpg` — Tiger KungFu.jpg by Emilie Morvant · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/b/b3/Tiger_KungFu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Style du Tigre en Kung Fu
+- `training-floor.jpg` — 10th all china games floor.jpg by Photo from Wushu One Family, · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/c/c6/10th_all_china_games_floor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Event floor of the 10th All China Games .
+- `two-dao-shaolin-wushu.jpg` — Two Dao - Shaolin wushu.jpg by 桑林 · CC BY-SA 2.5 cn (https://creativecommons.org/licenses/by-sa/2.5/cn/deed.en)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/b/b1/Two_Dao_-_Shaolin_wushu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: 少林武僧表演双刀
+- `world-tai-chi-day.jpg` — World Tai Chi Day.jpg by ShorelineTaiji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/d/dd/World_Tai_Chi_Day.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: World Tai Chi Day in Shoreline, Washington, USA.
+- `world-wushu-2022.jpg` — 8. Svjetsko prvenstvo u Wushu 2022.jpg by Bahmanh22 · Public domain ()
+  - Original: https://upload.wikimedia.org/wikipedia/commons/c/c1/8._Svjetsko_prvenstvo_u_Wushu_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: 8. Svjetsko prvenstvo u Wushu 2022
+- `wushu-in-iran-qom-city-mustafa-meraji-04.jpg` — Wushu in Iran Qom City Mustafa Meraji 04.jpg by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/c/c1/Wushu_in_Iran_Qom_City_Mustafa_Meraji_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
+- `wushu-in-iran-qom-city-mustafa-meraji-08.jpg` — Wushu in Iran Qom City Mustafa Meraji 08.jpg by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/4/46/Wushu_in_Iran_Qom_City_Mustafa_Meraji_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
+- `wushu-in-iran-qom-city-mustafa-meraji-09.jpg` — Wushu in Iran Qom City Mustafa Meraji 09.jpg by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/5/5a/Wushu_in_Iran_Qom_City_Mustafa_Meraji_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
+- `wushu-in-iran-qom-city-mustafa-meraji-10.jpg` — Wushu in Iran Qom City Mustafa Meraji 10.jpg by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/9/91/Wushu_in_Iran_Qom_City_Mustafa_Meraji_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
+- `wushu-individual-movements.jpg` — حرکات انفرادی ووشو-فرم ها.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/a/a2/%D8%AD%D8%B1%DA%A9%D8%A7%D8%AA_%D8%A7%D9%86%D9%81%D8%B1%D8%A7%D8%AF%DB%8C_%D9%88%D9%88%D8%B4%D9%88-%D9%81%D8%B1%D9%85_%D9%87%D8%A7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
+- `wushu-kungfu.jpg` — Wushu (sport).jpg by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/6/61/Wushu_%28sport%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
+- `wushu-practice.jpg` — Wushu.jpg by Mostafameraji · CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/d/da/Wushu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Wushu, or Kung fu, is a hard and soft and complete martial art, as well as a full-contact combat sport. It has a long history in reference to Chinese martial arts.
+- `wushu-training-iran-portrait.jpg` — ووشو.jpg by Mostafameraji · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+  - Original: https://upload.wikimedia.org/wikipedia/commons/d/dd/%D9%88%D9%88%D8%B4%D9%88.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  - Commons description: Kung fu/Kungfu or Gung fu/Gongfu (/ˌkʌŋˈfuː/ (About this sound listen) or /ˌkʊŋˈfuː/; 功夫, Pinyin: gōngfu) is a Chinese term referring to any study, learning, or practice that requires patience, energy, and time to complete.
 
 The association logo `client/public/images/logo-jdwa.svg` is JDWA artwork, not a Commons photograph.
-People pictured in these photographs are not the seeded demo athletes, coaches or members; seeded records are marked as sample content on the public site.
+People pictured are not the seeded demo athletes, coaches or members; seeded records are marked sample content on the public site.
+
+## Usage register (one photograph per content record)
+
+Fallback photographs are used only when a CMS image field is empty. They are not assigned to any record.
+
+- `/images/photos/wushu-training-iran-portrait.jpg` → Aarav Sharma (athlete)
+- `/images/photos/wushu-individual-movements.jpg` → Riya Patel (athlete)
+- `/images/photos/20091004-kung-fu-corner-kowloon-park-1051-6945.jpg` → Aditya Das (athlete)
+- `/images/photos/20091004-kung-fu-corner-kowloon-park-1052-6946.jpg` → Sneha Mishra (athlete)
+- `/images/photos/20091004-kung-fu-corner-kowloon-park-1052-6950.jpg` → Rahul Verma (athlete)
+- `/images/photos/20091004-kung-fu-corner-kowloon-park-1052-6951.jpg` → Ananya Singh (athlete)
+- `/images/photos/bouddha-kungfu.jpg` → Karan Sahu (athlete)
+- `/images/photos/chicken-kungfu.jpg` → Priya Nayak (athlete)
+- `/images/photos/chinese-women-shows-kung-fu-in-heenvliet.jpg` → Arjun Gupta (athlete)
+- `/images/photos/eagle-boxing-sifu-gustavo-milazzo-inside-shaolin-tem.jpg` → Meera Das (athlete)
+- `/images/photos/eagle-kungfu.jpg` → Rohit Kumar (athlete)
+- `/images/photos/een-man-laat-kung-fu-zien-in-heenvliet.jpg` → Ishita Patnaik (athlete)
+- `/images/photos/forom-des-langues-2014-cole-shi-miaofeng-0007.jpg` → Rajesh Kumar Patel (member)
+- `/images/photos/forom-des-langues-2014-cole-shi-miaofeng-9911.jpg` → Sunita Pradhan (member)
+- `/images/photos/forom-des-langues-2014-cole-shi-miaofeng-9927.jpg` → Amit Kumar Sahu (member)
+- `/images/photos/forom-des-langues-2014-cole-shi-miaofeng-9940.jpg` → Rakesh Nayak (member)
+- `/images/photos/forom-des-langues-2014-cole-shi-miaofeng-9988.jpg` → Priyanka Mishra (member)
+- `/images/photos/shaolin-training.jpg` → Deepak Behera (member)
+- `/images/photos/snake-kungfu.jpg` → Anil Kisan (member)
+- `/images/photos/tiger-kungfu.jpg` → Coach Amit Kumar (coach)
+- `/images/photos/group-taiji.jpg` → Coach Rahul Singh (coach)
+- `/images/photos/taijiquan-budapest.jpg` → Coach Sunita Pradhan (coach)
+- `/images/photos/shaolin-wushu-iran.jpg` → Coach Deepak Behera (coach)
+- `/images/photos/euro-wushu-2023.jpg` → Odisha State Wushu Championship 2025 (championship)
+- `/images/photos/event-floor.jpg` → District Wushu Championship 2025 (championship)
+- `/images/photos/spear-form.jpg` → East Zone Wushu Championship 2025 (championship)
+- `/images/photos/staff-drill.jpg` → National Wushu Championship 2024 (championship)
+- `/images/photos/training-floor.jpg` → Jharsuguda District Sports Festival 2024 (championship)
+- `/images/photos/medal-ceremony.jpg` → Best Wushu Athlete Award (award)
+- `/images/photos/world-tai-chi-day.jpg` → Outstanding Performance Award (award)
+- `/images/photos/world-wushu-2022.jpg` → Best Coach Award (award)
+- `/images/photos/kungfu-iran-practice-02.jpg` → District Sports Excellence Award (award)
+- `/images/photos/kungfu-iran-practice-03.jpg` → Rising Star Award (award)
+- `/images/photos/kungfu-iran-mohammad-akbari-master.jpg` → Best Team Performance Award (award)
+- `/images/photos/drunken-boxing-shaolin-wushu-kwan-gustavo-milazzo-in.jpg` → Outstanding Contribution to Wushu Award (award)
+- `/images/photos/forom-des-langues-2014-cole-shi-miaofeng-0015.jpg` → Inside a Wushu training session (news)
+- `/images/photos/forom-des-langues-2014-cole-shi-miaofeng-9873.jpg` → Building our Wushu community (news)
+- `/images/photos/forom-des-langues-2014-cole-shi-miaofeng-9888.jpg` → Celebrating the journey to the podium (news)
+- `/images/photos/iranski-wushu-trener.jpg` → Preparing for State & Zonal Selection Trials (news)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-01.jpg` → Youth Pathways: Sub-Junior & Junior Foundations (news)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-02.jpg` → Officiating & Safety Standards Workshop (news)
+- `/images/photos/sanda-bout.jpg` → District & State Meets (gallery photo)
+- `/images/photos/nangun-form.jpg` → Weapons & Taolu Forms (gallery photo)
+- `/images/photos/staff-action.jpg` → Athlete Medals & Honours (gallery photo)
+- `/images/photos/staff-form.jpg` → Podium Moments (gallery photo)
+- `/images/photos/sword-form.jpg` → Morning Drills (gallery photo)
+- `/images/photos/sword-pair.jpg` → Awards Ceremony (gallery photo)
+- `/images/photos/two-dao-shaolin-wushu.jpg` → Taolu Forms & Sword Showcase (video thumbnail)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-03.jpg` → Sanda Sparring & Ring Tactics (video thumbnail)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-04.jpg` → Annual Awards & Medalist Tribute (video thumbnail)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-05.jpg` → fallback: dojo centre
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-06.jpg` → State Championship Podium (album)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-07.jpg` → Sanda Final Bouts (album)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-08.jpg` → Taolu Weapon Finals (album)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-09.jpg` → Community & Governance Ceremony (album)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-10.jpg` → District Training Hall (album)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-11.jpg` → Association Trophies (album)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-12.jpg` → Morning Wushu Practice (album)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-13.jpg` → Sarbahal Training Centre (album)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-14.jpg` → Brajrajnagar Training Centre (album)
+- `/images/photos/dojo-interior.jpg` → Jharsuguda Martial Arts Academy (dojo)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-15.jpg` → Brajrajnagar Wushu Training Centre (dojo)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-18.jpg` → Morning Taolu Stances & Changquan Conditioning (session)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-19.jpg` → Sanda Sparring & Defensive Ring Footwork (session)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-20.jpg` → Weapons Mastery: Gunshu & Jianshu Clinic (session)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-22.jpg` → Pre-Winter Mobility & Stance Workshop (session)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-23.jpg` → Grassroots Cadet Introduction Camp (session)
+- `/images/photos/hero-taolu.jpg` → Hero showcase (home hero)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-24.jpg` → Hero strip: Sanda (home)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-25.jpg` → Gunshu Staff & Conditioning Reel (video thumbnail)
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-26.jpg` → About showcase: Association Training Hall
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-27.jpg` → About showcase: Group Conditioning & Stances
+- `/images/photos/kung-fu-in-iran-qom-mohammad-akbari-28.jpg` → About showcase: Association Trophies & Honours
+- `/images/photos/manilajf9831-05.jpg` → fallback: hero strip / training hall
+- `/images/photos/manilajf9831-06.jpg` → fallback: group practice
+- `/images/photos/manilajf9831-07.jpg` → fallback: podium/medal
+- `/images/photos/manilajf9831-08.jpg` → fallback: video thumbnail
+- `/images/photos/shaolin-school.jpg` → fallback: athlete avatar
+- `/images/photos/street-wushu.jpg` → fallback: coach avatar
+- `/images/photos/styles-mansuria-kung-fu.jpg` → fallback: member avatar
+- `/images/photos/sunnylaiwushu.jpg` → Hero strip: Taolu straight sword (home)

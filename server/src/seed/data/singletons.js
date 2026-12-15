@@ -14,13 +14,13 @@ export const HERO_CONFIG = {
   stripCaption: 'District showcase • Sanda & Taolu disciplines (sample photographs — click any photo to enlarge)',
   stripPhotographs: [
     {
-      url: '/images/photos/sanda-bout.jpg',
+      url: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-24.jpg',
       title: 'Sanda — Full-Contact Sparring',
       description: 'Sanda athletes competing on the tournament lei tai platform with protective gear.',
       alt: 'Wushu Sanda athletes sparring on tournament platform',
     },
     {
-      url: '/images/photos/sword-pair.jpg',
+      url: '/images/photos/sunnylaiwushu.jpg',
       title: 'Taolu — Straight Sword Form',
       description: 'Taolu athlete performing a dynamic Jianshu straight sword leap.',
       alt: 'Wushu Taolu athlete performing straight sword leap',
@@ -60,19 +60,19 @@ export const ABOUT_CONFIG = {
   athleteCategoryLabels: ['Sub-Junior', 'Junior', 'Senior', 'Needs Updating'],
   showcasePhotographs: [
     {
-      url: '/images/photos/dojo-interior.jpg',
+      url: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-26.jpg',
       title: 'Association Training Hall',
       description: 'Spacious training mat setup for district Wushu conditioning and forms.',
       alt: 'Wide view of Wushu training hall',
     },
     {
-      url: '/images/photos/training-floor.jpg',
+      url: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-27.jpg',
       title: 'Group Conditioning & Stances',
       description: 'Synchronized horse-stance and basic forms training with district athletes.',
       alt: 'Group Wushu training session',
     },
     {
-      url: '/images/photos/medal-ceremony.jpg',
+      url: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-28.jpg',
       title: 'Association Trophies & Honours',
       description: 'Awards and championship trophies representing years of district dedication.',
       alt: 'Championship trophy shelf',

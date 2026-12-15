@@ -58,13 +58,51 @@ describe('public photo assets exist and are real JPEGs', () => {
       expect(() => readFileSync(join(process.cwd(), 'public', ref)), ref).not.toThrow();
     }
   });
+
+  it('assigns each seeded record a unique photograph (no repeats across sections)', () => {
+    const seedDir = join(process.cwd(), '../server/src/seed/data');
+    const refs = [];
+    for (const entry of readdirSync(seedDir)) {
+      if (!entry.endsWith('.js')) continue;
+      const text = readFileSync(join(seedDir, entry), 'utf8');
+      refs.push(...[...text.matchAll(/\/images\/photos\/[A-Za-z0-9._-]+/g)].map((m) => m[0]));
+    }
+    expect(refs.length).toBe(73);
+    expect(new Set(refs).size).toBe(refs.length);
+  });
+
+  it('ships no orphan photographs and no object-cover on client images', () => {
+    const srcDir = join(process.cwd(), 'src');
+    const referenced = new Set();
+    const walk = (d) => {
+      for (const entry of readdirSync(d, { withFileTypes: true })) {
+        const full = join(d, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (/\.(jsx|js)$/.test(entry.name)) {
+          const text = readFileSync(full, 'utf8');
+          expect(text, full).not.toContain('object-cover');
+          for (const m of text.matchAll(/\/images\/photos\/([A-Za-z0-9._-]+)/g)) referenced.add(m[1]);
+        }
+      }
+    };
+    walk(srcDir);
+    const seedDir = join(process.cwd(), '../server/src/seed/data');
+    for (const entry of readdirSync(seedDir)) {
+      if (!entry.endsWith('.js')) continue;
+      const text = readFileSync(join(seedDir, entry), 'utf8');
+      for (const m of text.matchAll(/\/images\/photos\/([A-Za-z0-9._-]+)/g)) referenced.add(m[1]);
+    }
+    for (const file of photos) {
+      expect(referenced.has(file), file).toBe(true);
+    }
+  });
 });
 
 describe('graceful fallback for missing/empty image sources', () => {
   it('About showcase falls back to a photograph when the CMS url is empty', () => {
     const about = { showcasePhotographs: [{ url: '', title: 'Empty', description: '', alt: 'Empty alt' }] };
     const { container } = render(<AboutStory about={about} openLightbox={vi.fn()} />);
-    expect(container.querySelector('img')?.getAttribute('src')).toContain('/images/photos/training-floor.jpg');
+    expect(container.querySelector('img')?.getAttribute('src')).toContain('/images/photos/manilajf9831-06.jpg');
   });
 
   it('Hero strip falls back to a photograph when the CMS url is empty', () => {
@@ -75,6 +113,6 @@ describe('graceful fallback for missing/empty image sources', () => {
       </MemoryRouter>,
     );
     const srcs = [...container.querySelectorAll('img')].map((img) => img.getAttribute('src'));
-    expect(srcs).toContain('/images/photos/dojo-interior.jpg');
+    expect(srcs).toContain('/images/photos/manilajf9831-05.jpg');
   });
 });

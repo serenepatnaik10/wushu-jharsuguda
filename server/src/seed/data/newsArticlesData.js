@@ -6,7 +6,7 @@ export const NEWS_ARTICLES = [
     shortSummary: 'A closer look at the focus, technique and teamwork behind every practice.',
     fullArticleBody:
       'Every morning at Jharsuguda Martial Arts Academy and Brajrajnagar Wushu Training Centre begins with structured mobility drills, dynamic stretching, and foundational horse-stance conditioning.\n\nCoaches guide junior and senior athletes through Taolu forms—including Changquan, Nanquan, and Jianshu—before transitioning to Sanda pad work, defensive footwork, and controlled ring sparring.',
-    coverPhoto: '/images/photos/training-floor.jpg',
+    coverPhoto: '/images/photos/forom-des-langues-2014-cole-shi-miaofeng-0015.jpg',
     coverPhotoAlt: 'Inside a Wushu training session',
     publicationDate: new Date('2026-12-10'),
     authorSourceLabel: 'JDWA Editorial Team',
@@ -20,7 +20,7 @@ export const NEWS_ARTICLES = [
     shortSummary: 'Space for association updates, announcements and community stories.',
     fullArticleBody:
       'The Jharsuguda District Wushu Association brings together students, parents, coaches, and local sports supporters to create an inclusive pathway from grassroots practice to state-level competition.\n\nThrough regular district workshops, school outreach demonstrations, and transparent officiating standards, JDWA continues to expand safe, accessible martial arts training across the district.',
-    coverPhoto: '/images/photos/dojo-interior.jpg',
+    coverPhoto: '/images/photos/forom-des-langues-2014-cole-shi-miaofeng-9873.jpg',
     coverPhotoAlt: 'Building our Wushu community',
     publicationDate: new Date('2026-11-18'),
     authorSourceLabel: 'JDWA Editorial Team',
@@ -34,7 +34,7 @@ export const NEWS_ARTICLES = [
     shortSummary: 'Match results and the athletes behind each achievement.',
     fullArticleBody:
       'Behind every district and state medal lies months of disciplined preparation, early-morning conditioning, and constructive feedback from dedicated coaches.\n\nWe honour all demonstration medalists—including Aarav Sharma, Riya Patel, Aditya Das, Sneha Mishra, and our entire district squad—for representing Jharsuguda with integrity and sportsmanship.',
-    coverPhoto: '/images/photos/world-wushu-2022.jpg',
+    coverPhoto: '/images/photos/forom-des-langues-2014-cole-shi-miaofeng-9888.jpg',
     coverPhotoAlt: 'Celebrating the journey to the podium',
     publicationDate: new Date('2026-10-22'),
     authorSourceLabel: 'JDWA Editorial Team',
@@ -48,7 +48,7 @@ export const NEWS_ARTICLES = [
     shortSummary: 'How district athletes structure their 8-week conditioning, weight management, and bout simulation cycles.',
     fullArticleBody:
       'Ahead of major state and zonal championships, JDWA coaches run structured simulation bouts and Taolu scoring reviews so athletes gain confidence under official tournament timing.',
-    coverPhoto: '/images/photos/sanda-bout.jpg',
+    coverPhoto: '/images/photos/iranski-wushu-trener.jpg',
     coverPhotoAlt: 'Preparing for selection trials',
     publicationDate: new Date('2026-09-14'),
     authorSourceLabel: 'JDWA Technical Panel',
@@ -61,7 +61,7 @@ export const NEWS_ARTICLES = [
     title: 'Youth Pathways: Sub-Junior & Junior Foundations (DEMO)',
     shortSummary: 'Introducing young learners to balance, respect, and safe martial arts movement.',
     fullArticleBody: 'Our Sub-Junior and Junior training blocks emphasize posture, coordination, flexibility, and mutual respect before introducing advanced weaponry or contact drills.',
-    coverPhoto: '/images/photos/shaolin-school.jpg',
+    coverPhoto: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-01.jpg',
     coverPhotoAlt: 'Youth pathways training',
     publicationDate: new Date('2026-08-12'),
     authorSourceLabel: 'JDWA Coaching Staff',
@@ -74,7 +74,7 @@ export const NEWS_ARTICLES = [
     title: 'Officiating & Safety Standards Workshop (DEMO)',
     shortSummary: 'Coaches and technical officials review protective equipment protocols and scoring criteria.',
     fullArticleBody: 'Safety and fair play sit at the heart of every JDWA session. Certified coaches regularly review headgear, chest-guard, and mat-inspection checklists prior to sparring.',
-    coverPhoto: '/images/photos/event-floor.jpg',
+    coverPhoto: '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-02.jpg',
     coverPhotoAlt: 'Officiating and safety workshop',
     publicationDate: new Date('2026-07-08'),
     authorSourceLabel: 'JDWA Safety Committee',

@@ -104,13 +104,13 @@ export function FaqsPage() {
                   className="jdwa-surface rounded-xl overflow-hidden text-left group"
                 >
                   <img
-                    src={safeUrl(alb.photograph) || '/images/photos/medal-ceremony.jpg'}
+                    src={safeUrl(alb.photograph) || '/images/photos/manilajf9831-07.jpg'}
                     alt={alb.altText}
                     loading="lazy"
                     decoding="async"
                     width={800}
                     height={320}
-                    className="w-full h-40 object-cover group-hover:scale-[1.02] transition-transform"
+                    className="w-full h-40 object-contain bg-[var(--bg-band)] transition-transform"
                   />
                 </button>
               ))}

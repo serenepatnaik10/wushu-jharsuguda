@@ -13,13 +13,13 @@ export function NewsList({ articles }) {
           {articles.map((art) => (
             <article key={art._id} className="jdwa-surface rounded-xl overflow-hidden flex flex-col">
               <img
-                src={safeUrl(art.coverPhoto) || '/images/photos/training-floor.jpg'}
+                src={safeUrl(art.coverPhoto) || '/images/photos/manilajf9831-06.jpg'}
                 alt={art.coverPhotoAlt || art.title}
                 loading="lazy"
                 decoding="async"
                 width={800}
                 height={352}
-                className="w-full h-44 object-cover border-b border-[var(--border-subtle)]"
+                className="w-full h-44 object-contain bg-[var(--bg-band)] border-b border-[var(--border-subtle)]"
               />
               <div className="p-5 flex flex-col gap-2 flex-1">
                 <span className="text-xs font-bold uppercase text-[var(--accent)]">

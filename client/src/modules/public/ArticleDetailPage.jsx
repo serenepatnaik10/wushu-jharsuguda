@@ -63,12 +63,12 @@ export function ArticleDetailPage() {
           <p className="font-editorial text-lg text-[var(--text-muted)]">{article.shortSummary}</p>
         </div>
         <img
-          src={safeUrl(article.coverPhoto) || '/images/photos/training-floor.jpg'}
+          src={safeUrl(article.coverPhoto) || '/images/photos/manilajf9831-06.jpg'}
           alt={article.coverPhotoAlt || article.title}
           loading="eager"
           width={1200}
           height={560}
-          className="w-full max-h-[420px] object-cover rounded-xl border border-[var(--border-subtle)]"
+          className="w-full max-h-[420px] object-contain bg-[var(--bg-band)] rounded-xl border border-[var(--border-subtle)]"
         />
         <div className="flex flex-col gap-4 text-base text-[var(--text-primary)] leading-relaxed">
           {paragraphs.map((p, idx) => (
@@ -97,13 +97,13 @@ export function ArticleDetailPage() {
                   className="rounded-xl overflow-hidden border border-[var(--border-subtle)] group text-left"
                 >
                   <img
-                    src={safeUrl(src) || '/images/photos/training-floor.jpg'}
+                    src={safeUrl(src) || '/images/photos/manilajf9831-06.jpg'}
                     alt={`${article.title} — photo ${idx + 1}`}
                     loading="lazy"
                     decoding="async"
                     width={800}
                     height={470}
-                    className="w-full h-56 object-cover group-hover:scale-[1.03] transition-transform"
+                    className="w-full h-56 object-contain bg-[var(--bg-band)] transition-transform"
                   />
                 </button>
               ))}

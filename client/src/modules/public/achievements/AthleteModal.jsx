@@ -15,9 +15,9 @@ export function AthleteModal({ athlete, onClose, openLightbox }) {
                 decoding="async"
                 width={80}
                 height={80}
-                src={safeUrl(athlete.photo) || '/images/photos/staff-action.jpg'}
+                src={safeUrl(athlete.photo) || '/images/photos/shaolin-school.jpg'}
                 alt={athlete.name}
-                className="w-20 h-20 rounded-full object-cover border-2 border-[var(--accent)]"
+                className="w-20 h-20 rounded-full object-contain bg-[var(--bg-band)] border-2 border-[var(--accent)]"
               />
               <div>
                 <p className="text-xs font-bold uppercase text-[var(--accent)]">
@@ -74,13 +74,13 @@ export function AthleteModal({ athlete, onClose, openLightbox }) {
                       className="rounded-lg overflow-hidden border border-[var(--border-subtle)] group text-left"
                     >
                       <img
-                        src={safeUrl(src) || '/images/photos/medal-ceremony.jpg'}
+                        src={safeUrl(src) || '/images/photos/manilajf9831-07.jpg'}
                         alt={`${athlete.name} — achievement photograph ${i + 1}`}
                         loading="lazy"
                         decoding="async"
                         width={800}
                         height={300}
-                        className="w-full h-28 object-cover group-hover:scale-[1.03] transition-transform"
+                        className="w-full h-28 object-contain bg-[var(--bg-band)] transition-transform"
                       />
                     </button>
                   ))}
@@ -109,7 +109,7 @@ export function AthleteModal({ athlete, onClose, openLightbox }) {
                     decoding="async"
                     width={1200}
                     height={675}
-                    className="w-full max-h-64 object-cover group-hover:scale-[1.02] transition-transform"
+                    className="w-full max-h-64 object-contain bg-[var(--bg-band)] transition-transform"
                   />
                 </button>
               </div>

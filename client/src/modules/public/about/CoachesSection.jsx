@@ -20,13 +20,13 @@ export function CoachesSection({ coaches, onSelectCoach }) {
                 className="jdwa-surface rounded-xl p-5 text-left flex items-center gap-4 hover:border-[var(--border-strong)] transition-colors"
               >
                 <img
-                  src={safeUrl(c.coachPhoto) || '/images/photos/shaolin-school.jpg'}
+                  src={safeUrl(c.coachPhoto) || '/images/photos/street-wushu.jpg'}
                   alt={c.coachPhotoAlt || c.coachName}
                   loading="lazy"
                   decoding="async"
                   width={64}
                   height={64}
-                  className="w-16 h-16 rounded-full object-cover border-2 border-[var(--accent)] shrink-0"
+                  className="w-16 h-16 rounded-full object-contain bg-[var(--bg-band)] border-2 border-[var(--accent)] shrink-0"
                 />
                 <div className="flex flex-col gap-0.5">
                   <span className="text-xs font-bold uppercase text-[var(--accent)]">{c.designation}</span>

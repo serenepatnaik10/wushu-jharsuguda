@@ -58,13 +58,13 @@ export function DojoDirectory({ dojos, openLightbox, onViewMap, onContact }) {
             {filteredDojos.map((d) => (
               <article key={d._id} className="jdwa-surface rounded-xl overflow-hidden flex flex-col">
                 <img
-                  src={safeUrl(d.centrePhoto) || '/images/photos/dojo-interior.jpg'}
+                  src={safeUrl(d.centrePhoto) || '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-05.jpg'}
                   alt={d.centrePhotoAlt || d.name}
                   loading="lazy"
                   decoding="async"
                   width={1200}
                   height={400}
-                  className="w-full h-48 object-cover border-b border-[var(--border-subtle)]"
+                  className="w-full h-48 object-contain bg-[var(--bg-band)] border-b border-[var(--border-subtle)]"
                 />
                 <div className="p-6 flex flex-col gap-3 flex-1">
                   <div className="flex items-center justify-between gap-2">
@@ -115,13 +115,13 @@ export function DojoDirectory({ dojos, openLightbox, onViewMap, onContact }) {
                           className="rounded-lg overflow-hidden border border-[var(--border-subtle)] group"
                         >
                           <img
-                            src={safeUrl(src) || '/images/photos/dojo-interior.jpg'}
+                            src={safeUrl(src) || '/images/photos/kung-fu-in-iran-qom-mohammad-akbari-05.jpg'}
                             alt={`${d.name} facility photo ${idx + 1}`}
                             loading="lazy"
                             decoding="async"
                             width={80}
                             height={56}
-                            className="w-20 h-14 object-cover group-hover:scale-[1.05] transition-transform"
+                            className="w-20 h-14 object-contain bg-[var(--bg-band)] transition-transform"
                           />
                         </button>
                       ))}

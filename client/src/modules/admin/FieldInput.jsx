@@ -70,7 +70,7 @@ function PhotoItemsInput({ field, value, onChange, disabled }) {
               height={64}
               src={item.url}
               alt={item.alt || item.title || 'Preview'}
-              className="h-16 w-24 object-cover rounded border border-[var(--border-subtle)]"
+              className="h-16 w-24 object-contain bg-[var(--bg-band)] rounded border border-[var(--border-subtle)]"
             />
           )}
         </span>
@@ -196,7 +196,17 @@ export function FieldInput({ field, value, onChange, disabled = false, lookups =
             )}
           </div>
           {uploadErr && <span className="text-xs text-rose-500">{uploadErr}</span>}
-          {value && <img loading="lazy" decoding="async" width={128} height={80} src={value} alt="Preview" className="h-20 w-32 object-cover rounded border border-[var(--border-subtle)]" />}
+          {value && (
+            <img
+              loading="lazy"
+              decoding="async"
+              width={128}
+              height={80}
+              src={value}
+              alt="Preview"
+              className="h-20 w-32 object-contain bg-[var(--bg-band)] rounded border border-[var(--border-subtle)]"
+            />
+          )}
         </div>
       )}
 

@@ -9,13 +9,13 @@ export function AboutModals({ selectedMember, selectedCoach, onCloseMember, onCl
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
               <img
-                src={safeUrl(selectedMember.profilePhoto) || '/images/photos/group-taiji.jpg'}
+                src={safeUrl(selectedMember.profilePhoto) || '/images/photos/styles-mansuria-kung-fu.jpg'}
                 alt={selectedMember.fullName}
                 loading="lazy"
                 decoding="async"
                 width={80}
                 height={80}
-                className="w-20 h-20 rounded-full object-cover border-2 border-[var(--accent)]"
+                className="w-20 h-20 rounded-full object-contain bg-[var(--bg-band)] border-2 border-[var(--accent)]"
               />
               <div>
                 <p className="text-sm font-semibold text-[var(--accent)]">{selectedMember.designation}</p>
@@ -35,13 +35,13 @@ export function AboutModals({ selectedMember, selectedCoach, onCloseMember, onCl
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
               <img
-                src={safeUrl(selectedCoach.coachPhoto) || '/images/photos/shaolin-school.jpg'}
+                src={safeUrl(selectedCoach.coachPhoto) || '/images/photos/street-wushu.jpg'}
                 alt={selectedCoach.coachName}
                 loading="lazy"
                 decoding="async"
                 width={80}
                 height={80}
-                className="w-20 h-20 rounded-full object-cover border-2 border-[var(--accent)]"
+                className="w-20 h-20 rounded-full object-contain bg-[var(--bg-band)] border-2 border-[var(--accent)]"
               />
               <div>
                 <p className="text-sm font-semibold text-[var(--accent)]">{selectedCoach.coachingExperience}</p>

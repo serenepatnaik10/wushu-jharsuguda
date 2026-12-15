@@ -22,13 +22,13 @@ export function MembersSection({ members, onSelectMember }) {
                 className="jdwa-surface rounded-xl p-5 flex flex-col items-center text-center gap-2 hover:border-[var(--border-strong)] transition-colors"
               >
                 <img
-                  src={safeUrl(m.profilePhoto) || '/images/photos/group-taiji.jpg'}
+                  src={safeUrl(m.profilePhoto) || '/images/photos/styles-mansuria-kung-fu.jpg'}
                   alt={m.profilePhotoAlt || m.fullName}
                   loading="lazy"
                   decoding="async"
                   width={64}
                   height={64}
-                  className="w-16 h-16 rounded-full object-cover border-2 border-[var(--accent)]"
+                  className="w-16 h-16 rounded-full object-contain bg-[var(--bg-band)] border-2 border-[var(--accent)]"
                 />
                 <span className="text-xs font-bold uppercase text-[var(--accent)]">{m.designation}</span>
                 {m.isDemo && <DemoLabel />}
