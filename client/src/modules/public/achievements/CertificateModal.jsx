@@ -26,7 +26,9 @@ export function CertificateModal({ certificate, onClose }) {
             <p className="text-xs text-[var(--accent)]">
               Issued by {certificate.issuingOrganisation} • {new Date(certificate.issueDate).toLocaleDateString('en-IN')}
             </p>
-            {certificate.certificateScanFile && <img src={safeUrl(certificate.certificateScanFile) || undefined} alt={certificate.title} className="mt-2 max-h-60 mx-auto rounded" />}
+            {certificate.certificateScanFile && (
+              <img loading="eager" width={800} height={600} src={safeUrl(certificate.certificateScanFile) || undefined} alt={certificate.title} className="mt-2 max-h-60 mx-auto rounded" />
+            )}
           </div>
         </div>
       )}

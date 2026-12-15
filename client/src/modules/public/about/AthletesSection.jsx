@@ -71,6 +71,9 @@ export function AthletesSection({ athletes, ageReferenceYear, athleteCategories 
                   src={safeUrl(a.athletePhoto) || '/images/avatar-athlete.svg'}
                   alt={a.athletePhotoAlt || a.fullName}
                   loading="lazy"
+                  decoding="async"
+                  width={56}
+                  height={56}
                   className="w-14 h-14 rounded-full object-cover border border-[var(--accent)] shrink-0"
                 />
                 <div className="min-w-0">

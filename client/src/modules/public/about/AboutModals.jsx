@@ -11,6 +11,10 @@ export function AboutModals({ selectedMember, selectedCoach, onCloseMember, onCl
               <img
                 src={safeUrl(selectedMember.profilePhoto) || '/images/avatar-member.svg'}
                 alt={selectedMember.fullName}
+                loading="lazy"
+                decoding="async"
+                width={80}
+                height={80}
                 className="w-20 h-20 rounded-full object-cover border-2 border-[var(--accent)]"
               />
               <div>
@@ -33,6 +37,10 @@ export function AboutModals({ selectedMember, selectedCoach, onCloseMember, onCl
               <img
                 src={safeUrl(selectedCoach.coachPhoto) || '/images/avatar-coach.svg'}
                 alt={selectedCoach.coachName}
+                loading="lazy"
+                decoding="async"
+                width={80}
+                height={80}
                 className="w-20 h-20 rounded-full object-cover border-2 border-[var(--accent)]"
               />
               <div>

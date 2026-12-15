@@ -62,7 +62,17 @@ function PhotoItemsInput({ field, value, onChange, disabled }) {
             <input type="text" disabled={disabled} value={item.alt || ''} onChange={(e) => patch(idx, 'alt', e.target.value)} placeholder="Alt text" className={baseCls} />
             <input type="text" disabled={disabled} value={item.description || ''} onChange={(e) => patch(idx, 'description', e.target.value)} placeholder="Description" className={baseCls} />
           </span>
-          {item.url && <img src={item.url} alt={item.alt || item.title || 'Preview'} className="h-16 w-24 object-cover rounded border border-[var(--border-subtle)]" />}
+          {item.url && (
+            <img
+              loading="lazy"
+              decoding="async"
+              width={96}
+              height={64}
+              src={item.url}
+              alt={item.alt || item.title || 'Preview'}
+              className="h-16 w-24 object-cover rounded border border-[var(--border-subtle)]"
+            />
+          )}
         </span>
       ))}
       {!disabled && (
@@ -186,7 +196,7 @@ export function FieldInput({ field, value, onChange, disabled = false, lookups =
             )}
           </div>
           {uploadErr && <span className="text-xs text-rose-500">{uploadErr}</span>}
-          {value && <img src={value} alt="Preview" className="h-20 w-32 object-cover rounded border border-[var(--border-subtle)]" />}
+          {value && <img loading="lazy" decoding="async" width={128} height={80} src={value} alt="Preview" className="h-20 w-32 object-cover rounded border border-[var(--border-subtle)]" />}
         </div>
       )}
 

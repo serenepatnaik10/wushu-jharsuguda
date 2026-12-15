@@ -70,7 +70,15 @@ export function TrainingHub({ hub, summary, sessions, onSelectSession }) {
                 onClick={() => onSelectSession(s)}
                 className="jdwa-surface rounded-xl p-4 text-left flex flex-col sm:flex-row gap-4 items-center hover:border-[var(--border-strong)] transition-colors"
               >
-                <img src={safeUrl(s.sessionPhoto) || '/images/group-practice.svg'} alt={s.sessionPhotoAlt || s.title} loading="lazy" className="w-full sm:w-32 h-24 object-cover rounded-lg shrink-0" />
+                <img
+                  src={safeUrl(s.sessionPhoto) || '/images/group-practice.svg'}
+                  alt={s.sessionPhotoAlt || s.title}
+                  loading="lazy"
+                  decoding="async"
+                  width={800}
+                  height={400}
+                  className="w-full sm:w-32 h-24 object-cover rounded-lg shrink-0"
+                />
                 <div className="flex flex-col gap-1 flex-1">
                   <span className="text-xs font-bold uppercase text-[var(--accent)]">
                     {s.status} • {new Date(s.sessionDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} • {s.timeWindow}

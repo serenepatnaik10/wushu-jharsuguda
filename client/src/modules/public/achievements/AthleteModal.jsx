@@ -10,7 +10,15 @@ export function AthleteModal({ athlete, onClose, openLightbox }) {
         {athlete && (
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
-              <img src={safeUrl(athlete.photo) || '/images/avatar-athlete.svg'} alt={athlete.name} className="w-20 h-20 rounded-full object-cover border-2 border-[var(--accent)]" />
+              <img
+                loading="lazy"
+                decoding="async"
+                width={80}
+                height={80}
+                src={safeUrl(athlete.photo) || '/images/avatar-athlete.svg'}
+                alt={athlete.name}
+                className="w-20 h-20 rounded-full object-cover border-2 border-[var(--accent)]"
+              />
               <div>
                 <p className="text-xs font-bold uppercase text-[var(--accent)]">
                   {athlete.discipline} • {athlete.category}
@@ -69,6 +77,9 @@ export function AthleteModal({ athlete, onClose, openLightbox }) {
                         src={safeUrl(src) || '/images/podium.svg'}
                         alt={`${athlete.name} — achievement photograph ${i + 1}`}
                         loading="lazy"
+                        decoding="async"
+                        width={800}
+                        height={300}
                         className="w-full h-28 object-cover group-hover:scale-[1.03] transition-transform"
                       />
                     </button>
@@ -95,6 +106,9 @@ export function AthleteModal({ athlete, onClose, openLightbox }) {
                     src={safeUrl(athlete.certificateProofImage) || undefined}
                     alt="Certificate proof"
                     loading="lazy"
+                    decoding="async"
+                    width={1200}
+                    height={675}
                     className="w-full max-h-64 object-cover group-hover:scale-[1.02] transition-transform"
                   />
                 </button>

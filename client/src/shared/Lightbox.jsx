@@ -41,6 +41,9 @@ export function Lightbox({ item, items = [], onSelect, onClose }) {
         <img
           src={safeUrl(item.src) || '/images/podium.svg'}
           alt={item.alt || item.title}
+          loading="eager"
+          width={1200}
+          height={800}
           className={`w-full max-h-[58vh] object-contain transition-transform duration-200 ${zoomed ? 'scale-125 cursor-zoom-out' : 'cursor-zoom-in'}`}
           onClick={() => setZoomed((z) => !z)}
         />

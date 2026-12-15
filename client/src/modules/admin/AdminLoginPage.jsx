@@ -38,7 +38,7 @@ export function AdminLoginPage() {
           <Link to="/" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline">
             <ArrowLeft className="w-4 h-4" /> Back to public site
           </Link>
-          <img src="/images/logo-jdwa.svg" alt="JDWA Logo" className="w-9 h-9 rounded-lg" />
+          <img src="/images/logo-jdwa.svg" alt="JDWA Logo" loading="eager" width={36} height={36} className="w-9 h-9 rounded-lg" />
         </div>
 
         <div>

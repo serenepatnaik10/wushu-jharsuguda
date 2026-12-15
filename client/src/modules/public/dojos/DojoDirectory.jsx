@@ -61,6 +61,9 @@ export function DojoDirectory({ dojos, openLightbox, onViewMap, onContact }) {
                   src={safeUrl(d.centrePhoto) || '/images/dojo-sarbahal.svg'}
                   alt={d.centrePhotoAlt || d.name}
                   loading="lazy"
+                  decoding="async"
+                  width={1200}
+                  height={400}
                   className="w-full h-48 object-cover border-b border-[var(--border-subtle)]"
                 />
                 <div className="p-6 flex flex-col gap-3 flex-1">
@@ -115,6 +118,9 @@ export function DojoDirectory({ dojos, openLightbox, onViewMap, onContact }) {
                             src={safeUrl(src) || '/images/dojo-sarbahal.svg'}
                             alt={`${d.name} facility photo ${idx + 1}`}
                             loading="lazy"
+                            decoding="async"
+                            width={80}
+                            height={56}
                             className="w-20 h-14 object-cover group-hover:scale-[1.05] transition-transform"
                           />
                         </button>

@@ -25,6 +25,9 @@ export function MembersSection({ members, onSelectMember }) {
                   src={safeUrl(m.profilePhoto) || '/images/avatar-member.svg'}
                   alt={m.profilePhotoAlt || m.fullName}
                   loading="lazy"
+                  decoding="async"
+                  width={64}
+                  height={64}
                   className="w-16 h-16 rounded-full object-cover border-2 border-[var(--accent)]"
                 />
                 <span className="text-xs font-bold uppercase text-[var(--accent)]">{m.designation}</span>

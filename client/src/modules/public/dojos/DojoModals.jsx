@@ -47,7 +47,14 @@ export function DojoModals({ mapDojo, contactDojo, selectedSession, onCloseMap, 
       <Modal open={Boolean(selectedSession)} onClose={onCloseSession} eyebrow={selectedSession?.status} title={selectedSession?.title}>
         {selectedSession && (
           <div className="flex flex-col gap-4">
-            <img src={safeUrl(selectedSession.sessionPhoto) || '/images/group-practice.svg'} alt={selectedSession.title} className="w-full h-52 object-cover rounded-lg" />
+            <img
+              loading="eager"
+              width={1200}
+              height={356}
+              src={safeUrl(selectedSession.sessionPhoto) || '/images/group-practice.svg'}
+              alt={selectedSession.title}
+              className="w-full h-52 object-cover rounded-lg"
+            />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
               <p className="p-3 rounded-lg bg-[var(--bg-band)]">
                 <Calendar className="w-4 h-4 inline mr-1.5 text-[var(--accent)]" />

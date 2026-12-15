@@ -50,7 +50,7 @@ export function AdminLayout() {
     <div className="flex flex-col gap-5 p-4">
       <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
         <Link to="/admin" className="flex items-center gap-2" onClick={() => setSidebarOpen(false)}>
-          <img src="/images/logo-jdwa.svg" alt="JDWA" className="w-8 h-8 rounded" />
+          <img src="/images/logo-jdwa.svg" alt="JDWA" loading="eager" width={32} height={32} className="w-8 h-8 rounded" />
           <div>
             <span className="font-display text-lg text-[var(--accent)] block leading-none">JDWA ADMIN</span>
             <span className="text-xs text-[var(--text-muted)]">{user.associationName || 'All Associations'}</span>

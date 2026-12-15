@@ -65,6 +65,9 @@ export function ArticleDetailPage() {
         <img
           src={safeUrl(article.coverPhoto) || '/images/group-practice.svg'}
           alt={article.coverPhotoAlt || article.title}
+          loading="eager"
+          width={1200}
+          height={560}
           className="w-full max-h-[420px] object-cover rounded-xl border border-[var(--border-subtle)]"
         />
         <div className="flex flex-col gap-4 text-base text-[var(--text-primary)] leading-relaxed">
@@ -97,6 +100,9 @@ export function ArticleDetailPage() {
                     src={safeUrl(src) || '/images/group-practice.svg'}
                     alt={`${article.title} — photo ${idx + 1}`}
                     loading="lazy"
+                    decoding="async"
+                    width={800}
+                    height={470}
                     className="w-full h-56 object-cover group-hover:scale-[1.03] transition-transform"
                   />
                 </button>

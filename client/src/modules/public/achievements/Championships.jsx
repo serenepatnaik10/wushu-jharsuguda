@@ -16,7 +16,15 @@ export function Championships({ championships, hubOpen, onCloseHub }) {
               onClick={() => setSelectedChamp(c)}
               className="p-4 rounded-xl bg-[var(--bg-band)] border border-[var(--border-subtle)] text-left flex flex-col sm:flex-row items-center gap-4 hover:border-[var(--border-strong)]"
             >
-              <img src={safeUrl(c.championshipPhoto) || '/images/podium.svg'} alt={c.name} className="w-full sm:w-28 h-20 object-cover rounded-lg shrink-0" />
+              <img
+                loading="lazy"
+                decoding="async"
+                width={800}
+                height={400}
+                src={safeUrl(c.championshipPhoto) || '/images/podium.svg'}
+                alt={c.name}
+                className="w-full sm:w-28 h-20 object-cover rounded-lg shrink-0"
+              />
               <div className="flex-1">
                 <span className="text-xs font-bold uppercase text-[var(--accent)]">
                   {c.associationRole} • {c.championshipDates}
@@ -37,7 +45,14 @@ export function Championships({ championships, hubOpen, onCloseHub }) {
             <button type="button" onClick={() => setSelectedChamp(null)} className="text-xs font-semibold text-[var(--accent)] w-fit hover:underline">
               ← Back to Championships
             </button>
-            <img src={safeUrl(selectedChamp.championshipPhoto) || '/images/podium.svg'} alt={selectedChamp.name} className="w-full h-52 object-cover rounded-lg" />
+            <img
+              loading="eager"
+              width={1200}
+              height={356}
+              src={safeUrl(selectedChamp.championshipPhoto) || '/images/podium.svg'}
+              alt={selectedChamp.name}
+              className="w-full h-52 object-cover rounded-lg"
+            />
             <p className="text-sm text-[var(--text-muted)]">{selectedChamp.overviewDescription}</p>
             <p className="text-sm font-semibold text-[var(--accent)]">{selectedChamp.eventHighlights}</p>
             {selectedChamp.participatingResults?.length > 0 && (

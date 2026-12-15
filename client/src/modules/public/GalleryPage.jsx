@@ -73,6 +73,9 @@ export function GalleryPage() {
                     src={safeUrl(p.photograph) || '/images/podium.svg'}
                     alt={p.altText}
                     loading="lazy"
+                    decoding="async"
+                    width={1200}
+                    height={675}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                   />
                 </div>
@@ -107,6 +110,9 @@ export function GalleryPage() {
                     src={safeUrl(v.thumbnail) || '/images/taolu-sword.svg'}
                     alt={v.title}
                     loading="lazy"
+                    decoding="async"
+                    width={800}
+                    height={450}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                   />
                   <div className="absolute inset-0 bg-black/35 flex items-center justify-center">
@@ -135,7 +141,14 @@ export function GalleryPage() {
               </video>
             ) : (
               <div className="relative rounded-lg overflow-hidden border border-[var(--border-subtle)]">
-                <img src={safeUrl(selectedVideo.thumbnail) || '/images/taolu-sword.svg'} alt={selectedVideo.title} className="w-full aspect-video object-cover" />
+                <img
+                  loading="eager"
+                  width={1280}
+                  height={720}
+                  src={safeUrl(selectedVideo.thumbnail) || '/images/taolu-sword.svg'}
+                  alt={selectedVideo.title}
+                  className="w-full aspect-video object-cover"
+                />
                 <div className="p-3 bg-[var(--bg-band)] text-xs text-[var(--text-muted)]">Video preview placeholder.</div>
               </div>
             )}

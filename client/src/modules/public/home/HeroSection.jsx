@@ -61,6 +61,10 @@ export function HeroSection({ hero, openLightbox }) {
                 <img
                   src={safeUrl(hero.heroShowcasePhoto) || '/images/hero-kick.svg'}
                   alt={hero.heroPhotoAlt || hero.heroPhotoTitle || ''}
+                  loading="eager"
+                  fetchPriority="high"
+                  width={1200}
+                  height={900}
                   className="w-full aspect-[4/3] object-cover rounded-lg group-hover:scale-[1.02] transition-transform duration-200"
                 />
               </button>
@@ -98,6 +102,9 @@ export function HeroSection({ hero, openLightbox }) {
                       src={safeUrl(photo.url)}
                       alt={photo.alt || photo.title}
                       loading="lazy"
+                      decoding="async"
+                      width={800}
+                      height={450}
                       className="w-full aspect-video object-cover group-hover:scale-[1.02] transition-transform duration-200"
                     />
                   </button>

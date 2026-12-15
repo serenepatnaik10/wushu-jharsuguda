@@ -55,7 +55,15 @@ export function RecognitionSection({ certificates, affiliations, sportsBodies, p
                   onClick={() => openLightbox({ src: alb.photograph, title: alb.title, description: alb.description, alt: alb.altText })}
                   className="jdwa-surface rounded-xl overflow-hidden text-left group"
                 >
-                  <img src={safeUrl(alb.photograph) || '/images/podium.svg'} alt={alb.altText} loading="lazy" className="w-full h-40 object-cover group-hover:scale-[1.02] transition-transform" />
+                  <img
+                    src={safeUrl(alb.photograph) || '/images/podium.svg'}
+                    alt={alb.altText}
+                    loading="lazy"
+                    decoding="async"
+                    width={800}
+                    height={320}
+                    className="w-full h-40 object-cover group-hover:scale-[1.02] transition-transform"
+                  />
                   <div className="p-3">
                     <span className="text-xs font-bold uppercase text-[var(--accent)]">{alb.section}</span>
                     {alb.isDemo && <DemoLabel />}

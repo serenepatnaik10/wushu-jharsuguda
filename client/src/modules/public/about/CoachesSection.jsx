@@ -23,6 +23,9 @@ export function CoachesSection({ coaches, onSelectCoach }) {
                   src={safeUrl(c.coachPhoto) || '/images/avatar-coach.svg'}
                   alt={c.coachPhotoAlt || c.coachName}
                   loading="lazy"
+                  decoding="async"
+                  width={64}
+                  height={64}
                   className="w-16 h-16 rounded-full object-cover border-2 border-[var(--accent)] shrink-0"
                 />
                 <div className="flex flex-col gap-0.5">

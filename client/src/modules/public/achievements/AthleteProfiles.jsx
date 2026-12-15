@@ -128,6 +128,9 @@ export function AthleteProfiles({ profiles, cfg, onSelectAthlete }) {
                     src={safeUrl(p.photo) || '/images/avatar-athlete.svg'}
                     alt={p.photoAlt || p.name}
                     loading="lazy"
+                    decoding="async"
+                    width={48}
+                    height={48}
                     className="w-12 h-12 rounded-full object-cover border-2 border-[var(--accent)] shrink-0"
                   />
                   <div className="min-w-0">

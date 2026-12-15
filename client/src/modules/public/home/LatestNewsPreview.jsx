@@ -28,6 +28,9 @@ export function LatestNewsPreview({ latestNews, homeRules = {} }) {
                   src={safeUrl(art.coverPhoto) || '/images/group-practice.svg'}
                   alt={art.coverPhotoAlt || art.title}
                   loading="lazy"
+                  decoding="async"
+                  width={800}
+                  height={352}
                   className="w-full h-44 object-cover border-b border-[var(--border-subtle)]"
                 />
                 <div className="p-5 flex flex-col gap-2 flex-1">

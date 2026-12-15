@@ -1,5 +1,5 @@
 import { Menu, Moon, Share2, Sun, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useTheme } from './ThemeContext.jsx';
 
@@ -18,6 +18,19 @@ const NAV_LINKS = [
 export function Navbar({ brandName = 'JDWA', onCopyShare }) {
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef(null);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus?.();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
 
   const linkClass = ({ isActive }) =>
     `px-2.5 py-1.5 rounded-md text-sm font-semibold transition-colors whitespace-nowrap ${
@@ -29,7 +42,7 @@ export function Navbar({ brandName = 'JDWA', onCopyShare }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-3">
           <Link to="/" className="flex items-center gap-2.5 shrink-0" onClick={() => setMobileOpen(false)}>
-            <img src="/images/logo-jdwa.svg" alt="JDWA Logo" className="w-9 h-9 rounded-lg" />
+            <img src="/images/logo-jdwa.svg" alt="JDWA Logo" loading="eager" width={36} height={36} className="w-9 h-9 rounded-lg" />
             <div className="leading-tight">
               <span className="font-display text-xl tracking-wide text-[var(--accent)] block">{brandName}</span>
               <span className="hidden sm:block text-xs text-[var(--text-muted)]">Jharsuguda Wushu</span>
@@ -61,6 +74,7 @@ export function Navbar({ brandName = 'JDWA', onCopyShare }) {
             </button>
 
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-expanded={mobileOpen}

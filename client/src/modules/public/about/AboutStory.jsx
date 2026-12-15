@@ -41,7 +41,15 @@ export function AboutStory({ about, openLightbox }) {
                   onClick={() => openLightbox({ src: p.url, title: p.title, description: p.description, alt: p.alt })}
                   className="jdwa-surface rounded-xl overflow-hidden text-left group"
                 >
-                  <img src={safeUrl(p.url)} alt={p.alt || p.title} loading="lazy" className="w-full h-44 object-cover group-hover:scale-[1.02] transition-transform" />
+                  <img
+                    src={safeUrl(p.url)}
+                    alt={p.alt || p.title}
+                    loading="lazy"
+                    decoding="async"
+                    width={800}
+                    height={352}
+                    className="w-full h-44 object-cover group-hover:scale-[1.02] transition-transform"
+                  />
                 </button>
               ))}
             </div>

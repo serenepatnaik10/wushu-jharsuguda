@@ -39,7 +39,7 @@ export function Footer({ sponsors = [], association }) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2.5">
-              <img src="/images/logo-jdwa.svg" alt="JDWA Logo" className="w-9 h-9 rounded-lg" />
+              <img src="/images/logo-jdwa.svg" alt="JDWA Logo" loading="lazy" decoding="async" width={36} height={36} className="w-9 h-9 rounded-lg" />
               <span className="font-display text-2xl text-[var(--accent)]">{association?.shortCode || 'JDWA'}</span>
             </div>
             {association?.name && <p className="text-base font-semibold text-[var(--text-primary)]">{association.name}</p>}
@@ -188,7 +188,9 @@ export function Footer({ sponsors = [], association }) {
                     <article key={item._id || item.name} className="jdwa-surface rounded-lg p-4 flex flex-col gap-1.5">
                       <span className="text-xs font-bold uppercase text-[var(--accent)]">{item.category}</span>
                       {item.isDemo && <DemoLabel />}
-                      {safeUrl(item.logo) ? <img src={safeUrl(item.logo)} alt={`${item.name} logo`} loading="lazy" className="h-10 w-auto object-contain self-start" /> : null}
+                      {safeUrl(item.logo) ? (
+                        <img src={safeUrl(item.logo)} alt={`${item.name} logo`} loading="lazy" decoding="async" width={160} height={40} className="h-10 w-auto object-contain self-start" />
+                      ) : null}
                       <h5 className="text-sm font-bold text-[var(--text-primary)]">{item.name}</h5>
                       <p className="text-xs text-[var(--text-muted)]">{item.description}</p>
                       {safeUrl(item.websiteLink) && (
